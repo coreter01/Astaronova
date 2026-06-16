@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron Outlaws — Chương I | Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ============================================================
+       READER — CSS riêng cho trang đọc truyện
+    ============================================================ */
+
+    /* Thanh tiến trình đọc ở đầu trang */
+    #read-progress {
+      position: fixed;
+      top: 64px; /* ngay dưới header */
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red-glow);
+      z-index: 99;
+      transition: width 0.1s linear;
+    }
+
+    /* Wrapper trang đọc */
+    .reader-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+
+    /* Breadcrumb điều hướng */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--grey-dim);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    .breadcrumb a { color: var(--grey-dim); transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--red); }
+    .breadcrumb i { font-size: 0.6rem; color: var(--red-dim); }
+    .breadcrumb .current { color: var(--grey-light); }
+
+    /* Header truyện */
+    .story-header {
+      border-left: 3px solid var(--red);
+      box-shadow: -8px 0 20px rgba(229,0,0,0.12);
+      padding: 0.5rem 0 0.5rem 1.75rem;
+      margin-bottom: 3rem;
+    }
+    .story-series {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .story-series::before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 1px;
+      background: var(--red);
+    }
+    .story-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .story-chapter-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--grey-light);
+      letter-spacing: 0.06em;
+    }
+
+    /* Meta info */
+    .story-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: var(--border);
+      margin-bottom: 3rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--grey-dim);
+      letter-spacing: 0.1em;
+    }
+    .story-meta-bar .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .story-meta-bar .meta-item i { color: var(--red-dim); }
+    .genre-tag {
+      padding: 0.2rem 0.65rem;
+      border: 1px solid var(--red-dim);
+      color: var(--red);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Quote nổi bật đầu truyện */
+    .story-quote {
+      position: relative;
+      margin: 0 0 3rem 0;
+      padding: 1.75rem 2rem 1.75rem 2.5rem;
+      background: rgba(229,0,0,0.04);
+      border-left: 2px solid var(--red);
+    }
+    .story-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.5rem; left: 1rem;
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: var(--red-dim);
+      line-height: 1;
+      opacity: 0.4;
+    }
+    .story-quote p {
+      font-style: italic;
+      color: var(--grey-light);
+      line-height: 1.8;
+      font-size: 1rem;
+      position: relative;
+    }
+    .story-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--grey-dim);
+      font-style: normal;
+      text-transform: uppercase;
+    }
+
+    /* Nội dung chính */
+    .story-content {
+      color: #d4d4d4;
+      font-size: 1.05rem;
+      line-height: 1.95;
+      letter-spacing: 0.01em;
+    }
+
+    /* Tiêu đề phần (I. II. III. IV.) */
+    .story-content .section-heading {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin: 3.5rem 0 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(229,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .story-content .section-heading::before {
+      content: '';
+      display: inline-block;
+      width: 4px; height: 1.2em;
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red-glow);
+    }
+
+    /* Đoạn văn */
+    .story-content p {
+      margin-bottom: 1.4rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .story-content p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--red);
+      float: left;
+      line-height: 0.8;
+      margin: 0.1em 0.1em 0 0;
+      text-shadow: 0 0 20px var(--red-glow);
+    }
+
+    /* Chữ nghiêng / nhấn mạnh */
+    .story-content em { color: var(--white); font-style: italic; }
+    .story-content strong { color: var(--red); font-weight: 600; }
+
+    /* Dấu ngăn cách phần */
+    .section-break {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0;
+      color: var(--grey-dim);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+    }
+    .section-break::before,
+    .section-break::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(229,0,0,0.25), transparent);
+    }
+
+    /* Ghi chú cuối chương */
+    .chapter-note {
+      margin-top: 3rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: var(--border);
+      border-left: 2px solid var(--red-dim);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--grey-dim);
+      line-height: 1.7;
+      letter-spacing: 0.05em;
+    }
+    .chapter-note .note-label {
+      color: var(--red);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* Trạng thái kết chương */
+    .chapter-end {
+      text-align: center;
+      margin: 4rem 0 2rem;
+    }
+    .chapter-end .end-marker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+    }
+    .chapter-end .end-marker span { color: var(--red); }
+
+    /* Điều hướng cuối trang */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(229,0,0,0.15);
+      flex-wrap: wrap;
+    }
+    .chapter-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey-light);
+      padding: 0.6rem 1rem;
+      border: var(--border);
+      transition: var(--transition);
+    }
+    .chapter-nav a:hover {
+      color: var(--white);
+      border-color: var(--red);
+      box-shadow: 0 0 12px var(--red-glow-soft);
+    }
+    .chapter-nav a.disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .chapter-nav .back-to-list {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+    .chapter-nav .back-to-list:hover { color: var(--red); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .reader-wrapper { padding: 2rem 1.25rem 5rem; }
+      .story-content { font-size: 0.97rem; }
+      .chapter-nav { flex-direction: column; align-items: stretch; }
+      .chapter-nav a { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh tiến trình đọc -->
+  <div id="read-progress"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="/index.html">Home</a></li>
+	  <li><a href="/modpacks.html">Modpacks</a></li>
+	  <li><a href="/stories.html" class="active">Stories</a></li>
+	  <li><a href="/contact.html">Contact</a></li>
+       	  <li><a href="/Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="reader-wrapper">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="stories.html">Stories</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="current">Iron Outlaws — Chương I</span>
+    </nav>
+
+    <!-- Header truyện -->
+    <header class="story-header">
+      <div class="story-series">Iron Outlaws · Chương 1 / 6</div>
+      <h1 class="story-main-title">IRON OUTLAWS</h1>
+      <p class="story-chapter-title">Chương I: Xương Sắt, Lửa Xám</p>
+    </header>
+
+    <!-- Meta bar -->
+    <div class="story-meta-bar">
+      <span class="meta-item"><i class="fa-solid fa-tag"></i> <span class="genre-tag">Sci-Fi</span></span>
+      <span class="meta-item"><i class="fa-solid fa-book-open"></i> Chương 1 / 6</span>
+      <span class="meta-item"><i class="fa-solid fa-clock"></i> ~10 phút đọc</span>
+      <span class="meta-item"><i class="fa-solid fa-circle" style="color:var(--red);font-size:0.5rem;"></i> Đang viết</span>
+    </div>
+
+    <!-- ============================================================
+         NỘI DUNG TRUYỆN
+         ✏️ Chỉnh sửa nội dung bên dưới theo từng phần
+    ============================================================ -->
+    <article class="story-content" id="story-body">
+
+      <!-- Quote mở đầu -->
+      <blockquote class="story-quote">
+        <p>Ngươi hỏi ta có tin vào Hoàng Đế không? Ta tin vào áp suất lò hơi. Ta tin vào hợp kim Adamantium. Ta tin vào lực nén của khóa nòng pháo điện từ khi nó tích đủ năng lượng để xé toạc một chiến hạm. Đó là những thứ ta có thể đo đếm, kiểm nghiệm, sửa chữa. Còn đức tin — đức tin chỉ là nhiên liệu. Mà nhiên liệu thì dùng để đốt, không phải để thờ.</p>
+        <cite>— Chapter Master Vorkan Drest, trích từ hồ sơ thẩm vấn của Ordo Hereticus, dấu mộc ĐÓNG BĂNG VÔ THỜI HẠN</cite>
+      </blockquote>
+
+      <!-- PHẦN I -->
+      <h2 class="section-heading">I.</h2>
+
+      <p>Soái hạm <em>Anvil Perpetual</em> không bao giờ ngủ.</p>
+
+      <p>Không phải vì có người lính canh thức — dù hơn bốn trăm Astartes và ba nghìn linh hồn phục dịch đang thở trong các khoang kín của nó — mà vì bản thân con tàu đã không còn cần đến con người để tồn tại. Những cánh tay máy dọc theo các hành lang kỹ thuật cứ đều đặn siết chặt từng bu-lông, từng vòng gioăng cao-áp mỗi ba mươi hai phút, không cần lệnh, không cần giám sát. Các cảm biến áp suất trải dọc lớp thân tàu dày tám mét ghi nhận từng vi dao động của vỏ thép, phát tín hiệu về trung tâm xử lý và tự điều chỉnh trước khi bất kỳ kỹ thuật viên nào kịp nhận ra có vấn đề.</p>
+
+      <p><em>Anvil Perpetual</em> đã từng là một tàu chiến lớp Gloriana — hay ít nhất là những gì còn lại của một chiếc sau mười hai thế kỷ vá víu, thay thế, hàn xì. Bản thân nó không còn thuần chủng về chủng loại nữa. Phần mũi tàu mang kiến trúc của lớp Retribution. Hai tháp pháo giữa thân được tháo từ xác một soái hạm Chaos đã bị thanh trừng và tái cấu trúc qua bảy thế kỷ. Lò phản ứng phụ số ba chạy bằng sơ đồ kỹ thuật gốc Tau mà không một kỹ sư nào thuộc Adeptus Mechanicus dám nhìn nhận sự tồn tại của nó.</p>
+
+      <p><strong>Iron Outlaws không bao giờ vứt bỏ thứ gì còn dùng được.</strong></p>
+
+      <p>Trong khoang chỉ huy, ánh sáng màu xanh nhờ nhợ từ các tấm màn hình chiến thuật phủ lên những bộ giáp Gunmetal Grey đứng bất động như các trụ sắt. Không có phù điêu vàng son. Không có biểu tượng chạm khắc tinh xảo. Chỉ có những vết hàn thô, những mảnh vá chồng lên mảnh vá, những con số kỹ thuật được dập thẳng vào lớp giáp bằng búa đục nguội. Số hiệu. Ngày cấp phát. Áp suất thử nghiệm tối đa. Hành trình của một bộ giáp Astartes thuộc Iron Outlaws không được ghi bằng những câu chuyện anh hùng — nó được ghi bằng các thông số kỹ thuật.</p>
+
+      <p>Techmarine Ossian Vrael đứng trước bàn chiến thuật, ánh mắt đọc số liệu không qua lăng kính cảm xúc. Bàn tay phải của anh ta — hay chính xác hơn là bộ phận đã từng là bàn tay phải — gõ nhẹ lên khung bàn, mỗi ngón kim loại tạo ra âm thanh nhỏ, sắc, đều như nhịp đồng hồ đo áp suất. Không phải vì lo lắng. Chỉ vì cơ chế cần được vận động để duy trì hiệu suất.</p>
+
+      <p>"Hành tinh Crevasse IV," anh ta nói, giọng không cao không thấp, như tiếng máy đọc số liệu. "Lớp Hive. Dân số hiện tại ước tính còn bảy mươi hai phần trăm so với tổng điều tra năm M41.999. Mười bảy ngày kể từ khi đội tiên phong của Warband Choir of the Flayed God đổ bộ. Tám ngày kể từ khi Adeptus Arbites mất liên lạc với khu vực trung tâm."</p>
+
+      <p>Không ai trong khoang chỉ huy nhúc nhích.</p>
+
+      <p>"Và Inquisition?" giọng nói vang lên từ phía sau, chậm, nặng như thanh thép nguội bị gõ vào tường đá.</p>
+
+      <p>Chapter Master Vorkan Drest bước ra khỏi bóng tối phía cuối khoang. Ông ta không mặc giáp đầy đủ — chỉ lớp giáp thân dưới và một bộ phận tay phải được thay thế bằng cơ cấu điện-cơ học, những cáp dẫn lộ ra ngoài không qua lớp bọc thẩm mỹ nào. Trên lưng ông là vết sẹo hàn chạy từ vai trái xuống hông phải — không phải từ chiến thương, mà từ lần Techmarine kéo mảnh vỡ phản ứng lò nhiệt hạch khỏi cột sống ông hai thế kỷ trước.</p>
+
+      <p>"Tàu khu trục <em>Righteous Clarity</em> thuộc hạm đội Inquisitor Serevanne đang giữ quỹ đạo cực trên," Vrael đáp, không cần nhìn lên. "Tần số liên lạc mã hóa ghi nhận lưu lượng lên đến một trăm mười lần trong bốn giờ vừa qua."</p>
+
+      <p>"Họ đang chuẩn bị biểu quyết."</p>
+
+      <p>"Đúng."</p>
+
+      <p><em>Biểu quyết.</em> Từ ngữ được dùng trong các bản ghi của Inquisition để che giấu một quyết định không cần tòa án, không cần chứng cứ, không cần sự đồng ý của bất kỳ ai khác. Exterminatus. Giải pháp cuối cùng cho những vấn đề không còn thuận tiện để giải quyết bằng cách khác.</p>
+
+      <p>Vorkan đứng trước bàn chiến thuật. Những ngón tay kim loại của ông đặt nhẹ lên mặt kính, nhưng không ấn xuống. Ông nhìn vào mô hình không gian ba chiều của Crevasse IV — một hành tinh chủ yếu là đồng bằng đá, với ba cụm Hive khổng lồ chọc thẳng lên bầu trời như những chiếc răng bẩn. Nhiệt ký cho thấy dấu hiệu sinh học vẫn dày đặc ở các tầng dưới cùng của Hive Gamma. Hàng triệu người vẫn còn sống, chen chúc dưới các lớp bê-tông và thép rỉ, chờ chết theo cách này hay cách khác.</p>
+
+      <p>"Thời gian còn lại trước khi <em>Righteous Clarity</em> có đủ đại diện Inquisition để thực thi?" ông hỏi.</p>
+
+      <p>"Ước tính mười bốn giờ."</p>
+
+      <p>"Và để ta triển khai đủ lực lượng địa đạo tạo vành đai Hive Gamma?"</p>
+
+      <p>Vrael dừng lại. Không phải do tính toán — máy trong não anh đã ra kết quả trước khi Vorkan dứt câu. Dừng lại vì anh đang cân nhắc cách trình bày.</p>
+
+      <p>"Mười sáu giờ cho triển khai đầy đủ," anh nói. "Nhưng nếu ta thả Bane-Cohort Sắt Xám xuống trong làn sóng đầu — chỉ sáu phương tiện — ta có thể thiết lập ranh giới áp suất tối thiểu trong tám giờ. Đủ để Inquisition biết rằng bất kỳ đầu đạn nào từ quỹ đạo sẽ phải đi qua thân thép của sáu chiếc Baneblade trước khi chạm đến người tị nạn."</p>
+
+      <p>Không ai nói thêm điều gì. Phép tính đã hoàn thành. Lựa chọn đã được trình bày không phải như một phép màu hay một lý tưởng — mà như một bài toán về áp suất đối kháng.</p>
+
+      <p>Vorkan Drest gật đầu một lần, chậm, như một van điều áp được mở.</p>
+
+      <p>"Chuẩn bị Bane-Cohort Sắt Xám."</p>
+
+      <!-- PHẦN II -->
+      <div class="section-break">· · ·</div>
+      <h2 class="section-heading">II.</h2>
+
+      <p>Khoang triển khai số bảy của <em>Anvil Perpetual</em> nằm sâu trong lòng con tàu, nơi trọng lực giả tạo yếu hơn và không khí mang mùi dầu máy đặc quánh đến mức có thể nếm thấy trên đầu lưỡi. Những bóng đèn dây tóc công nghiệp treo thấp, phát ra ánh vàng bệnh hoạn, hắt bóng đổ trên những khung thép khổng lồ của sáu chiếc siêu chiến xa đang nằm trong các khung giữ.</p>
+
+      <p>Chúng không đẹp.</p>
+
+      <p>Một chiếc Baneblade nguyên bản — nếu còn tồn tại nguyên vẹn trong thời đại này — là biểu tượng của sức mạnh Đế chế, được đánh bóng, được khắc biểu tượng thánh linh, được Techpriest cầu nguyện bằng dầu thánh trước mỗi trận. Sáu chiếc này không phải vậy. Chúng là những thứ đã từng là Baneblade, đã từng là xác Chaos Predator, đã từng là khung xe lực kéo hạng nặng, đã từng là một phần tháp pháo của một chiến hạm nhỏ — tất cả được hàn, bắt vít, ghép nối qua nhiều thế kỷ thành những cỗ máy chiến tranh không thể phân loại theo bất kỳ quy chuẩn nào.</p>
+
+      <p>Pháo chính của <strong>Hắc Thiết Nhất</strong> — chiếc đứng đầu đội hình — không phải là pháo Demolisher cũng không phải Volcano. Đó là một nòng pháo điện từ dài gấp đôi thân xe, được đúc từ hợp kim không xác định nguồn gốc, được gắn vào khung tháp bằng một hệ thống bù rung tự chế mà chỉ Vrael và hai Techmarine của ông mới hiểu nguyên lý. Railgun. Đủ lực để bắn thẳng xuyên năm mươi mét tường bê-tông cốt thép ở vận tốc siêu âm, không cần chất nổ — chỉ cần vận tốc và khối lượng thuần túy, hai thứ mà vật lý học không bao giờ phản bội.</p>
+
+      <p>Adeptus Mechanicus sẽ gọi đây là Tech-Heresy. Ordo Machinum sẽ gọi đây là lý do để mang tàu <em>Anvil Perpetual</em> ra xét xử.</p>
+
+      <p>Iron Outlaws gọi đây là cách duy nhất để mang sáu chiếc xe tăng ra chiến trường trong tám giờ thay vì mười sáu.</p>
+
+      <p>Sergeant Harkael đứng trước Hắc Thiết Nhất, kiểm tra từng mối hàn bằng mắt thường và cảm biến nhiệt độ gắn trên ngón tay. Bộ giáp Terminator của anh — hay chính xác hơn là bộ giáp được xây dựng từ hai bộ Terminator và một bộ Indomitus — nặng đến mức sàn khoang lõm xuống nhẹ theo từng bước chân. Anh không cầu nguyện. Anh không đọc thánh ngôn. Anh kiểm tra áp suất đường ống dầu thủy lực, kiểm tra độ căng của xích truyền động, kiểm tra nhiệt độ cuộn dây điện từ pháo chính.</p>
+
+      <p>"Cuộn số ba còn nóng hơn mức tối ưu bảy độ," anh nói, không quay đầu. "Vrael."</p>
+
+      <p>"Đã ghi nhận." Giọng Techmarine vang lên từ màn hình thông tin gắn trên tường. "Sẽ bù thêm làm mát chủ động ở pha phóng đầu tiên. Sai số có thể chấp nhận."</p>
+
+      <p>"Có thể chấp nhận," Harkael lặp lại, không phải để phản đối — mà như thể anh cần nghe lại con số đó một lần nữa để não mình ghi nhận.</p>
+
+      <p>Phía xa trong khoang, một Techmarine trẻ — Brother Varek, mới được thụ phong chưa đầy thế kỷ — đang cắt khung đỡ dưới gầm Hắc Thiết Ngũ bằng mỏ hàn cắt plasma. Tia sáng xanh lóe lên từng nhịp, mỗi nhịp đi kèm tiếng rít kim loại chịu nhiệt. Anh cắt không phải vì khung đỡ hỏng — mà vì bên dưới là một lớp giáp bổ sung được Iron Outlaws hàn thêm sau lần xuất kích cuối: mảnh giáp từ một Predator Chaos đã bị thanh tẩy qua ba lần xử lý hóa học và chiếu xạ ion, sau đó bắt vít và hàn kín vào lớp giáp gốc. Lớp giáp không thuần chủng. Lớp giáp có thể khiến bất kỳ Techpriest Mechanicus nào nôn mửa về mặt tín lý.</p>
+
+      <p>Lớp giáp đã chặn một quả đạn Lascannon trong lần xuất kích đó.</p>
+
+      <p>Varek cắt xong, kiểm tra mép hàn bằng dụng cụ đo, gật đầu một lần. Không có nghi lễ. Không có dầu thánh. Có kết quả đo nhiệt độ, độ dày và hệ số phản xạ nhiệt. Đó là tất cả những gì cần thiết.</p>
+
+      <!-- PHẦN III -->
+      <div class="section-break">· · ·</div>
+      <h2 class="section-heading">III.</h2>
+
+      <p>Tám giờ sau, Crevasse IV hiện ra qua cửa kính quan sát của tàu thả quân — một vệt nâu xám xịt lởm chởm giữa khoảng tối vũ trụ. Từ đây nhìn xuống, bạn có thể thấy ba ngọn Hive như những cây đinh gỉ cắm vào da thịt một xác chết. Hive Gamma — ngọn nhỏ nhất — đang bốc khói từ hai phía. Nhiệt ký cho thấy dấu hiệu giao tranh ở vành ngoài.</p>
+
+      <p>Và ở quỹ đạo cao hơn, <em>Righteous Clarity</em> vẫn đứng im, im lặng như một lưỡi dao trên gáy người.</p>
+
+      <p>Vorkan Drest không đi cùng đội đổ bộ. Chưa phải lúc. Ông đứng trong khoang chỉ huy, nhìn vào màn hình trực tiếp từ sáu camera gắn trên Hắc Thiết Nhất, quan sát Harkael dẫn đội hình di chuyển qua vùng tro bụi ngoại ô Hive Gamma. Tiếng xích truyền động của sáu chiếc siêu chiến xa truyền qua âm thanh thu từ vệ tinh — âm thanh thấp, đều, nhẫn nại, như nhịp tim của một cỗ máy không có khái niệm về mệt mỏi.</p>
+
+      <p>"Inquisitor Serevanne đang yêu cầu kết nối liên lạc," Vrael thông báo.</p>
+
+      <p>"Chấp nhận."</p>
+
+      <p>Gương mặt một phụ nữ hiện ra trên màn hình — khoảng bốn mươi tuổi theo dáng vẻ bên ngoài, nhưng mắt cô chứa độ tuổi của người đã sống qua quá nhiều điều để còn ngạc nhiên. Cổ cô có sẹo. Ánh mắt cô không tức giận — tệ hơn. Ánh mắt cô mang sự kiên nhẫn của người biết họ sẽ thắng về lâu dài.</p>
+
+      <p>"Chapter Master Drest," cô nói. "Các phương tiện của ông đang tiến vào vùng kiểm soát tác chiến của Inquisition. Tôi yêu cầu ông rút lui ngay lập tức."</p>
+
+      <p>"Inquisitor." Vorkan không nhìn thẳng vào mắt cô — ông nhìn vào điểm giữa màn hình, nơi con số hiển thị khoảng cách từ Hắc Thiết Nhất đến vành đai mục tiêu. "Sáu mươi ba phút nữa, đội hình của ta sẽ thiết lập vị trí vành đai tại tọa độ G-7 đến G-12. Bất kỳ đầu đạn nào từ quỹ đạo nhắm vào Hive Gamma sẽ đi qua mười hai trăm tấn Adamantium và thép hợp kim trước khi chạm đến bất kỳ thứ gì khác."</p>
+
+      <p>Im lặng.</p>
+
+      <p>"Ông biết rằng hành động này là chống lại thẩm quyền của Inquisition," Serevanne nói, và giọng cô không run, không nổi giận. Chỉ là nhận định thực tế. "Ông biết rằng điều này sẽ dẫn đến các hậu quả."</p>
+
+      <p>"Ta biết rằng có hai triệu, bốn trăm nghìn sinh linh của Đế chế hiện đang còn thở dưới các tầng đó," Vorkan đáp. Cũng chỉ là nhận định thực tế. "Ta biết rằng lực lượng Chaos hiện tập trung ở vành Bắc và Đông, không ở khu vực dân thường. Ta biết rằng trong hai mươi bảy giờ nữa, khi toán tăng viện từ hạm đội phụ của ta đến, có thể đẩy lui hoàn toàn Warband mà không cần thanh trừng hành tinh."</p>
+
+      <p>Ông ngưng một nhịp.</p>
+
+      <p>"Nhưng nếu Inquisitor cảm thấy hai mươi bảy giờ là quá lâu để đợi kết quả thay vì kết thúc nhanh — hãy cứ tiến hành. Ta muốn xem đầu đạn nào của <em>Righteous Clarity</em> có thể xuyên qua Hắc Thiết Nhất mà không vỡ trước."</p>
+
+      <p>Serevanne nhìn ông một lúc. Không ai nhúc nhích trong khoang chỉ huy của <em>Anvil Perpetual</em>.</p>
+
+      <p>"Ông đang đặt cược bằng chính chapter của mình," cô nói, chậm rãi.</p>
+
+      <p>"Ta đặt cược bằng xác suất," Vorkan sửa lại, lần đầu tiên có gì đó trong giọng ông gần giống với sự chắc chắn tuyệt đối. "Và xác suất hiện tại nghiêng về phía thép của ta."</p>
+
+      <!-- PHẦN IV -->
+      <div class="section-break">· · ·</div>
+      <h2 class="section-heading">IV.</h2>
+
+      <p>Màn hình tắt.</p>
+
+      <p>Trong khoang chỉ huy, không ai nói gì. Vrael quay trở lại màn hình của mình. Một Astartes trẻ ở góc phòng ghi chép lại tọa độ. Tiếng máy của <em>Anvil Perpetual</em> tiếp tục đều đặn — những cánh tay tự động co lại siết chặt từng bu-lông, các cảm biến đọc từng vi dao động của thân tàu.</p>
+
+      <p>Vorkan Drest nhìn vào màn hình trực tiếp. Hắc Thiết Nhất đang tiến qua vùng tro bụi. Xích truyền động nghiền nát từng tảng vụn bê-tông dưới gầm. Nòng Railgun ngóc lên khỏi tháp pháo, hướng về phía bầu trời xám xịt, sẵn sàng — không phải để bắn lên quỹ đạo, mà để mọi thứ trên quỹ đạo biết rằng nó sẵn sàng.</p>
+
+      <p>Hai triệu bốn trăm nghìn người còn đang thở dưới đó không biết tên của những kẻ đang giơ tấm lưng sắt ra đỡ bầu trời thay cho họ. Sẽ không bao giờ biết. Và nếu mọi chuyện diễn ra đúng như tính toán — họ cũng không cần biết.</p>
+
+      <p>Iron Outlaws không làm công việc này để được ghi nhớ.</p>
+
+      <p>Họ làm vì đây là thứ duy nhất, theo tất cả các phép tính họ có thể thực hiện, vẫn còn có nghĩa trong một vũ trụ đã từ lâu không còn xứng đáng với sự hy sinh được dành cho nó.</p>
+
+    </article><!-- /story-content -->
+
+    <!-- Ghi chú cuối chương -->
+    <div class="chapter-note">
+      <span class="note-label"><i class="fa-solid fa-database"></i> &nbsp;Lưu trữ hạm đội</span>
+      Lưu trữ Hạm đội Iron Outlaws — Soái hạm Anvil Perpetual — Cấp độ bảo mật: Nội bộ<br/>
+      Ghi chú cuối bản ghi: Hành động tại Crevasse IV không được đệ trình lên Bộ Chiến tranh. Không có lý do để đệ trình những gì Bộ Chiến tranh sẽ không hiểu.
+    </div>
+
+    <!-- Kết chương -->
+    <div class="chapter-end">
+      <p class="end-marker">— <span>Còn tiếp</span> · Chương II: Ranh Giới Áp Suất —</p>
+    </div>
+
+    <!-- Điều hướng chương -->
+    <nav class="chapter-nav">
+      <!-- Chương trước (disabled vì đây là chương 1) -->
+      <a href="#" class="disabled"><i class="fa-solid fa-arrow-left"></i> Chương trước</a>
+      <a href="stories.html" class="back-to-list"><i class="fa-solid fa-grid-2"></i> Danh sách truyện</a>
+      <a href="iron-outlaws-chuong-2.html">Chương tiếp <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+       <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger menu
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+
+    // Thanh tiến trình đọc
+    const bar  = document.getElementById('read-progress');
+    const body = document.getElementById('story-body');
+    window.addEventListener('scroll', () => {
+      const rect   = body.getBoundingClientRect();
+      const total  = body.offsetHeight - window.innerHeight;
+      const scrolled = Math.max(0, -rect.top);
+      const pct   = Math.min(100, (scrolled / total) * 100);
+      bar.style.width = pct + '%';
+    });
+  </script>
+</body>
+</html>

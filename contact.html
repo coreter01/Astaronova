@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html">Modpacks</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+
+    <!-- Tiêu đề trang -->
+    <div class="section-divider">
+      <div class="icon-box">
+        <i class="fa-solid fa-satellite-dish"></i>
+        <h1 class="section-title">LIÊN <span>HỆ</span></h1>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- ============================================================
+           CỘT TRÁI — Mạng xã hội
+      ============================================================ -->
+      <div>
+        <p class="label" style="margin-bottom: 0.5rem;">Tìm tôi ở đây</p>
+        <p style="color: var(--grey-light); font-size: 0.9rem; margin-bottom: 0.25rem;">
+          <!-- ✏️ Thay mô tả nếu muốn -->
+          Kết nối với tôi qua các nền tảng bên dưới. Tôi thường online trên Discord nhất.
+        </p>
+
+        <div class="contact-socials">
+
+          <!-- ====== FACEBOOK ====== -->
+          <!-- ✏️ Thay href và @handle của bạn -->
+          <a href="https://www.facebook.com/raiden.mei.728763" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon"><i class="fa-brands fa-facebook-f"></i></div>
+            <div class="s-info">
+              <span class="s-name">Facebook</span>
+              <span class="s-handle">@Raiden Mei</span>
+            </div>
+            <i class="fa-solid fa-arrow-right s-arrow"></i>
+          </a>
+
+          <!-- ====== DISCORD ====== -->
+          <!-- ✏️ Thay href bằng link server hoặc profile Discord -->
+          <a href="https://discord.com/invite/h4uCNxK2Vc" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon"><i class="fa-brands fa-discord"></i></div>
+            <div class="s-info">
+              <span class="s-name">Discord</span>
+              <span class="s-handle">Interstellar Gaming</span>
+            </div>
+            <i class="fa-solid fa-arrow-right s-arrow"></i>
+          </a>
+
+          <!-- ====== GITHUB ====== -->
+          <!-- ✏️ Thay href bằng link GitHub của bạn -->
+          <a href="https://github.com/coreter01" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon"><i class="fa-brands fa-github"></i></div>
+            <div class="s-info">
+              <span class="s-name">GitHub</span>
+              <span class="s-handle">github.com/coreter01</span>
+            </div>
+            <i class="fa-solid fa-arrow-right s-arrow"></i>
+          </a>
+
+          <!-- ====== EMAIL ====== -->
+          <!-- ✏️ Thay href bằng email của bạn -->
+          <a href="mailto:email@example.com" class="social-link">
+            <div class="s-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="s-info">
+              <span class="s-name">Email</span>
+              <span class="s-handle">dreadnought802@gmail.com</span>
+            </div>
+            <i class="fa-solid fa-arrow-right s-arrow"></i>
+          </a>
+
+          <!-- ====== THÊM MẠNG XÃ HỘI KHÁC: Copy block bên dưới ======
+          <a href="#" class="social-link" target="_blank" rel="noopener">
+            <div class="s-icon"><i class="fa-brands fa-[tên-icon]"></i></div>
+            <div class="s-info">
+              <span class="s-name">Tên nền tảng</span>
+              <span class="s-handle">@handle</span>
+            </div>
+            <i class="fa-solid fa-arrow-right s-arrow"></i>
+          </a>
+          ============================================================== -->
+
+        </div>
+      </div>
+
+      <!-- ============================================================
+           CỘT PHẢI — Form liên hệ
+      ============================================================ -->
+      <div>
+        <p class="label" style="margin-bottom: 0.5rem;">Gửi tin nhắn</p>
+        <p style="color: var(--grey-light); font-size: 0.9rem; margin-bottom: 0.25rem;">
+          <!-- ✏️ Thay mô tả nếu muốn -->
+          Có câu hỏi về truyện hay modpack? Cứ nhắn, tôi sẽ trả lời sớm nhất có thể.
+        </p>
+
+        <!-- ✏️ Để form thật sự gửi được, bạn cần dùng dịch vụ như Formspree hoặc EmailJS -->
+        <!-- Hướng dẫn: vào formspree.io, tạo form, lấy action URL rồi thay vào action bên dưới -->
+        <form class="contact-form" action="https://formspree.io/f/xzdqozeo" method="POST">
+
+          <div class="form-group">
+            <label for="name">Tên của bạn</label>
+            <input type="text" id="name" name="name" placeholder="Nhập tên..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="email@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Chủ đề</label>
+            <input type="text" id="subject" name="subject" placeholder="Về truyện / modpack / khác..." />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Nội dung</label>
+            <textarea id="message" name="message" placeholder="Viết nội dung tin nhắn..." required></textarea>
+          </div>
+
+          <p class="form-note">* Form này cần cấu hình thêm để gửi email thật. Xem ghi chú trong code.</p>
+
+          <button type="submit" class="btn-red" style="margin-top: 0.5rem; width: fit-content;">
+            <i class="fa-solid fa-paper-plane"></i> Gửi tin nhắn
+          </button>
+
+        </form>
+      </div>
+
+    </div><!-- /contact-grid -->
+
+  </div><!-- /page-wrapper -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="dreadnought802@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+</body>
+</html>

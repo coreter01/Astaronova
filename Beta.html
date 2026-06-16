@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
+  <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beta — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html">Modpacks</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html" class="active">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header> 
+
+  <div class="page-wrapper">
+    <div class="section-divider">
+      <div class="icon-box">
+        <i class="fa-solid fa-satellite-dish"></i>
+        <h1 class="section-title">Tôi hết tiền <span>// SYSTEM</span></h1>
+      </div>
+    </div>
+
+    <main class="game-station">
+      <h2 class="section-title">// SYSTEM_OFFLINE_GAMES</h2>
+      
+      <div class="game-tabs">
+          <button class="tab-btn active" onclick="switchGame(event, 'dino')"><i class="fas fa-dragon"></i> T-Rex Runner</button>
+          <button class="tab-btn" onclick="switchGame(event, 'balloon')"><i class="fa-solid fa-cloud-bolt"></i> Hot Air Balloon</button>
+      </div>
+
+      <div class="game-viewport">
+          
+          <div id="game-dino" class="game-box active">
+              <p class="game-hint">Bấm <b>Space</b> hoặc chạm màn hình để nhảy</p>
+              <div id="dino-container" onclick="dinoJump()">
+                  <div id="dino-player"></div>
+                  <div id="dino-obstacle"></div>
+                  <div id="dino-over-text" class="game-over-screen">
+                      <h3>GAME OVER</h3>
+                      <span>Click để chơi lại</span>
+                  </div>
+              </div>
+              <div class="score-display">SCORE: <span id="dino-score">0</span></div>
+          </div>
+
+          <div id="game-balloon" class="game-box">
+              <p class="game-hint">Dùng phím <b>Mũi tên Trái / Phải (← / →)</b> hoặc chạm 2 bên màn hình để né thiên thạch</p>
+              <div id="balloon-container">
+                  <div id="balloon-player">🎈</div>
+                  <div id="balloon-obstacle">☄️</div>
+                  <div id="balloon-over-text" class="game-over-screen">
+                      <h3>MISSION FAILED</h3>
+                      <span>Click để bay lại</span>
+                  </div>
+              </div>
+              <div class="score-display">ALTITUDE: <span id="balloon-score">0</span>m</div>
+          </div>
+
+      </div>
+    </main>
+  </div> <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="music-toggle" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; padding: 10px; background: #0d0d0d; border: 1px solid rgba(229, 0, 0, 0.35); color: #ff4a4a; cursor: pointer; border-radius: 5px;">🎵 Bật Nhạc Nền</button>
+  <audio id="bg-music" loop src="kyomei no genesis.wav"></audio>
+
+  <script>
+    // Menu mobile toggle
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+
+    // Điều khiển nhạc
+    function toggleMusic() {
+      var audio = document.getElementById("bg-music");
+      var btn = document.getElementById("music-toggle");
+      
+      if (audio.paused) {
+        audio.play().catch(err => console.log("Chưa tương tác với trang nên chưa tự phát nhạc được"));
+        btn.innerHTML = "⏸ Tạm Dừng";
+        btn.style.borderColor = "#fff";
+        btn.style.color = "#fff";
+      } else {
+        audio.pause();
+        btn.innerHTML = "🎵 Bật Nhạc Nền";
+        btn.style.borderColor = "#ff4a4a";
+        btn.style.color = "#ff4a4a";
+      }
+    }
+
+    // ==================== CHUYỂN ĐỔI QUA LẠI GIỮA CÁC GAME ====================
+    function switchGame(e, gameType) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+
+        document.querySelectorAll('.game-box').forEach(box => box.classList.remove('active'));
+        document.getElementById(`game-${gameType}`).classList.add('active');
+        
+        resetDino();
+        resetBalloon();
+    }
+
+    // ==================== LOGIC GAME 1: T-REX RUNNER ====================
+    const dPlayer = document.getElementById("dino-player");
+    const dObstacle = document.getElementById("dino-obstacle");
+    const dScoreText = document.getElementById("dino-score");
+    const dOverScreen = document.getElementById("dino-over-text");
+    const dContainer = document.getElementById("dino-container");
+
+    let dScore = 0, dIsAlive = true, dSpeed = 5, dObstacleLeft = 600;
+    let dinoLoopId;
+
+    document.addEventListener("keydown", function(e) {
+        if (e.code === "Space" && document.getElementById("game-dino").classList.contains("active")) {
+            e.preventDefault(); // Tránh bị cuộn trang khi bấm Space chơi game
+            dinoJump();
+        }
+    });
+
+    function dinoJump() {
+        if (!dIsAlive) { resetDino(); return; }
+        if (!dPlayer.classList.contains("jump-anim")) {
+            dPlayer.classList.add("jump-anim");
+            setTimeout(() => dPlayer.classList.remove("jump-anim"), 450);
+        }
+    }
+
+    function runDinoGame() {
+        if (!dIsAlive) return;
+        
+        dObstacleLeft -= dSpeed;
+        if (dObstacleLeft < -20) {
+            dObstacleLeft = dContainer.offsetWidth || 600;
+            dScore++;
+            dScoreText.innerText = dScore;
+            if (dScore % 5 === 0) dSpeed += 0.7;
+        }
+        dObstacle.style.left = dObstacleLeft + "px";
+
+        let pBottom = parseInt(window.getComputedStyle(dPlayer).getPropertyValue("bottom"));
+        
+        if (dObstacleLeft > 50 && dObstacleLeft < 75 && pBottom <= 30) {
+            dIsAlive = false;
+            dOverScreen.style.display = "flex";
+        }
+        dinoLoopId = requestAnimationFrame(runDinoGame);
+    }
+
+    function resetDino() {
+        cancelAnimationFrame(dinoLoopId);
+        dScore = 0; dSpeed = 5; dObstacleLeft = dContainer.offsetWidth || 600; dIsAlive = true;
+        dScoreText.innerText = dScore; dOverScreen.style.display = "none";
+        if(document.getElementById("game-dino").classList.contains("active")) {
+            runDinoGame();
+        }
+    }
+    dOverScreen.addEventListener("click", (e) => { e.stopPropagation(); resetDino(); });
+
+
+    // ==================== LOGIC GAME 2: HOT AIR BALLOON ====================
+    const bPlayer = document.getElementById("balloon-player");
+    const bObstacle = document.getElementById("balloon-obstacle");
+    const bScoreText = document.getElementById("balloon-score");
+    const bOverScreen = document.getElementById("balloon-over-text");
+    const bContainer = document.getElementById("balloon-container");
+
+    let bScore = 0, bIsAlive = true, bSpeed = 3, bX = 50; 
+    let obsTop = -40, obsX = 50;
+    let balloonLoopId;
+
+    document.addEventListener("keydown", function(e) {
+        if (!document.getElementById("game-balloon").classList.contains("active")) return;
+        if (e.key === "ArrowLeft" && bX > 5) bX -= 8;
+        if (e.key === "ArrowRight" && bX < 95) bX += 8;
+        bPlayer.style.left = bX + "%";
+    });
+
+    bContainer.addEventListener("click", function(e) {
+        if (!bIsAlive) { resetBalloon(); return; }
+        let rect = bContainer.getBoundingClientRect();
+        let clickX = e.clientX - rect.left;
+        if (clickX < rect.width / 2 && bX > 10) bX -= 15;
+        else if (clickX >= rect.width / 2 && bX < 90) bX += 15;
+        bPlayer.style.left = bX + "%";
+    });
+
+    function runBalloonGame() {
+        if (!bIsAlive) return;
+
+        obsTop += bSpeed;
+        if (obsTop > bContainer.offsetHeight) {
+            obsTop = -40;
+            obsX = Math.floor(Math.random() * 80) + 10;
+            bObstacle.style.left = obsX + "%";
+            bScore += 10;
+            bScoreText.innerText = bScore;
+            if (bScore % 50 === 0) bSpeed += 0.5;
+        }
+        bObstacle.style.top = obsTop + "px";
+
+        let pLeftPx = bPlayer.offsetLeft;
+        let oLeftPx = bObstacle.offsetLeft;
+        let oTopPx = bObstacle.offsetTop;
+        let pTopPx = bPlayer.offsetTop;
+
+        if (Math.abs(pLeftPx - oLeftPx) < 25 && Math.abs(pTopPx - oTopPx) < 30) {
+            bIsAlive = false;
+            bOverScreen.style.display = "flex";
+        }
+        balloonLoopId = requestAnimationFrame(runBalloonGame);
+    }
+
+    function resetBalloon() {
+        cancelAnimationFrame(balloonLoopId);
+        bScore = 0; bSpeed = 4; obsTop = -40; bX = 50; bIsAlive = true;
+        bPlayer.style.left = "50%";
+        bScoreText.innerText = bScore; bOverScreen.style.display = "none";
+        if(document.getElementById("game-balloon").classList.contains("active")) {
+            runBalloonGame();
+        }
+    }
+    bOverScreen.addEventListener("click", (e) => { e.stopPropagation(); resetBalloon(); });
+
+    // Khởi động game khủng long trước tiên
+    resetDino();
+  </script>
+</body>
+</html>

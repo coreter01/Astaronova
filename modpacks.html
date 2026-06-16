@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modpacks — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html" class="active">Modpacks</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+
+    <!-- Tiêu đề trang -->
+    <div class="section-divider">
+      <div class="icon-box">
+        <i class="fa-solid fa-cubes"></i>
+        <h1 class="section-title">MINECRAFT <span>MODPACKS</span></h1>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         DANH SÁCH MODPACK — Thêm/bớt card tại đây
+         Để thêm modpack mới: copy 1 khối <article class="modpack-card">
+         và dán vào trước </div><!-- /modpack-list -->
+
+    <div class="modpack-list">
+
+      <!-- ====== MODPACK 1 ====== -->
+      <article class="modpack-card">
+        <div class="modpack-header">
+          <!-- ✏️ Đổi icon tại fa-solid fa-[tên-icon] -->
+          <div class="modpack-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="modpack-info">
+            <!-- ✏️ Tên dự án -->
+            <div class="label">PROJECT ALPHA</div>
+            <!-- ✏️ Tên modpack -->
+            <h3 class="modpack-name">[Tên Modpack 1]</h3>
+            <div class="modpack-badges">
+              <!-- ✏️ Phiên bản Minecraft -->
+              <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.20.1</span>
+              <!-- ✏️ Số lượng mod -->
+              <span class="badge badge-mods"><i class="fa-solid fa-puzzle-piece"></i>&nbsp; 150 mods</span>
+              <span class="badge badge-new">MỚI</span>
+            </div>
+          </div>
+        </div>
+        <!-- ✏️ Mô tả modpack -->
+        <p class="modpack-desc">
+          Mô tả chi tiết về modpack: chủ đề, phong cách chơi, những điểm nổi bật
+          khiến pack này khác biệt. Có thể đề cập vài mod chính hoặc tính năng đặc sắc.
+        </p>
+        <div class="modpack-footer">
+          <div class="modpack-stats">
+            <span class="stat"><i class="fa-solid fa-download"></i> 1.2k lượt tải</span>
+            <span class="stat"><i class="fa-solid fa-star"></i> 4.8 / 5</span>
+          </div>
+          <!-- ✏️ Link download thật -->
+          <a href="#" class="btn-red"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </article>
+
+      <!-- ====== MODPACK 2 ====== -->
+      <article class="modpack-card">
+        <div class="modpack-header">
+          <div class="modpack-icon"><i class="fa-solid fa-microchip"></i></div>
+          <div class="modpack-info">
+            <div class="label">PROJECT BETA</div>
+            <h3 class="modpack-name">[Tên Modpack 2]</h3>
+            <div class="modpack-badges">
+              <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.19.2</span>
+              <span class="badge badge-mods"><i class="fa-solid fa-puzzle-piece"></i>&nbsp; 200 mods</span>
+            </div>
+          </div>
+        </div>
+        <p class="modpack-desc">
+          Mô tả chi tiết về modpack: chủ đề, phong cách chơi, những điểm nổi bật
+          khiến pack này khác biệt. Có thể đề cập vài mod chính hoặc tính năng đặc sắc.
+        </p>
+        <div class="modpack-footer">
+          <div class="modpack-stats">
+            <span class="stat"><i class="fa-solid fa-download"></i> 876 lượt tải</span>
+            <span class="stat"><i class="fa-solid fa-star"></i> 4.6 / 5</span>
+          </div>
+          <a href="#" class="btn-red"><i class="fa-solid fa-eye"></i> Xem chi tiết</a>
+        </div>
+      </article>
+
+      <!-- ====== MODPACK 3 ====== -->
+      <article class="modpack-card">
+        <div class="modpack-header">
+          <div class="modpack-icon"><i class="fa-solid fa-flask"></i></div>
+          <div class="modpack-info">
+            <div class="label">PROJECT GAMMA</div>
+            <h3 class="modpack-name">[Tên Modpack 3]</h3>
+            <div class="modpack-badges">
+              <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.21</span>
+              <span class="badge badge-mods"><i class="fa-solid fa-puzzle-piece"></i>&nbsp; 80 mods</span>
+              <span class="badge badge-new">WIP</span>
+            </div>
+          </div>
+        </div>
+        <p class="modpack-desc">
+          Mô tả chi tiết về modpack: chủ đề, phong cách chơi, những điểm nổi bật
+          khiến pack này khác biệt. Có thể đề cập vài mod chính hoặc tính năng đặc sắc.
+        </p>
+        <div class="modpack-footer">
+          <div class="modpack-stats">
+            <span class="stat"><i class="fa-solid fa-download"></i> Beta</span>
+            <span class="stat"><i class="fa-solid fa-clock"></i> Đang phát triển</span>
+          </div>
+          <a href="#" class="btn-red"><i class="fa-solid fa-download"></i> Beta Test</a>
+        </div>
+      </article>
+<!-- ====== MODPACK 2 ====== -->
+      <article class="modpack-card">
+        <div class="modpack-header">
+          <div class="modpack-icon"><i class="fa-solid fa-microchip"></i></div>
+          <div class="modpack-info">
+            <div class="label">PROJECT BETA</div>
+            <h3 class="modpack-name">[Tên Modpack 2]</h3>
+            <div class="modpack-badges">
+              <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.19.2</span>
+              <span class="badge badge-mods"><i class="fa-solid fa-puzzle-piece"></i>&nbsp; 200 mods</span>
+            </div>
+          </div>
+        </div>
+        <p class="modpack-desc">
+          Mô tả chi tiết về modpack: chủ đề, phong cách chơi, những điểm nổi bật
+          khiến pack này khác biệt. Có thể đề cập vài mod chính hoặc tính năng đặc sắc.
+        </p>
+        <div class="modpack-footer">
+          <div class="modpack-stats">
+            <span class="stat"><i class="fa-solid fa-download"></i> 876 lượt tải</span>
+            <span class="stat"><i class="fa-solid fa-star"></i> 4.6 / 5</span>
+          </div>
+          <a href="#" class="btn-red"><i class="fa-solid fa-eye"></i> Xem chi tiết</a>
+        </div>
+      </article>
+<!-- ====== MODPACK 2 ====== -->
+      <article class="modpack-card">
+        <div class="modpack-header">
+          <div class="modpack-icon"><i class="fa-solid fa-microchip"></i></div>
+          <div class="modpack-info">
+            <div class="label">PROJECT BETA</div>
+            <h3 class="modpack-name">[Tên Modpack 2]</h3>
+            <div class="modpack-badges">
+              <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.19.2</span>
+              <span class="badge badge-mods"><i class="fa-solid fa-puzzle-piece"></i>&nbsp; 200 mods</span>
+            </div>
+          </div>
+        </div>
+        <p class="modpack-desc">
+          Mô tả chi tiết về modpack: chủ đề, phong cách chơi, những điểm nổi bật
+          khiến pack này khác biệt. Có thể đề cập vài mod chính hoặc tính năng đặc sắc.
+        </p>
+        <div class="modpack-footer">
+          <div class="modpack-stats">
+            <span class="stat"><i class="fa-solid fa-download"></i> 876 lượt tải</span>
+            <span class="stat"><i class="fa-solid fa-star"></i> 4.6 / 5</span>
+          </div>
+          <a href="#" class="btn-red"><i class="fa-solid fa-eye"></i> Xem chi tiết</a>
+        </div>
+      </article>
+      <!-- ====== THÊM MODPACK MỚI: Copy block bên dưới rồi điền nội dung ======
+      <article class="modpack-card">
+        <div class="modpack-header">
+          <div class="modpack-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="modpack-info">
+            <div class="label">PROJECT DELTA</div>
+            <h3 class="modpack-name">Tên Modpack Mới</h3>
+            <div class="modpack-badges">
+              <span class="badge badge-mc">MC X.X.X</span>
+              <span class="badge badge-mods">X mods</span>
+            </div>
+          </div>
+        </div>
+        <p class="modpack-desc">Mô tả về modpack...</p>
+        <div class="modpack-footer">
+          <div class="modpack-stats">
+            <span class="stat"><i class="fa-solid fa-download"></i> 0 lượt tải</span>
+          </div>
+          <a href="#" class="btn-red"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </article>
+      ====================================================================== -->
+
+    </div><!-- /modpack-list -->
+
+  </div><!-- /page-wrapper -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>[TÊN]</span>.BLOG</div>
+      <p class="footer-copy mono">© 2025 [Tên của bạn] — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+</body>
+</html>

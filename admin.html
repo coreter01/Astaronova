@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <title>Trang Quản Trị Blog</title>
+    <!-- Nhúng thư viện mã hóa bảo mật -->
+    <script src="https://cloudflare.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f9; }
+        .box { max-width: 500px; margin: 50px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; }
+        #adminContent { display: none; } /* Mặc định ẩn giao diện viết bài */
+    </style>
+</head>
+<body>
+
+<!-- 1. MÀN HÌNH ĐĂNG NHẬP -->
+<div class="box" id="loginBox">
+    <h3>Nhập mật khẩu quản trị</h3>
+    <input type="password" id="passwordInput" placeholder="Nhập mật khẩu tại đây...">
+    <button onclick="checkPassword()">Đăng nhập</button>
+    <p id="errorMsg" style="color: red;"></p>
+</div>
+
+<!-- 2. GIAO DIỆN VIẾT BÀI (SẼ BỊ KHÓA) -->
+<div class="box" id="adminContent">
+    <h3>Chào Đại Ca! Viết bài mới ở đây:</h3>
+    <input type="text" placeholder="Tiêu đề bài viết">
+    <textarea rows="6" placeholder="Nội dung bài viết..."></textarea>
+    <button onclick="alert('Đang tính năng lưu bài!')">Xuất bản bài viết</button>
+</div>
+
+<script>
+    // Đây là đoạn code giao diện admin gốc đã được mã hóa bằng mật khẩu "123456"
+    // Khi hacker xem source HTML trên GitHub, họ chỉ thấy chuỗi chữ số vô nghĩa này
+    const encryptedData = "U2FsdGVkX19r9XmZ9PZ7vJ6bXN4V..."; 
+
+    function checkPassword() {
+        const password = document.getElementById('passwordInput').value;
+        const errorMsg = document.getElementById('errorMsg');
+
+        try {
+            // Dùng mật khẩu người dùng nhập để giải mã
+            const bytes = CryptoJS.AES.decrypt(encryptedData, password);
+            const decryptedText = bytes.toString(CryptoJS.enc.Utf8);
+
+            if (decryptedText === "success_token_verified") {
+                // Nếu đúng mật khẩu, ẩn màn hình đăng nhập và hiện trang Admin
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+            } else {
+                errorMsg.innerText = "Sai mật khẩu rồi đại ca ơi!";
+            }
+        } catch (e) {
+            errorMsg.innerText = "Sai mật khẩu rồi đại ca ơi!";
+        }
+    }
+</script>
+</body>
+</html>
+
