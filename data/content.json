@@ -1,36 +1,169 @@
 {
   "version": 1,
   "tags": [
-    { "id": "warhammer-40k", "label": "Warhammer 40K", "en": "Warhammer 40K", "note": "Fanfiction / Bối cảnh vũ trụ 40K: Space Marine, Inquisition, Chaos, Tech-Heresy" },
-    { "id": "military", "label": "Quân sự / Chiến tranh", "en": "Military / Ground & Space Warfare" },
-    { "id": "grimdark", "label": "Khoa học viễn tưởng đen tối", "en": "Grimdark Sci-Fi" },
-    { "id": "engineering", "label": "Kỹ thuật / Cơ khí", "en": "Engineering / Hard Tech / Salvage" },
-    { "id": "action", "label": "Hành động", "en": "Action" },
-    { "id": "rational", "label": "Duy lý / Thực dụng", "en": "Rational / Pragmatic" },
-
-    { "id": "isekai", "label": "Xuyên không", "en": "Isekai / Transmigration" },
-    { "id": "system", "label": "Hệ thống", "en": "System" },
-    { "id": "academy", "label": "Học viện", "en": "Academy" },
-    { "id": "adventure", "label": "Thám hiểm / Phiêu lưu", "en": "Adventure / Exploration" },
-    { "id": "slice-comedy", "label": "Đời thường / Hài hước", "en": "Slice of Life / Comedy" },
-
-    { "id": "naval-warship", "label": "Hải quân / Tàu chiến", "en": "Naval / Warship" },
-    { "id": "alt-history", "label": "Lịch sử thay thế", "en": "Alternate History" },
-    { "id": "sci-fi", "label": "Khoa học viễn tưởng", "en": "Sci-Fi" },
-    { "id": "kancolle", "label": "Kantai Collection / KanColle", "en": "Kantai Collection", "note": "Hạm nương – xuất hiện ở ngoại truyện 2056" },
-    { "id": "arpeggio", "label": "Arpeggio of Blue Steel", "en": "Arpeggio of Blue Steel", "note": "Fleet of Fog – xuất hiện ở phần 2056" },
-    { "id": "crossover", "label": "Crossover", "en": "Crossover", "note": "Giao thoa đa vũ trụ" },
-
-    { "id": "villainess", "label": "Nữ phụ phản diện", "en": "Villainess" },
-    { "id": "yuri", "label": "Bách hợp", "en": "Yuri / Girls' Love", "note": "Tuyến tình cảm giữa Châu và Khương Lạc" },
-    { "id": "naval-military", "label": "Hải quân / Quân sự", "en": "Naval / Military" },
-    { "id": "comedy", "label": "Hài hước", "en": "Comedy" }
+    {
+      "id": "warhammer-40k",
+      "label": "Warhammer 40K",
+      "en": "Warhammer 40K",
+      "note": "Fanfiction / Bối cảnh vũ trụ 40K: Space Marine, Inquisition, Chaos, Tech-Heresy"
+    },
+    {
+      "id": "military",
+      "label": "Quân sự / Chiến tranh",
+      "en": "Military / Ground & Space Warfare"
+    },
+    {
+      "id": "grimdark",
+      "label": "Khoa học viễn tưởng đen tối",
+      "en": "Grimdark Sci-Fi"
+    },
+    {
+      "id": "engineering",
+      "label": "Kỹ thuật / Cơ khí",
+      "en": "Engineering / Hard Tech / Salvage"
+    },
+    {
+      "id": "action",
+      "label": "Hành động",
+      "en": "Action"
+    },
+    {
+      "id": "rational",
+      "label": "Duy lý / Thực dụng",
+      "en": "Rational / Pragmatic"
+    },
+    {
+      "id": "isekai",
+      "label": "Xuyên không",
+      "en": "Isekai / Transmigration"
+    },
+    {
+      "id": "system",
+      "label": "Hệ thống",
+      "en": "System"
+    },
+    {
+      "id": "academy",
+      "label": "Học viện",
+      "en": "Academy"
+    },
+    {
+      "id": "adventure",
+      "label": "Thám hiểm / Phiêu lưu",
+      "en": "Adventure / Exploration"
+    },
+    {
+      "id": "slice-comedy",
+      "label": "Đời thường / Hài hước",
+      "en": "Slice of Life / Comedy"
+    },
+    {
+      "id": "naval-warship",
+      "label": "Hải quân / Tàu chiến",
+      "en": "Naval / Warship"
+    },
+    {
+      "id": "alt-history",
+      "label": "Lịch sử thay thế",
+      "en": "Alternate History"
+    },
+    {
+      "id": "sci-fi",
+      "label": "Khoa học viễn tưởng",
+      "en": "Sci-Fi"
+    },
+    {
+      "id": "kancolle",
+      "label": "Kantai Collection / KanColle",
+      "en": "Kantai Collection",
+      "note": "Hạm nương – xuất hiện ở ngoại truyện 2056"
+    },
+    {
+      "id": "arpeggio",
+      "label": "Arpeggio of Blue Steel",
+      "en": "Arpeggio of Blue Steel",
+      "note": "Fleet of Fog – xuất hiện ở phần 2056"
+    },
+    {
+      "id": "crossover",
+      "label": "Crossover",
+      "en": "Crossover",
+      "note": "Giao thoa đa vũ trụ"
+    },
+    {
+      "id": "villainess",
+      "label": "Nữ phụ phản diện",
+      "en": "Villainess"
+    },
+    {
+      "id": "yuri",
+      "label": "Bách hợp",
+      "en": "Yuri / Girls' Love",
+      "note": "Tuyến tình cảm giữa Châu và Khương Lạc"
+    },
+    {
+      "id": "naval-military",
+      "label": "Hải quân / Quân sự",
+      "en": "Naval / Military"
+    },
+    {
+      "id": "comedy",
+      "label": "Hài hước",
+      "en": "Comedy"
+    }
   ],
   "tagGroups": [
-    { "id": "grimdark", "label": "Grimdark · 40K", "icon": "fa-skull", "tags": ["warhammer-40k", "military", "grimdark", "engineering", "action", "rational"] },
-    { "id": "adventure", "label": "Phiêu lưu · Đời thường", "icon": "fa-compass", "tags": ["isekai", "system", "academy", "adventure", "slice-comedy"] },
-    { "id": "naval", "label": "Hải quân · Lịch sử thay thế", "icon": "fa-anchor", "tags": ["naval-warship", "alt-history", "sci-fi", "kancolle", "arpeggio", "crossover"] },
-    { "id": "villainess", "label": "Villainess · Bách hợp", "icon": "fa-masks-theater", "tags": ["isekai", "system", "villainess", "yuri", "naval-military", "comedy"] }
+    {
+      "id": "grimdark",
+      "label": "Grimdark · 40K",
+      "icon": "fa-skull",
+      "tags": [
+        "warhammer-40k",
+        "military",
+        "grimdark",
+        "engineering",
+        "action",
+        "rational"
+      ]
+    },
+    {
+      "id": "adventure",
+      "label": "Phiêu lưu · Đời thường",
+      "icon": "fa-compass",
+      "tags": [
+        "isekai",
+        "system",
+        "academy",
+        "adventure",
+        "slice-comedy"
+      ]
+    },
+    {
+      "id": "naval",
+      "label": "Hải quân · Lịch sử thay thế",
+      "icon": "fa-anchor",
+      "tags": [
+        "naval-warship",
+        "alt-history",
+        "sci-fi",
+        "kancolle",
+        "arpeggio",
+        "crossover"
+      ]
+    },
+    {
+      "id": "villainess",
+      "label": "Villainess · Bách hợp",
+      "icon": "fa-masks-theater",
+      "tags": [
+        "isekai",
+        "system",
+        "villainess",
+        "yuri",
+        "naval-military",
+        "comedy"
+      ]
+    }
   ],
   "stories": [
     {
@@ -40,12 +173,42 @@
       "cover": "https://res.cloudinary.com/dev2l8rm8/image/upload/v1781531339/acheron_ol1fwr.jpg",
       "status": "ongoing",
       "totalChapters": 6,
-      "tags": ["warhammer-40k", "military", "grimdark", "engineering", "action", "rational"],
+      "tags": [
+        "warhammer-40k",
+        "military",
+        "grimdark",
+        "engineering",
+        "action",
+        "rational"
+      ],
       "chapters": [
-        { "n": 1, "title": "Xương Sắt, Lửa Xám", "url": "iron-outlaws-chuong-1.html", "readMin": 10 },
-        { "n": 2, "title": "Ground War — Ranh Giới Áp Suất", "url": "iron-outlaws-chuong-2.html", "readMin": 12 }
+        {
+          "n": 1,
+          "title": "Xương Sắt, Lửa Xám",
+          "url": "iron-outlaws-chuong-1.html",
+          "readMin": 10
+        },
+        {
+          "n": 2,
+          "title": "Ground War — Ranh Giới Áp Suất",
+          "url": "iron-outlaws-chuong-2.html",
+          "readMin": 12
+        }
       ]
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "slug": "mo-bat-blog-hehee-29-11-2026",
+      "title": "Mở Bát Blog hehee 29/11/2026",
+      "summary": "",
+      "date": "2026-11-29T15:40:12.644Z",
+      "tags": [
+        "Thông báo",
+        "nhật ký web"
+      ],
+      "author": "mei",
+      "authorName": "Mei meo meo"
+    }
+  ]
 }
