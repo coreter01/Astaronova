@@ -204,5 +204,15 @@
       ]
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "slug": "blog",
+      "title": "Blog",
+      "summary": "",
+      "date": "2026-11-29T11:14:16.266Z",
+      "tags": [
+        "Thông báo"
+      ]
+    }
+  ]
 }
