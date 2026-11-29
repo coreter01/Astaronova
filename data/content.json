@@ -296,7 +296,15 @@
     },
     {
       "id": "ngoai-truyen-combined-fleet",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Ngoại truyện: Cá voi lạc vịnh(1-4)",
+          "file": "content/ngoai-truyen-combined-fleet/001.md",
+          "date": "2026-11-29T17:18:27.353Z",
+          "readMin": 31
+        }
+      ],
       "title": "Ngoại truyện Combined Fleet",
       "synopsis": "Tam đại phá hoại và hành trình quậy tung Trấn thủ phủ của Kancollec",
       "status": "ongoing",
