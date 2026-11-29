@@ -198,7 +198,15 @@
     },
     {
       "id": "xuyen-khong-vao-hsr-he-thong-dung-ho-ta-nua",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Thử viết",
+          "file": "content/xuyen-khong-vao-hsr-he-thong-dung-ho-ta-nua/001.md",
+          "date": "2026-11-29T15:46:17.525Z",
+          "readMin": 26
+        }
+      ],
       "title": "Xuyên không vào HSR hệ thống đừng hố ta nữa",
       "synopsis": "( Truyện này được Aha tài trợ chi tiết nào không hợp lí thì tự não bổ do Aha)",
       "status": "ongoing",
