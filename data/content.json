@@ -221,7 +221,15 @@
     },
     {
       "id": "nu-phu-ac-doc-nay-co-thiet-giap-ham",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Chương 1-chương 10",
+          "file": "content/nu-phu-ac-doc-nay-co-thiet-giap-ham/001.md",
+          "date": "2026-11-29T16:12:09.977Z",
+          "readMin": 103
+        }
+      ],
       "title": "Nữ phụ ác độc này có thiết giáp hạm",
       "synopsis": "Báo thủ và các báo thủ và hành trình giải mã và sống sót trong game",
       "status": "ongoing",
