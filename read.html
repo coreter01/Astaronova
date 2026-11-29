@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đang tải chương… | Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Thanh tiến trình đọc -->
+  <div id="read-progress"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html">Modpacks</a></li>
+          <li><a href="stories.html" class="active">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    Trang đọc cho các chương đăng từ admin.html (read.html?s=<truyện>&c=<số chương>).
+    Chương 1-2 của Iron Outlaws vẫn là file HTML viết tay; trang này dùng cùng
+    giao diện (style.css) nên nhìn giống hệt.
+  -->
+  <div class="reader-wrapper">
+
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="stories.html">Stories</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="current" id="bc-current">Đang tải…</span>
+    </nav>
+
+    <div class="story-header">
+      <div class="story-series" id="r-series">&nbsp;</div>
+      <h1 class="story-main-title" id="r-title">…</h1>
+      <p class="story-chapter-title" id="r-chapter"></p>
+    </div>
+
+    <div class="story-meta-bar" id="r-meta" hidden></div>
+
+    <article class="story-content" id="story-body">
+      <p class="reader-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Đang tải nội dung…</p>
+    </article>
+
+    <div class="chapter-end" id="r-end" hidden></div>
+
+    <nav class="chapter-nav" id="r-nav" hidden>
+      <a href="#" id="nav-prev" class="disabled"><i class="fa-solid fa-arrow-left"></i> Chương trước</a>
+      <a href="stories.html" class="back-to-list"><i class="fa-solid fa-grid-2"></i> Danh sách truyện</a>
+      <a href="#" id="nav-next" class="disabled">Chương tiếp <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="md.js"></script>
+  <script src="site-data.js"></script>
+  <script src="reader-progress.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+
+      function fail(msg) {
+        document.title = 'Không tìm thấy chương | Astaronova.BLOG';
+        $('r-title').textContent = 'Không tìm thấy';
+        $('bc-current').textContent = 'Lỗi';
+        $('story-body').innerHTML = '<p class="reader-state"><i class="fa-solid fa-triangle-exclamation"></i> ' +
+          Site.esc(msg) + '</p><p class="reader-state"><a href="stories.html" class="read-link">Về danh sách truyện</a></p>';
+      }
+
+      function setNav(id, story, ch) {
+        var a = $(id);
+        if (ch) { a.href = Site.chapterUrl(story, ch); a.classList.remove('disabled'); }
+        else { a.removeAttribute('href'); a.classList.add('disabled'); }
+      }
+
+      async function main() {
+        var q = new URLSearchParams(location.search);
+        var sid = q.get('s'), n = parseInt(q.get('c'), 10);
+        if (!sid || !n) return fail('Thiếu thông tin truyện / số chương trong đường dẫn.');
+
+        var data = await Site.load();
+        var story = data.stories.filter(function (s) { return s.id === sid; })[0];
+        if (!story) return fail('Không có truyện "' + sid + '".');
+
+        var chs = Site.sortedChapters(story);
+        var idx = -1;
+        chs.forEach(function (c, i) { if (c.n === n) idx = i; });
+        if (idx < 0) return fail('Truyện "' + story.title + '" chưa có chương ' + n + '.');
+        var ch = chs[idx];
+
+        // Chương viết tay cũ: chuyển thẳng tới file HTML của nó
+        if (ch.url && !ch.file) { location.replace(ch.url); return; }
+
+        var res = await fetch(ch.file, { cache: 'no-cache' });
+        if (!res.ok) return fail('Không tải được nội dung chương (' + res.status + '). Nếu vừa đăng, đợi GitHub Pages cập nhật 1–2 phút rồi tải lại.');
+        var md = await res.text();
+
+        var chTitle = 'Chương ' + Site.roman(n) + ': ' + ch.title;
+        document.title = story.title + ' — ' + chTitle + ' | Astaronova.BLOG';
+        $('bc-current').textContent = story.title + ' — Chương ' + Site.roman(n);
+        $('r-series').textContent = story.title + ' · Chương ' + n + (story.totalChapters ? ' / ' + story.totalChapters : '');
+        $('r-title').textContent = story.title;
+        $('r-chapter').textContent = chTitle;
+
+        var st = Site.status(story.status);
+        var meta = $('r-meta');
+        meta.innerHTML =
+          (story.tags.length ? '<span class="meta-item"><i class="fa-solid fa-tag"></i> ' + Site.genreChips(story, data, 3) + '</span>' : '') +
+          '<span class="meta-item"><i class="fa-solid fa-book-open"></i> Chương ' + n + (story.totalChapters ? ' / ' + story.totalChapters : '') + '</span>' +
+          (ch.readMin ? '<span class="meta-item"><i class="fa-solid fa-clock"></i> ~' + Number(ch.readMin) + ' phút đọc</span>' : '') +
+          '<span class="meta-item"><i class="fa-solid fa-circle" style="color:var(--red);font-size:0.5rem;"></i> ' + st.label + '</span>';
+        meta.hidden = false;
+
+        $('story-body').innerHTML = MiniMD.render(md);
+
+        var hasNext = idx < chs.length - 1;
+        $('r-end').innerHTML = '<p class="end-marker">— ' +
+          (hasNext ? 'Hết chương ' + n : (story.status === 'completed' ? 'Hết truyện' : '<span>Còn tiếp</span>')) + ' —</p>';
+        $('r-end').hidden = false;
+
+        setNav('nav-prev', story, idx > 0 ? chs[idx - 1] : null);
+        setNav('nav-next', story, hasNext ? chs[idx + 1] : null);
+        $('r-nav').hidden = false;
+
+        if (window.ReaderProgress) ReaderProgress.refresh();
+      }
+
+      main().catch(function (e) { fail('Không tải được dữ liệu: ' + e.message); });
+    })();
+  </script>
+</body>
+</html>

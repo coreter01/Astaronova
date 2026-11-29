@@ -20,6 +20,7 @@
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="modpacks.html">Modpacks</a></li>
           <li><a href="stories.html">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="Beta.html">Beta</a></li>
         </ul>
@@ -71,8 +72,8 @@
         <a href="stories.html" class="btn-outline">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
-      <!-- Grid 4 truyện preview — ✏️ Chỉnh nội dung tương tự stories.html -->
-      <div class="stories-grid">
+      <!-- Dựng từ data/content.json (tối đa 4 truyện mới cập nhật). Card dưới đây là bản dự phòng. -->
+      <div class="stories-grid" id="home-stories">
 
         <article class="story-card">
           <div class="story-cover">
@@ -92,55 +93,23 @@
           </div>
         </article>
 
-        <article class="story-card">
-          <div class="story-cover">
-            <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-            <span class="genre-badge">Fantasy</span>
-          </div>
-          <div class="story-body">
-            <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 8 chương</span></div>
-            <h3 class="story-title">[Tiêu đề truyện 2]</h3>
-            <p class="story-excerpt">Mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh của tác phẩm.</p>
-            <div class="story-footer">
-              <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-              <span class="status">Hoàn thành</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="story-card">
-          <div class="story-cover">
-            <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-            <span class="genre-badge">Horror</span>
-          </div>
-          <div class="story-body">
-            <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 5 chương</span></div>
-            <h3 class="story-title">[Tiêu đề truyện 3]</h3>
-            <p class="story-excerpt">Mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh của tác phẩm.</p>
-            <div class="story-footer">
-              <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-              <span class="status ongoing">Đang viết</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="story-card">
-          <div class="story-cover">
-            <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-            <span class="genre-badge">Action</span>
-          </div>
-          <div class="story-body">
-            <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 20 chương</span></div>
-            <h3 class="story-title">[Tiêu đề truyện 4]</h3>
-            <p class="story-excerpt">Mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh của tác phẩm.</p>
-            <div class="story-footer">
-              <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-              <span class="status">Hoàn thành</span>
-            </div>
-          </div>
-        </article>
-
       </div>
+    </section>
+
+    <!-- ============================================================
+         BÀI VIẾT MỚI — chỉ hiện khi đã có bài đăng từ admin.html
+    ============================================================ -->
+    <section class="preview-section" id="home-posts-section" hidden>
+      <div class="preview-header">
+        <div class="section-divider" style="flex:1; margin-bottom:0;">
+          <div class="icon-box">
+            <i class="fa-solid fa-feather-pointed"></i>
+            <h2 class="section-title">BÀI VIẾT <span>MỚI</span></h2>
+          </div>
+        </div>
+        <a href="blog.html" class="btn-outline">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="post-grid" id="home-posts"></div>
     </section>
 
     <!-- ============================================================
@@ -233,13 +202,12 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <div class="footer-brand"><span>[TÊN]</span>.BLOG</div>
-      <p class="footer-copy mono">© 2025 [Tên của bạn] — All rights reserved</p>
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
       <div class="footer-socials">
-        <!-- ✏️ Thay href="#" bằng link thật -->
-        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
-        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
@@ -250,6 +218,26 @@
     const menu   = document.getElementById('navMenu');
     toggle.addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="site-data.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+    Site.load().then(function (data) {
+      // Truyện nổi bật: 4 truyện cập nhật gần đây nhất (thứ tự trong JSON)
+      if (data.stories.length) {
+        var grid = document.getElementById('home-stories');
+        grid.innerHTML = data.stories.slice(0, 4).map(function (s) { return Site.storyCard(s, data); }).join('');
+        Site.bindCardClicks(grid);
+      }
+      // Bài viết mới
+      var posts = Site.sortedPosts(data).slice(0, 3);
+      if (posts.length) {
+        var pg = document.getElementById('home-posts');
+        pg.innerHTML = posts.map(function (p) { return Site.postCard(p, data); }).join('');
+        Site.bindCardClicks(pg);
+        document.getElementById('home-posts-section').hidden = false;
+      }
+    }).catch(function () { /* giữ nội dung dự phòng */ });
   </script>
 </body>
 </html>

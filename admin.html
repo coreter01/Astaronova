@@ -3,67 +3,609 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home — Astaronova.BLOG</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bảng điều khiển — Astaronova.BLOG</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-    <title>Trang Quản Trị Blog</title>
-    <!-- Nhúng thư viện mã hóa bảo mật -->
-    <script src="https://cloudflare.com"></script>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f9; }
-        .box { max-width: 500px; margin: 50px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        button { background: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; }
-        #adminContent { display: none; } /* Mặc định ẩn giao diện viết bài */
-    </style>
-</head>
-<body>
+<body class="admin-page">
 
-<!-- 1. MÀN HÌNH ĐĂNG NHẬP -->
-<div class="box" id="loginBox">
-    <h3>Nhập mật khẩu quản trị</h3>
-    <input type="password" id="passwordInput" placeholder="Nhập mật khẩu tại đây...">
-    <button onclick="checkPassword()">Đăng nhập</button>
-    <p id="errorMsg" style="color: red;"></p>
-</div>
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html"><i class="fa-solid fa-arrow-left"></i>&nbsp; Về trang chủ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<!-- 2. GIAO DIỆN VIẾT BÀI (SẼ BỊ KHÓA) -->
-<div class="box" id="adminContent">
-    <h3>Chào Đại Ca! Viết bài mới ở đây:</h3>
-    <input type="text" placeholder="Tiêu đề bài viết">
-    <textarea rows="6" placeholder="Nội dung bài viết..."></textarea>
-    <button onclick="alert('Đang tính năng lưu bài!')">Xuất bản bài viết</button>
-</div>
+  <div class="page-wrapper admin-wrap">
 
-<script>
-    // Đây là đoạn code giao diện admin gốc đã được mã hóa bằng mật khẩu "123456"
-    // Khi hacker xem source HTML trên GitHub, họ chỉ thấy chuỗi chữ số vô nghĩa này
-    const encryptedData = "U2FsdGVkX19r9XmZ9PZ7vJ6bXN4V..."; 
+    <div class="section-divider">
+      <div class="icon-box">
+        <i class="fa-solid fa-terminal"></i>
+        <h1 class="section-title">BẢNG <span>ĐIỀU KHIỂN</span></h1>
+      </div>
+    </div>
 
-    function checkPassword() {
-        const password = document.getElementById('passwordInput').value;
-        const errorMsg = document.getElementById('errorMsg');
+    <!-- ============================================================
+         1. KẾT NỐI GITHUB
+         Đăng nhập = dán token GitHub. GitHub tự kiểm tra token, nên đây là
+         xác thực thật (khác với ô mật khẩu phía trình duyệt trước đây).
+    ============================================================ -->
+    <section class="panel" id="panel-connect">
+      <div class="panel-head">
+        <span class="label"><i class="fa-brands fa-github"></i>&nbsp; 01 · KẾT NỐI GITHUB</span>
+        <span class="conn-state" id="conn-state">Chưa kết nối</span>
+      </div>
 
-        try {
-            // Dùng mật khẩu người dùng nhập để giải mã
-            const bytes = CryptoJS.AES.decrypt(encryptedData, password);
-            const decryptedText = bytes.toString(CryptoJS.enc.Utf8);
+      <div class="field-row">
+        <label class="field"><span>Chủ repo (owner)</span><input id="cfg-owner" type="text" value="coreter01" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Tên repo</span><input id="cfg-repo" type="text" value="Astaronova" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Nhánh (branch)</span><input id="cfg-branch" type="text" value="main" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <label class="field"><span>Personal Access Token</span>
+        <input id="cfg-token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="check"><input type="checkbox" id="cfg-remember"> Nhớ token trên thiết bị này (nếu không, token chỉ sống tới khi đóng tab)</label>
 
-            if (decryptedText === "success_token_verified") {
-                // Nếu đúng mật khẩu, ẩn màn hình đăng nhập và hiện trang Admin
-                document.getElementById('loginBox').style.display = 'none';
-                document.getElementById('adminContent').style.display = 'block';
-            } else {
-                errorMsg.innerText = "Sai mật khẩu rồi đại ca ơi!";
-            }
-        } catch (e) {
-            errorMsg.innerText = "Sai mật khẩu rồi đại ca ơi!";
-        }
+      <div class="btn-row">
+        <button type="button" class="btn-red" id="btn-connect"><i class="fa-solid fa-plug"></i> Kết nối</button>
+        <button type="button" class="btn-outline" id="btn-disconnect" hidden>Ngắt kết nối &amp; xóa token</button>
+      </div>
+
+      <details class="help">
+        <summary>Cách tạo token (làm 1 lần)</summary>
+        <ol>
+          <li>GitHub → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+          <li><b>Repository access:</b> chọn <i>Only select repositories</i> → chỉ repo của blog này.</li>
+          <li><b>Permissions → Repository permissions → Contents: Read and write</b> (không cần quyền nào khác).</li>
+          <li>Đặt hạn dùng ngắn (30–90 ngày), tạo token, copy rồi dán vào ô trên.</li>
+        </ol>
+        <p>Token được gửi thẳng từ trình duyệt tới <code>api.github.com</code>, không bao giờ được ghi vào repo. Ai không có token thì mở trang này cũng không đăng được gì.</p>
+      </details>
+    </section>
+
+    <!-- ============================================================
+         2. SOẠN & ĐĂNG
+    ============================================================ -->
+    <section class="panel" id="panel-work" hidden>
+      <div class="panel-head">
+        <span class="label"><i class="fa-solid fa-pen-nib"></i>&nbsp; 02 · SOẠN &amp; ĐĂNG</span>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" role="tab" data-tab="chapter"><i class="fa-solid fa-book-open"></i> Đăng chương</button>
+        <button type="button" class="admin-tab" role="tab" data-tab="post"><i class="fa-solid fa-feather-pointed"></i> Đăng bài viết</button>
+        <button type="button" class="admin-tab" role="tab" data-tab="story"><i class="fa-solid fa-plus"></i> Truyện mới</button>
+      </div>
+
+      <!-- ---------- ĐĂNG CHƯƠNG ---------- -->
+      <div class="tab-pane" id="tab-chapter">
+        <div class="field-row">
+          <label class="field grow"><span>Truyện</span><select id="c-story"></select></label>
+          <label class="field narrow"><span>Chương số</span><input id="c-n" type="number" min="1" step="1"></label>
+        </div>
+        <label class="field"><span>Tiêu đề chương</span><input id="c-title" type="text" placeholder="VD: Ranh Giới Áp Suất" autocomplete="off"></label>
+        <label class="field"><span>Nội dung</span>
+          <textarea id="c-body" rows="18" placeholder="Dán hoặc gõ nội dung chương ở đây…"></textarea>
+        </label>
+        <div class="meta-line mono" id="c-stats"></div>
+        <details class="help"><summary>Cú pháp định dạng</summary><div id="syntax-help-c"></div></details>
+        <div class="btn-row">
+          <button type="button" class="btn-outline" id="c-preview-btn"><i class="fa-solid fa-eye"></i> Xem trước</button>
+          <button type="button" class="btn-red" id="c-publish"><i class="fa-solid fa-paper-plane"></i> Đăng chương</button>
+        </div>
+        <div class="preview-box" id="c-preview" hidden>
+          <div class="preview-tag mono">XEM TRƯỚC</div>
+          <div class="story-content" id="c-preview-body"></div>
+        </div>
+      </div>
+
+      <!-- ---------- ĐĂNG BÀI VIẾT ---------- -->
+      <div class="tab-pane" id="tab-post" hidden>
+        <label class="field"><span>Tiêu đề bài viết</span><input id="p-title" type="text" autocomplete="off"></label>
+        <div class="field-row">
+          <label class="field grow"><span>Đường dẫn (slug)</span><input id="p-slug" type="text" autocomplete="off" spellcheck="false" placeholder="tự tạo từ tiêu đề"></label>
+          <label class="field grow"><span>Tag (cách nhau bằng dấu phẩy)</span><input id="p-tags" type="text" placeholder="thông báo, modpack, nhật ký" autocomplete="off"></label>
+        </div>
+        <label class="field"><span>Tóm tắt ngắn (hiện ở danh sách)</span><input id="p-summary" type="text" maxlength="220" autocomplete="off"></label>
+        <label class="field"><span>Nội dung</span><textarea id="p-body" rows="16" placeholder="Nội dung bài viết…"></textarea></label>
+        <div class="meta-line mono" id="p-stats"></div>
+        <details class="help"><summary>Cú pháp định dạng</summary><div id="syntax-help-p"></div></details>
+        <div class="btn-row">
+          <button type="button" class="btn-outline" id="p-preview-btn"><i class="fa-solid fa-eye"></i> Xem trước</button>
+          <button type="button" class="btn-red" id="p-publish"><i class="fa-solid fa-paper-plane"></i> Đăng bài viết</button>
+        </div>
+        <div class="preview-box" id="p-preview" hidden>
+          <div class="preview-tag mono">XEM TRƯỚC</div>
+          <div class="story-content post-body" id="p-preview-body"></div>
+        </div>
+      </div>
+
+      <!-- ---------- TRUYỆN MỚI ---------- -->
+      <div class="tab-pane" id="tab-story" hidden>
+        <div class="field-row">
+          <label class="field grow"><span>Tên truyện</span><input id="s-title" type="text" autocomplete="off"></label>
+          <label class="field grow"><span>Mã truyện (id, dùng trong link)</span><input id="s-id" type="text" autocomplete="off" spellcheck="false" placeholder="tự tạo từ tên"></label>
+        </div>
+        <label class="field"><span>Giới thiệu ngắn</span><textarea id="s-synopsis" rows="3"></textarea></label>
+        <div class="field-row">
+          <label class="field grow"><span>Link ảnh bìa (tuỳ chọn)</span><input id="s-cover" type="url" placeholder="https://…" autocomplete="off"></label>
+          <label class="field narrow"><span>Trạng thái</span>
+            <select id="s-status"><option value="ongoing">Đang viết</option><option value="completed">Hoàn thành</option><option value="hiatus">Tạm ngưng</option></select>
+          </label>
+          <label class="field narrow"><span>Tổng số chương dự kiến</span><input id="s-total" type="number" min="0" step="1" placeholder="vd 6"></label>
+        </div>
+        <div class="field"><span>Tag</span>
+          <div class="tag-picker" id="s-tags"></div>
+          <div class="field-row tag-add">
+            <input id="s-newtag" type="text" placeholder="Thêm tag mới (nếu chưa có trong danh sách)…" autocomplete="off">
+            <button type="button" class="btn-outline small" id="s-addtag">Thêm tag</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-red" id="s-publish"><i class="fa-solid fa-plus"></i> Tạo truyện</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. NHẬT KÝ
+    ============================================================ -->
+    <section class="panel" id="panel-log">
+      <div class="panel-head"><span class="label"><i class="fa-solid fa-list"></i>&nbsp; 03 · NHẬT KÝ</span></div>
+      <div class="log mono" id="log" aria-live="polite"><div class="log-line info">Sẵn sàng. Kết nối GitHub để bắt đầu.</div></div>
+    </section>
+
+  </div>
+
+  <script src="md.js"></script>
+  <script src="site-data.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+  (function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+
+    // ------------------------------------------------------------------
+    // Trạng thái
+    // ------------------------------------------------------------------
+    var token = '';
+    var cfg = { owner: '', repo: '', branch: 'main' };
+    var data = null;               // bản content.json tải lúc kết nối (chỉ để điền form)
+    var pendingTags = [];          // tag mới người dùng thêm ở tab "Truyện mới"
+    var selTags = new Set();
+
+    var CFG_KEY = 'ao_cfg', TOKEN_KEY = 'ao_token', DRAFT_KEY = 'ao_drafts';
+    function lsGet(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
+    function lsSet(store, k, v) { try { store.setItem(k, v); } catch (e) {} }
+    function lsDel(store, k) { try { store.removeItem(k); } catch (e) {} }
+
+    // ------------------------------------------------------------------
+    // Nhật ký
+    // ------------------------------------------------------------------
+    function log(msg, type, href) {
+      var line = document.createElement('div');
+      line.className = 'log-line ' + (type || 'info');
+      var time = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+      line.appendChild(document.createTextNode('[' + time + '] ' + msg + ' '));
+      if (href) {
+        var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Mở trang →'; line.appendChild(a);
+      }
+      var box = $('log'); box.appendChild(line); box.scrollTop = box.scrollHeight;
     }
-</script>
+
+    // ------------------------------------------------------------------
+    // Tiện ích
+    // ------------------------------------------------------------------
+    function slugify(s) {
+      return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    }
+    function pad3(n) { return String(n).padStart(3, '0'); }
+    function readMin(text) { return Math.max(1, Math.round(MiniMD.words(text) / 220)); }
+    function body(text) { return String(text).replace(/\r\n?/g, '\n').replace(/\s+$/, '') + '\n'; }
+
+    // ------------------------------------------------------------------
+    // GitHub API
+    // ------------------------------------------------------------------
+    function headers(extra) {
+      return Object.assign({
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Authorization': 'Bearer ' + token
+      }, extra || {});
+    }
+    function repoBase() { return '/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo); }
+
+    async function api(path, init) {
+      init = init || {};
+      var h = headers(init.body ? { 'Content-Type': 'application/json' } : null);
+      var res = await fetch('https://api.github.com' + path, { method: init.method || 'GET', headers: h, body: init.body, cache: 'no-store' });
+      if (!res.ok) {
+        var msg = res.statusText;
+        try { var j = await res.json(); if (j && j.message) msg = j.message; } catch (e) {}
+        var err = new Error(msg); err.status = res.status; throw err;
+      }
+      return res.status === 204 ? null : res.json();
+    }
+
+    // Đọc file text trực tiếp từ repo (luôn mới, không qua cache của GitHub Pages)
+    async function getText(path) {
+      var res = await fetch('https://api.github.com' + repoBase() + '/contents/' + encodeURI(path) + '?ref=' + encodeURIComponent(cfg.branch), {
+        headers: headers({ 'Accept': 'application/vnd.github.raw+json' }), cache: 'no-store'
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) { var e = new Error(res.statusText); e.status = res.status; throw e; }
+      return res.text();
+    }
+
+    // 1 commit chứa nhiều file (Git Data API) => đăng chương = file .md + content.json cùng lúc, hoặc không gì cả
+    async function commit(files, message) {
+      var base = repoBase();
+      var ref = await api(base + '/git/ref/heads/' + encodeURI(cfg.branch));
+      var headSha = ref.object.sha;
+      var head = await api(base + '/git/commits/' + headSha);
+      var tree = await api(base + '/git/trees', {
+        method: 'POST',
+        body: JSON.stringify({
+          base_tree: head.tree.sha,
+          tree: files.map(function (f) { return { path: f.path, mode: '100644', type: 'blob', content: f.content }; })
+        })
+      });
+      var c = await api(base + '/git/commits', { method: 'POST', body: JSON.stringify({ message: message, tree: tree.sha, parents: [headSha] }) });
+      await api(base + '/git/refs/heads/' + encodeURI(cfg.branch), { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) });
+      return c;
+    }
+
+    // Đọc content.json MỚI NHẤT -> áp thay đổi -> commit. Nếu nhánh vừa bị đổi (422/409) thì đọc lại và làm lại.
+    async function publish(build, message) {
+      for (var attempt = 0; attempt < 3; attempt++) {
+        var txt = await getText('data/content.json');
+        if (txt == null) throw new Error('Không thấy data/content.json trong repo. Hãy tải bản site mới (có thư mục data/) lên GitHub trước.');
+        var d = JSON.parse(txt);
+        var res = build(d);                       // có thể ném lỗi kiểm tra dữ liệu
+        var files = res.files.concat([{ path: 'data/content.json', content: JSON.stringify(d, null, 2) + '\n' }]);
+        try { await commit(files, message); data = d; return res; }
+        catch (e) { if ((e.status === 422 || e.status === 409) && attempt < 2) continue; throw e; }
+      }
+      throw new Error('Nhánh liên tục thay đổi, thử lại sau ít giây.');
+    }
+
+    function friendly(e) {
+      if (e.status === 401) return 'Token sai hoặc đã hết hạn.';
+      if (e.status === 403) return 'Token không đủ quyền (cần Contents: Read and write) hoặc bị giới hạn tốc độ.';
+      if (e.status === 404) return 'Không thấy repo/nhánh/file — kiểm tra lại owner, tên repo, nhánh, và token có được cấp cho repo này không.';
+      return e.message || String(e);
+    }
+
+    // ------------------------------------------------------------------
+    // Kết nối
+    // ------------------------------------------------------------------
+    function setConnected(on, text) {
+      $('conn-state').textContent = text;
+      $('conn-state').className = 'conn-state' + (on ? ' on' : '');
+      $('panel-work').hidden = !on;
+      $('btn-disconnect').hidden = !on;
+      $('btn-connect').innerHTML = on ? '<i class="fa-solid fa-rotate"></i> Kết nối lại' : '<i class="fa-solid fa-plug"></i> Kết nối';
+    }
+
+    async function connect() {
+      cfg.owner = $('cfg-owner').value.trim();
+      cfg.repo = $('cfg-repo').value.trim();
+      cfg.branch = $('cfg-branch').value.trim() || 'main';
+      token = $('cfg-token').value.trim();
+      if (!cfg.owner || !cfg.repo || !token) { log('Cần nhập owner, tên repo và token.', 'err'); return; }
+
+      $('btn-connect').disabled = true;
+      log('Đang kết nối tới ' + cfg.owner + '/' + cfg.repo + '…');
+      try {
+        var repo = await api(repoBase());
+        if (repo.permissions && repo.permissions.push === false) throw Object.assign(new Error('Token chỉ có quyền đọc.'), { status: 403 });
+        var txt = await getText('data/content.json');
+        if (txt == null) throw new Error('Repo chưa có data/content.json. Hãy tải bản site mới (có thư mục data/) lên GitHub 1 lần trước.');
+        data = JSON.parse(txt);
+
+        lsSet(localStorage, CFG_KEY, JSON.stringify(cfg));
+        if ($('cfg-remember').checked) { lsSet(localStorage, TOKEN_KEY, token); lsDel(sessionStorage, TOKEN_KEY); }
+        else { lsSet(sessionStorage, TOKEN_KEY, token); lsDel(localStorage, TOKEN_KEY); }
+
+        setConnected(true, '● ' + repo.full_name + ' · ' + cfg.branch);
+        fillStories(); renderTagPicker();
+        log('Đã kết nối ' + repo.full_name + ' (' + data.stories.length + ' truyện, ' + data.posts.length + ' bài viết).', 'ok');
+      } catch (e) {
+        setConnected(false, 'Chưa kết nối');
+        log('Kết nối thất bại: ' + friendly(e), 'err');
+      } finally { $('btn-connect').disabled = false; }
+    }
+
+    function disconnect() {
+      token = ''; $('cfg-token').value = '';
+      lsDel(localStorage, TOKEN_KEY); lsDel(sessionStorage, TOKEN_KEY);
+      setConnected(false, 'Chưa kết nối');
+      log('Đã ngắt kết nối và xóa token khỏi trình duyệt.', 'info');
+    }
+
+    // ------------------------------------------------------------------
+    // Form: chọn truyện / số chương tự động
+    // ------------------------------------------------------------------
+    function fillStories() {
+      var sel = $('c-story'), keep = sel.value;
+      sel.innerHTML = '';
+      data.stories.forEach(function (s) {
+        var o = document.createElement('option'); o.value = s.id; o.textContent = s.title; sel.appendChild(o);
+      });
+      if (keep && data.stories.some(function (s) { return s.id === keep; })) sel.value = keep;
+      suggestChapter();
+    }
+    function currentStory() {
+      var id = $('c-story').value;
+      return data && data.stories.filter(function (s) { return s.id === id; })[0];
+    }
+    function suggestChapter() {
+      var s = currentStory();
+      if (!s) { $('c-n').value = ''; return; }
+      var max = s.chapters.reduce(function (m, c) { return Math.max(m, c.n); }, 0);
+      $('c-n').value = max + 1;
+    }
+
+    function updateStats(bodyId, outId) {
+      var w = MiniMD.words($(bodyId).value);
+      $(outId).textContent = w ? '≈ ' + w.toLocaleString('vi-VN') + ' từ · ~' + readMin($(bodyId).value) + ' phút đọc' : '';
+    }
+
+    // ------------------------------------------------------------------
+    // Xem trước
+    // ------------------------------------------------------------------
+    function bindPreview(btnId, boxId, bodyId, srcId) {
+      var btn = $(btnId), box = $(boxId), out = $(bodyId), src = $(srcId);
+      function draw() { out.innerHTML = MiniMD.render(src.value); }
+      btn.addEventListener('click', function () {
+        box.hidden = !box.hidden;
+        btn.innerHTML = box.hidden ? '<i class="fa-solid fa-eye"></i> Xem trước' : '<i class="fa-solid fa-eye-slash"></i> Ẩn xem trước';
+        if (!box.hidden) draw();
+      });
+      src.addEventListener('input', function () { if (!box.hidden) draw(); });
+    }
+
+    // ------------------------------------------------------------------
+    // Bản nháp tự lưu (không mất bài nếu lỡ đóng tab)
+    // ------------------------------------------------------------------
+    var draftFields = { chapter: ['c-title', 'c-body'], post: ['p-title', 'p-slug', 'p-tags', 'p-summary', 'p-body'] };
+    function loadDrafts() {
+      var d = {}; try { d = JSON.parse(lsGet(localStorage, DRAFT_KEY) || '{}'); } catch (e) {}
+      Object.keys(draftFields).forEach(function (k) { draftFields[k].forEach(function (id) { if (d[id]) $(id).value = d[id]; }); });
+    }
+    function saveDraftSoon() {
+      clearTimeout(saveDraftSoon.t);
+      saveDraftSoon.t = setTimeout(function () {
+        var d = {};
+        Object.keys(draftFields).forEach(function (k) { draftFields[k].forEach(function (id) { d[id] = $(id).value; }); });
+        lsSet(localStorage, DRAFT_KEY, JSON.stringify(d));
+      }, 400);
+    }
+    function clearDraft(kind) {
+      var d = {}; try { d = JSON.parse(lsGet(localStorage, DRAFT_KEY) || '{}'); } catch (e) {}
+      draftFields[kind].forEach(function (id) { delete d[id]; $(id).value = ''; });
+      lsSet(localStorage, DRAFT_KEY, JSON.stringify(d));
+    }
+
+    // ------------------------------------------------------------------
+    // ĐĂNG CHƯƠNG
+    // ------------------------------------------------------------------
+    async function publishChapter() {
+      var story = currentStory();
+      var n = parseInt($('c-n').value, 10);
+      var title = $('c-title').value.trim();
+      var text = $('c-body').value;
+      if (!story) return log('Chưa chọn truyện.', 'err');
+      if (!(n >= 1)) return log('Số chương phải từ 1 trở lên.', 'err');
+      if (!title) return log('Chưa nhập tiêu đề chương.', 'err');
+      if (!text.trim()) return log('Nội dung chương đang trống.', 'err');
+
+      var existing = story.chapters.filter(function (c) { return c.n === n; })[0];
+      if (existing && existing.url && !existing.file) return log('Chương ' + n + ' là trang HTML viết tay (' + existing.url + ') — hãy sửa trực tiếp file đó, hoặc chọn số chương khác.', 'err');
+      if (existing && !confirm('Chương ' + n + ' của "' + story.title + '" đã có. Ghi đè bằng nội dung mới?')) return;
+
+      var btn = $('c-publish'); btn.disabled = true;
+      log('Đang đăng chương ' + n + ' — ' + story.title + '…');
+      try {
+        var res = await publish(function (d) {
+          var s = d.stories.filter(function (x) { return x.id === story.id; })[0];
+          if (!s) throw new Error('Truyện "' + story.id + '" không còn trong content.json.');
+          var path = 'content/' + s.id + '/' + pad3(n) + '.md';
+          var old = s.chapters.filter(function (c) { return c.n === n; })[0];
+          if (old && old.url && !old.file) throw new Error('Chương ' + n + ' là trang HTML viết tay.');
+          var entry = { n: n, title: title, file: path, date: (old && old.date) || new Date().toISOString(), readMin: readMin(text) };
+          if (old) { entry.updated = new Date().toISOString(); s.chapters = s.chapters.filter(function (c) { return c.n !== n; }); }
+          s.chapters.push(entry);
+          s.chapters.sort(function (a, b) { return a.n - b.n; });
+          return { files: [{ path: path, content: body(text) }], href: 'read.html?s=' + encodeURIComponent(s.id) + '&c=' + n };
+        }, 'Đăng chương ' + n + ' — ' + story.title + ': ' + title);
+
+        log('Đã đăng chương ' + n + ' — ' + title + '. GitHub Pages cần ~1–2 phút để cập nhật.', 'ok', res.href);
+        clearDraft('chapter'); updateStats('c-body', 'c-stats'); $('c-preview-body').innerHTML = '';
+        fillStories(); $('c-story').value = story.id; suggestChapter();
+      } catch (e) { log('Đăng chương thất bại: ' + friendly(e), 'err'); }
+      finally { btn.disabled = false; }
+    }
+
+    // ------------------------------------------------------------------
+    // ĐĂNG BÀI VIẾT
+    // ------------------------------------------------------------------
+    async function publishPost() {
+      var title = $('p-title').value.trim();
+      var slug = slugify($('p-slug').value || title);
+      var text = $('p-body').value;
+      if (!title) return log('Chưa nhập tiêu đề bài viết.', 'err');
+      if (!slug) return log('Không tạo được slug từ tiêu đề — hãy nhập slug (chữ không dấu, số, gạch ngang).', 'err');
+      if (!text.trim()) return log('Nội dung bài viết đang trống.', 'err');
+
+      var dup = data.posts.some(function (p) { return p.slug === slug; });
+      if (dup && !confirm('Đã có bài với slug "' + slug + '". Ghi đè?')) return;
+
+      var tags = $('p-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 8);
+      var summary = $('p-summary').value.trim();
+
+      var btn = $('p-publish'); btn.disabled = true;
+      log('Đang đăng bài "' + title + '"…');
+      try {
+        var res = await publish(function (d) {
+          var path = 'content/posts/' + slug + '.md';
+          var old = d.posts.filter(function (p) { return p.slug === slug; })[0];
+          d.posts = d.posts.filter(function (p) { return p.slug !== slug; });
+          var entry = { slug: slug, title: title, summary: summary, date: (old && old.date) || new Date().toISOString(), tags: tags };
+          if (old) entry.updated = new Date().toISOString();
+          d.posts.unshift(entry);
+          d.posts.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+          return { files: [{ path: path, content: body(text) }], href: 'blog.html?p=' + encodeURIComponent(slug) };
+        }, 'Đăng bài viết: ' + title);
+
+        log('Đã đăng bài "' + title + '". GitHub Pages cần ~1–2 phút để cập nhật.', 'ok', res.href);
+        clearDraft('post'); updateStats('p-body', 'p-stats'); $('p-preview-body').innerHTML = '';
+      } catch (e) { log('Đăng bài thất bại: ' + friendly(e), 'err'); }
+      finally { btn.disabled = false; }
+    }
+
+    // ------------------------------------------------------------------
+    // TRUYỆN MỚI
+    // ------------------------------------------------------------------
+    function renderTagPicker() {
+      var host = $('s-tags');
+      var map = {}; data.tags.concat(pendingTags).forEach(function (t) { map[t.id] = t; });
+      var groups = data.tagGroups.slice();
+      if (pendingTags.length) groups.push({ id: '_new', label: 'Tag mới', icon: 'fa-tag', tags: pendingTags.map(function (t) { return t.id; }) });
+      host.innerHTML = groups.map(function (g) {
+        return '<div class="tag-group"><h3 class="tag-group-title"><i class="fa-solid ' + Site.esc(g.icon || 'fa-tag') + '"></i> ' + Site.esc(g.label) + '</h3><div class="tag-list">' +
+          g.tags.filter(function (id) { return map[id]; }).map(function (id) {
+            return '<button type="button" class="tag-chip' + (selTags.has(id) ? ' active' : '') + '" data-tag="' + Site.esc(id) + '" aria-pressed="' + selTags.has(id) + '"><span>' + Site.esc(map[id].label) + '</span></button>';
+          }).join('') + '</div></div>';
+      }).join('');
+    }
+
+    function addCustomTag() {
+      var label = $('s-newtag').value.trim();
+      if (!label) return;
+      var id = slugify(label);
+      if (!id) return log('Tên tag không hợp lệ.', 'err');
+      var known = data.tags.concat(pendingTags).filter(function (t) { return t.id === id; })[0];
+      if (!known) pendingTags.push({ id: id, label: label, en: label });
+      selTags.add(id);
+      $('s-newtag').value = '';
+      renderTagPicker();
+    }
+
+    async function publishStory() {
+      var title = $('s-title').value.trim();
+      var id = slugify($('s-id').value || title);
+      if (!title) return log('Chưa nhập tên truyện.', 'err');
+      if (!id) return log('Không tạo được mã truyện — hãy nhập thủ công.', 'err');
+      if (data.stories.some(function (s) { return s.id === id; })) return log('Mã truyện "' + id + '" đã tồn tại.', 'err');
+
+      var story = {
+        id: id, title: title,
+        synopsis: $('s-synopsis').value.trim(),
+        cover: $('s-cover').value.trim(),
+        status: $('s-status').value,
+        totalChapters: parseInt($('s-total').value, 10) || 0,
+        tags: Array.from(selTags),
+        chapters: []
+      };
+      if (!story.cover) delete story.cover;
+      if (!story.totalChapters) delete story.totalChapters;
+      var newTags = pendingTags.filter(function (t) { return selTags.has(t.id); });
+
+      var btn = $('s-publish'); btn.disabled = true;
+      log('Đang tạo truyện "' + title + '"…');
+      try {
+        await publish(function (d) {
+          if (d.stories.some(function (s) { return s.id === id; })) throw new Error('Mã truyện "' + id + '" đã tồn tại.');
+          newTags.forEach(function (t) {
+            if (!d.tags.some(function (x) { return x.id === t.id; })) d.tags.push(t);
+            var g = d.tagGroups.filter(function (x) { return x.id === 'other'; })[0];
+            if (!g) { g = { id: 'other', label: 'Khác', icon: 'fa-tag', tags: [] }; d.tagGroups.push(g); }
+            if (g.tags.indexOf(t.id) < 0 && !d.tagGroups.some(function (x) { return x.tags.indexOf(t.id) >= 0; })) g.tags.push(t.id);
+          });
+          d.stories.push(story);
+          return { files: [] };
+        }, 'Tạo truyện mới: ' + title);
+
+        log('Đã tạo truyện "' + title + '". Giờ có thể đăng chương đầu tiên ở tab "Đăng chương".', 'ok', 'stories.html');
+        ['s-title', 's-id', 's-synopsis', 's-cover', 's-total'].forEach(function (x) { $(x).value = ''; });
+        selTags.clear(); pendingTags = []; renderTagPicker();
+        fillStories(); $('c-story').value = id; suggestChapter();
+      } catch (e) { log('Tạo truyện thất bại: ' + friendly(e), 'err'); }
+      finally { btn.disabled = false; }
+    }
+
+    // ------------------------------------------------------------------
+    // Khởi tạo
+    // ------------------------------------------------------------------
+    var SYNTAX = '<ul class="syntax">' +
+      '<li><code>## I.</code> — tiêu đề phần &nbsp;·&nbsp; <code>### Tiêu đề nhỏ</code></li>' +
+      '<li>Dòng trống = đoạn mới &nbsp;·&nbsp; xuống dòng đơn = ngắt dòng trong đoạn</li>' +
+      '<li><code>---</code> — dấu ngăn cách <code>· · ·</code></li>' +
+      '<li><code>&gt; Lời trích</code> rồi dòng cuối <code>&gt; — Nguồn</code> — khối trích dẫn</li>' +
+      '<li><code>**đậm**</code> &nbsp; <code>*nghiêng*</code> &nbsp; <code>[chữ](https://…)</code> &nbsp; <code>- gạch đầu dòng</code></li></ul>';
+    $('syntax-help-c').innerHTML = SYNTAX; $('syntax-help-p').innerHTML = SYNTAX;
+
+    // Khôi phục cấu hình + token đã nhớ
+    try { var saved = JSON.parse(lsGet(localStorage, CFG_KEY) || 'null'); if (saved) { $('cfg-owner').value = saved.owner || $('cfg-owner').value; $('cfg-repo').value = saved.repo || $('cfg-repo').value; $('cfg-branch').value = saved.branch || 'main'; } } catch (e) {}
+    var remembered = lsGet(localStorage, TOKEN_KEY), sess = lsGet(sessionStorage, TOKEN_KEY);
+    if (remembered) { $('cfg-token').value = remembered; $('cfg-remember').checked = true; }
+    else if (sess) { $('cfg-token').value = sess; }
+
+    loadDrafts();
+    updateStats('c-body', 'c-stats'); updateStats('p-body', 'p-stats');
+
+    $('btn-connect').addEventListener('click', connect);
+    $('btn-disconnect').addEventListener('click', disconnect);
+    $('cfg-token').addEventListener('keydown', function (e) { if (e.key === 'Enter') connect(); });
+
+    document.querySelectorAll('.admin-tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.admin-tab').forEach(function (x) { x.classList.toggle('active', x === b); });
+        ['chapter', 'post', 'story'].forEach(function (k) { $('tab-' + k).hidden = (k !== b.getAttribute('data-tab')); });
+      });
+    });
+
+    $('c-story').addEventListener('change', suggestChapter);
+    $('c-body').addEventListener('input', function () { updateStats('c-body', 'c-stats'); });
+    $('p-body').addEventListener('input', function () { updateStats('p-body', 'p-stats'); });
+    Object.keys(draftFields).forEach(function (k) { draftFields[k].forEach(function (id) { $(id).addEventListener('input', saveDraftSoon); }); });
+
+    var slugTouched = false;
+    $('p-slug').addEventListener('input', function () { slugTouched = $('p-slug').value !== ''; });
+    $('p-title').addEventListener('input', function () { if (!slugTouched) $('p-slug').value = slugify($('p-title').value); });
+    var idTouched = false;
+    $('s-id').addEventListener('input', function () { idTouched = $('s-id').value !== ''; });
+    $('s-title').addEventListener('input', function () { if (!idTouched) $('s-id').value = slugify($('s-title').value); });
+
+    $('s-tags').addEventListener('click', function (e) {
+      var b = e.target.closest('.tag-chip'); if (!b) return;
+      var id = b.getAttribute('data-tag');
+      if (selTags.has(id)) selTags.delete(id); else selTags.add(id);
+      b.classList.toggle('active', selTags.has(id)); b.setAttribute('aria-pressed', selTags.has(id));
+    });
+    $('s-addtag').addEventListener('click', addCustomTag);
+    $('s-newtag').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addCustomTag(); } });
+
+    bindPreview('c-preview-btn', 'c-preview', 'c-preview-body', 'c-body');
+    bindPreview('p-preview-btn', 'p-preview', 'p-preview-body', 'p-body');
+
+    $('c-publish').addEventListener('click', publishChapter);
+    $('p-publish').addEventListener('click', publishPost);
+    $('s-publish').addEventListener('click', publishStory);
+
+    // Có token nhớ sẵn -> tự kết nối lại
+    if (remembered) connect();
+  })();
+  </script>
 </body>
 </html>
-

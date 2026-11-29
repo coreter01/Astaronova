@@ -7,319 +7,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* ============================================================
-       READER — CSS riêng cho trang đọc truyện
-    ============================================================ */
-
-    /* Thanh tiến trình đọc ở đầu trang */
-    #read-progress {
-      position: fixed;
-      top: 64px; /* ngay dưới header */
-      left: 0;
-      width: 0%;
-      height: 3px;
-      background: var(--red);
-      box-shadow: 0 0 10px var(--red-glow);
-      z-index: 99;
-      transition: width 0.1s linear;
-    }
-
-    /* Wrapper trang đọc */
-    .reader-wrapper {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 3rem 2rem 6rem;
-    }
-
-    /* Breadcrumb điều hướng */
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--grey-dim);
-      text-transform: uppercase;
-      margin-bottom: 2.5rem;
-    }
-    .breadcrumb a { color: var(--grey-dim); transition: var(--transition); }
-    .breadcrumb a:hover { color: var(--red); }
-    .breadcrumb i { font-size: 0.6rem; color: var(--red-dim); }
-    .breadcrumb .current { color: var(--grey-light); }
-
-    /* Header truyện */
-    .story-header {
-      border-left: 3px solid var(--red);
-      box-shadow: -8px 0 20px rgba(229,0,0,0.12);
-      padding: 0.5rem 0 0.5rem 1.75rem;
-      margin-bottom: 3rem;
-    }
-    .story-series {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .story-series::before {
-      content: '';
-      display: inline-block;
-      width: 20px; height: 1px;
-      background: var(--red);
-    }
-    .story-main-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      line-height: 1.1;
-      color: var(--white);
-      margin-bottom: 0.5rem;
-    }
-    .story-chapter-title {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--grey-light);
-      letter-spacing: 0.06em;
-    }
-
-    /* Meta info */
-    .story-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.25rem;
-      padding: 1rem 1.25rem;
-      background: var(--bg-card);
-      border: var(--border);
-      margin-bottom: 3rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--grey-dim);
-      letter-spacing: 0.1em;
-    }
-    .story-meta-bar .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .story-meta-bar .meta-item i { color: var(--red-dim); }
-    .genre-tag {
-      padding: 0.2rem 0.65rem;
-      border: 1px solid var(--red-dim);
-      color: var(--red);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    /* Quote nổi bật đầu truyện */
-    .story-quote {
-      position: relative;
-      margin: 0 0 3rem 0;
-      padding: 1.75rem 2rem 1.75rem 2.5rem;
-      background: rgba(229,0,0,0.04);
-      border-left: 2px solid var(--red);
-    }
-    .story-quote::before {
-      content: '\201C';
-      position: absolute;
-      top: -0.5rem; left: 1rem;
-      font-family: Georgia, serif;
-      font-size: 5rem;
-      color: var(--red-dim);
-      line-height: 1;
-      opacity: 0.4;
-    }
-    .story-quote p {
-      font-style: italic;
-      color: var(--grey-light);
-      line-height: 1.8;
-      font-size: 1rem;
-      position: relative;
-    }
-    .story-quote cite {
-      display: block;
-      margin-top: 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      color: var(--grey-dim);
-      font-style: normal;
-      text-transform: uppercase;
-    }
-
-    /* Nội dung chính */
-    .story-content {
-      color: #d4d4d4;
-      font-size: 1.05rem;
-      line-height: 1.95;
-      letter-spacing: 0.01em;
-    }
-
-    /* Tiêu đề phần (I. II. III. IV.) */
-    .story-content .section-heading {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--white);
-      margin: 3.5rem 0 1.5rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid rgba(229,0,0,0.2);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .story-content .section-heading::before {
-      content: '';
-      display: inline-block;
-      width: 4px; height: 1.2em;
-      background: var(--red);
-      box-shadow: 0 0 8px var(--red-glow);
-    }
-
-    /* Đoạn văn */
-    .story-content p {
-      margin-bottom: 1.4rem;
-      text-align: justify;
-      hyphens: auto;
-    }
-    .story-content p:first-of-type::first-letter {
-      font-family: var(--font-display);
-      font-size: 3.5rem;
-      font-weight: 700;
-      color: var(--red);
-      float: left;
-      line-height: 0.8;
-      margin: 0.1em 0.1em 0 0;
-      text-shadow: 0 0 20px var(--red-glow);
-    }
-
-    /* Chữ nghiêng / nhấn mạnh */
-    .story-content em { color: var(--white); font-style: italic; }
-    .story-content strong { color: var(--red); font-weight: 600; }
-
-    /* Dấu ngăn cách phần */
-    .section-break {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin: 3rem 0;
-      color: var(--grey-dim);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-    }
-    .section-break::before,
-    .section-break::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba(229,0,0,0.25), transparent);
-    }
-
-    /* Ghi chú cuối chương */
-    .chapter-note {
-      margin-top: 3rem;
-      padding: 1.25rem 1.5rem;
-      background: var(--bg-card);
-      border: var(--border);
-      border-left: 2px solid var(--red-dim);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--grey-dim);
-      line-height: 1.7;
-      letter-spacing: 0.05em;
-    }
-    .chapter-note .note-label {
-      color: var(--red);
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    /* Trạng thái kết chương */
-    .chapter-end {
-      text-align: center;
-      margin: 4rem 0 2rem;
-    }
-    .chapter-end .end-marker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--grey-dim);
-    }
-    .chapter-end .end-marker span { color: var(--red); }
-
-    /* Điều hướng cuối trang */
-    .chapter-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(229,0,0,0.15);
-      flex-wrap: wrap;
-    }
-    .chapter-nav a {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--grey-light);
-      padding: 0.6rem 1rem;
-      border: var(--border);
-      transition: var(--transition);
-    }
-    .chapter-nav a:hover {
-      color: var(--white);
-      border-color: var(--red);
-      box-shadow: 0 0 12px var(--red-glow-soft);
-    }
-    .chapter-nav a.disabled {
-      opacity: 0.3;
-      pointer-events: none;
-    }
-    .chapter-nav .back-to-list {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--grey-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: var(--transition);
-    }
-    .chapter-nav .back-to-list:hover { color: var(--red); }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      .reader-wrapper { padding: 2rem 1.25rem 5rem; }
-      .story-content { font-size: 0.97rem; }
-      .chapter-nav { flex-direction: column; align-items: stretch; }
-      .chapter-nav a { justify-content: center; }
-    }
-  </style>
 </head>
-<body>
+<body data-story="iron-outlaws" data-chapter="1">
 
   <!-- Thanh tiến trình đọc -->
   <div id="read-progress"></div>
@@ -331,11 +20,12 @@
       <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
       <nav>
         <ul id="navMenu">
-          <li><a href="/index.html">Home</a></li>
-	  <li><a href="/modpacks.html">Modpacks</a></li>
-	  <li><a href="/stories.html" class="active">Stories</a></li>
-	  <li><a href="/contact.html">Contact</a></li>
-       	  <li><a href="/Beta.html">Beta</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html">Modpacks</a></li>
+          <li><a href="stories.html" class="active">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
         </ul>
       </nav>
     </div>
@@ -527,9 +217,9 @@
     <!-- Điều hướng chương -->
     <nav class="chapter-nav">
       <!-- Chương trước (disabled vì đây là chương 1) -->
-      <a href="#" class="disabled"><i class="fa-solid fa-arrow-left"></i> Chương trước</a>
+      <a href="#" class="disabled" data-nav="prev"><i class="fa-solid fa-arrow-left"></i> Chương trước</a>
       <a href="stories.html" class="back-to-list"><i class="fa-solid fa-grid-2"></i> Danh sách truyện</a>
-      <a href="iron-outlaws-chuong-2.html">Chương tiếp <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="iron-outlaws-chuong-2.html" data-nav="next">Chương tiếp <i class="fa-solid fa-arrow-right"></i></a>
     </nav>
   </div>
   <footer>
@@ -551,17 +241,12 @@
     const menu   = document.getElementById('navMenu');
     toggle.addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
-
-    // Thanh tiến trình đọc
-    const bar  = document.getElementById('read-progress');
-    const body = document.getElementById('story-body');
-    window.addEventListener('scroll', () => {
-      const rect   = body.getBoundingClientRect();
-      const total  = body.offsetHeight - window.innerHeight;
-      const scrolled = Math.max(0, -rect.top);
-      const pct   = Math.min(100, (scrolled / total) * 100);
-      bar.style.width = pct + '%';
-    });
   </script>
+  <!-- Thanh tiến trình đọc: logic dùng chung, xem reader-progress.js -->
+  <script src="md.js" defer></script>
+  <script src="site-data.js" defer></script>
+  <script src="chapter-links.js" defer></script>
+  <script src="reader-progress.js" defer></script>
+  <script src="bg-fx.js" defer></script>
 </body>
 </html>

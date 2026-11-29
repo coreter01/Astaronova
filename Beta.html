@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
-  <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Beta — Astaronova.BLOG</title>
@@ -21,6 +19,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="modpacks.html">Modpacks</a></li>
           <li><a href="stories.html">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="Beta.html" class="active">Beta</a></li>
         </ul>
@@ -48,7 +47,7 @@
           
           <div id="game-dino" class="game-box active">
               <p class="game-hint">Bấm <b>Space</b> hoặc chạm màn hình để nhảy</p>
-              <div id="dino-container" onclick="dinoJump()">
+              <div id="dino-container">
                   <div id="dino-player"></div>
                   <div id="dino-obstacle"></div>
                   <div id="dino-over-text" class="game-over-screen">
@@ -115,141 +114,9 @@
       }
     }
 
-    // ==================== CHUYỂN ĐỔI QUA LẠI GIỮA CÁC GAME ====================
-    function switchGame(e, gameType) {
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        e.currentTarget.classList.add('active');
-
-        document.querySelectorAll('.game-box').forEach(box => box.classList.remove('active'));
-        document.getElementById(`game-${gameType}`).classList.add('active');
-        
-        resetDino();
-        resetBalloon();
-    }
-
-    // ==================== LOGIC GAME 1: T-REX RUNNER ====================
-    const dPlayer = document.getElementById("dino-player");
-    const dObstacle = document.getElementById("dino-obstacle");
-    const dScoreText = document.getElementById("dino-score");
-    const dOverScreen = document.getElementById("dino-over-text");
-    const dContainer = document.getElementById("dino-container");
-
-    let dScore = 0, dIsAlive = true, dSpeed = 5, dObstacleLeft = 600;
-    let dinoLoopId;
-
-    document.addEventListener("keydown", function(e) {
-        if (e.code === "Space" && document.getElementById("game-dino").classList.contains("active")) {
-            e.preventDefault(); // Tránh bị cuộn trang khi bấm Space chơi game
-            dinoJump();
-        }
-    });
-
-    function dinoJump() {
-        if (!dIsAlive) { resetDino(); return; }
-        if (!dPlayer.classList.contains("jump-anim")) {
-            dPlayer.classList.add("jump-anim");
-            setTimeout(() => dPlayer.classList.remove("jump-anim"), 450);
-        }
-    }
-
-    function runDinoGame() {
-        if (!dIsAlive) return;
-        
-        dObstacleLeft -= dSpeed;
-        if (dObstacleLeft < -20) {
-            dObstacleLeft = dContainer.offsetWidth || 600;
-            dScore++;
-            dScoreText.innerText = dScore;
-            if (dScore % 5 === 0) dSpeed += 0.7;
-        }
-        dObstacle.style.left = dObstacleLeft + "px";
-
-        let pBottom = parseInt(window.getComputedStyle(dPlayer).getPropertyValue("bottom"));
-        
-        if (dObstacleLeft > 50 && dObstacleLeft < 75 && pBottom <= 30) {
-            dIsAlive = false;
-            dOverScreen.style.display = "flex";
-        }
-        dinoLoopId = requestAnimationFrame(runDinoGame);
-    }
-
-    function resetDino() {
-        cancelAnimationFrame(dinoLoopId);
-        dScore = 0; dSpeed = 5; dObstacleLeft = dContainer.offsetWidth || 600; dIsAlive = true;
-        dScoreText.innerText = dScore; dOverScreen.style.display = "none";
-        if(document.getElementById("game-dino").classList.contains("active")) {
-            runDinoGame();
-        }
-    }
-    dOverScreen.addEventListener("click", (e) => { e.stopPropagation(); resetDino(); });
-
-
-    // ==================== LOGIC GAME 2: HOT AIR BALLOON ====================
-    const bPlayer = document.getElementById("balloon-player");
-    const bObstacle = document.getElementById("balloon-obstacle");
-    const bScoreText = document.getElementById("balloon-score");
-    const bOverScreen = document.getElementById("balloon-over-text");
-    const bContainer = document.getElementById("balloon-container");
-
-    let bScore = 0, bIsAlive = true, bSpeed = 3, bX = 50; 
-    let obsTop = -40, obsX = 50;
-    let balloonLoopId;
-
-    document.addEventListener("keydown", function(e) {
-        if (!document.getElementById("game-balloon").classList.contains("active")) return;
-        if (e.key === "ArrowLeft" && bX > 5) bX -= 8;
-        if (e.key === "ArrowRight" && bX < 95) bX += 8;
-        bPlayer.style.left = bX + "%";
-    });
-
-    bContainer.addEventListener("click", function(e) {
-        if (!bIsAlive) { resetBalloon(); return; }
-        let rect = bContainer.getBoundingClientRect();
-        let clickX = e.clientX - rect.left;
-        if (clickX < rect.width / 2 && bX > 10) bX -= 15;
-        else if (clickX >= rect.width / 2 && bX < 90) bX += 15;
-        bPlayer.style.left = bX + "%";
-    });
-
-    function runBalloonGame() {
-        if (!bIsAlive) return;
-
-        obsTop += bSpeed;
-        if (obsTop > bContainer.offsetHeight) {
-            obsTop = -40;
-            obsX = Math.floor(Math.random() * 80) + 10;
-            bObstacle.style.left = obsX + "%";
-            bScore += 10;
-            bScoreText.innerText = bScore;
-            if (bScore % 50 === 0) bSpeed += 0.5;
-        }
-        bObstacle.style.top = obsTop + "px";
-
-        let pLeftPx = bPlayer.offsetLeft;
-        let oLeftPx = bObstacle.offsetLeft;
-        let oTopPx = bObstacle.offsetTop;
-        let pTopPx = bPlayer.offsetTop;
-
-        if (Math.abs(pLeftPx - oLeftPx) < 25 && Math.abs(pTopPx - oTopPx) < 30) {
-            bIsAlive = false;
-            bOverScreen.style.display = "flex";
-        }
-        balloonLoopId = requestAnimationFrame(runBalloonGame);
-    }
-
-    function resetBalloon() {
-        cancelAnimationFrame(balloonLoopId);
-        bScore = 0; bSpeed = 4; obsTop = -40; bX = 50; bIsAlive = true;
-        bPlayer.style.left = "50%";
-        bScoreText.innerText = bScore; bOverScreen.style.display = "none";
-        if(document.getElementById("game-balloon").classList.contains("active")) {
-            runBalloonGame();
-        }
-    }
-    bOverScreen.addEventListener("click", (e) => { e.stopPropagation(); resetBalloon(); });
-
-    // Khởi động game khủng long trước tiên
-    resetDino();
   </script>
+  <!-- Logic 2 minigame (T-Rex Runner / Hot Air Balloon) được tách ra đây cho gọn -->
+  <script src="game.js" defer></script>
+  <script src="bg-fx.js" defer></script>
 </body>
 </html>

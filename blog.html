@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Thanh tiến trình đọc (chỉ hiện khi đang xem 1 bài) -->
+  <div id="read-progress"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html">Modpacks</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== DANH SÁCH BÀI VIẾT (blog.html) ===== -->
+  <div class="page-wrapper" id="view-list">
+    <div class="section-divider">
+      <div class="icon-box">
+        <i class="fa-solid fa-feather-pointed"></i>
+        <h1 class="section-title">NHẬT KÝ <span>BÀI VIẾT</span></h1>
+      </div>
+    </div>
+    <div class="post-grid" id="post-grid">
+      <p class="reader-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Đang tải bài viết…</p>
+    </div>
+  </div>
+
+  <!-- ===== XEM 1 BÀI (blog.html?p=<slug>) ===== -->
+  <div class="reader-wrapper" id="view-post" hidden>
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="blog.html">Blog</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="current" id="bc-current"></span>
+    </nav>
+
+    <div class="story-header">
+      <div class="story-series" id="p-series"></div>
+      <h1 class="story-main-title post-main-title" id="p-title"></h1>
+    </div>
+    <div class="story-tags post-tags" id="p-tags"></div>
+
+    <article class="story-content post-body" id="story-body"></article>
+
+    <nav class="chapter-nav">
+      <a href="blog.html" class="back-to-list"><i class="fa-solid fa-arrow-left"></i> Tất cả bài viết</a>
+    </nav>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="md.js"></script>
+  <script src="site-data.js"></script>
+  <script src="reader-progress.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var slug = new URLSearchParams(location.search).get('p');
+
+      function showList(data) {
+        var posts = Site.sortedPosts(data);
+        var grid = $('post-grid');
+        grid.innerHTML = posts.length
+          ? posts.map(function (p) { return Site.postCard(p, data); }).join('')
+          : '<p class="reader-state"><i class="fa-regular fa-folder-open"></i> Chưa có bài viết nào. Ghé lại sau nhé.</p>';
+        Site.bindCardClicks(grid);
+      }
+
+      async function showPost(data) {
+        var post = data.posts.filter(function (p) { return p.slug === slug; })[0];
+        $('view-list').hidden = true;
+        $('view-post').hidden = false;
+
+        if (!post) {
+          $('p-title').textContent = 'Không tìm thấy bài viết';
+          $('bc-current').textContent = 'Lỗi';
+          $('story-body').innerHTML = '<p class="reader-state">Bài viết này không tồn tại hoặc đã bị gỡ.</p>';
+          return;
+        }
+
+        document.title = post.title + ' — Blog | Astaronova.BLOG';
+        $('bc-current').textContent = post.title;
+        $('p-series').textContent = 'BLOG · ' + Site.fmtDate(post.date);
+        $('p-title').textContent = post.title;
+        $('p-tags').innerHTML = (post.tags || []).map(function (t) {
+          return '<span class="story-tag">' + Site.esc(t) + '</span>';
+        }).join('');
+
+        var res = await fetch('content/posts/' + encodeURIComponent(post.slug) + '.md', { cache: 'no-cache' });
+        $('story-body').innerHTML = res.ok
+          ? MiniMD.render(await res.text())
+          : '<p class="reader-state">Không tải được nội dung (' + res.status + '). Nếu vừa đăng, đợi GitHub Pages cập nhật 1–2 phút rồi tải lại.</p>';
+        if (window.ReaderProgress) ReaderProgress.refresh();
+      }
+
+      Site.load()
+        .then(function (data) { return slug ? showPost(data) : showList(data); })
+        .catch(function (e) {
+          $('post-grid').innerHTML = '<p class="reader-state"><i class="fa-solid fa-triangle-exclamation"></i> Không tải được dữ liệu: ' + Site.esc(e.message) + '</p>';
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -20,6 +20,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="modpacks.html">Modpacks</a></li>
           <li><a href="stories.html" class="active">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="Beta.html">Beta</a></li>
         </ul>
@@ -38,10 +39,27 @@
     </div>
 
     <!-- ============================================================
-         DANH SÁCH TRUYỆN — Thêm/bớt card tại đây
-         Để thêm truyện mới: copy 1 khối <article class="story-card">
-         và dán vào trước </div><!-- /stories-grid -->
-    <div class="stories-grid full">
+         CARD TAG — thư viện tag, bấm để lọc truyện.
+         Nội dung tag nằm trong data/content.json ("tags", "tagGroups").
+    ============================================================ -->
+    <section class="tag-card" id="tag-card" aria-label="Thư viện tag" hidden>
+      <div class="tag-card-head">
+        <div class="label"><i class="fa-solid fa-tags"></i>&nbsp; TAG_ARCHIVE</div>
+        <div class="tag-card-tools">
+          <span class="mono" id="tag-count"></span>
+          <button type="button" class="btn-outline small" id="tag-clear" hidden>Xóa lọc</button>
+        </div>
+      </div>
+      <div class="tag-groups" id="tag-groups"></div>
+      <div class="tag-info mono" id="tag-info" aria-live="polite">Chọn một hoặc nhiều tag để lọc truyện.</div>
+    </section>
+
+    <!-- ============================================================
+         DANH SÁCH TRUYỆN — được dựng từ data/content.json
+         (admin.html → "Truyện mới" để thêm; không cần sửa tay ở đây).
+         Card bên dưới chỉ là bản dự phòng khi không tải được dữ liệu.
+    ============================================================ -->
+    <div class="stories-grid full" id="stories-grid">
 
       <!-- ====== TRUYỆN 1 — IRON OUTLAWS ====== -->
     <article class="story-card" onclick="location.href='iron-outlaws-chuong-1.html'" style="cursor:pointer;">
@@ -62,144 +80,8 @@
         </div>
       </article>
 
-      <!-- ====== TRUYỆN 2 ====== -->
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Fantasy</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 8 chương</span></div>
-          <h3 class="story-title">[Tiêu đề truyện 2]</h3>
-          <p class="story-excerpt">Một đoạn mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh. Giúp người đọc hình dung được nội dung.</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status">Hoàn thành</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====== TRUYỆN 3 ====== -->
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Horror</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 5 chương</span></div>
-          <h3 class="story-title">[Tiêu đề truyện 3]</h3>
-          <p class="story-excerpt">Một đoạn mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh. Giúp người đọc hình dung được nội dung.</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status ongoing">Đang viết</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====== TRUYỆN 4 ====== -->
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Action</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 20 chương</span></div>
-          <h3 class="story-title">[Tiêu đề truyện 4]</h3>
-          <p class="story-excerpt">Một đoạn mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh. Giúp người đọc hình dung được nội dung.</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status">Hoàn thành</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====== TRUYỆN 5 ====== -->
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Romance</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 3 chương</span></div>
-          <h3 class="story-title">[Tiêu đề truyện 5]</h3>
-          <p class="story-excerpt">Một đoạn mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh. Giúp người đọc hình dung được nội dung.</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status ongoing">Đang viết</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====== TRUYỆN 6 ====== -->
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Thriller</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 16 chương</span></div>
-          <h3 class="story-title">[Tiêu đề truyện 6]</h3>
-          <p class="story-excerpt">Một đoạn mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh. Giúp người đọc hình dung được nội dung.</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status">Hoàn thành</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====== TRUYỆN 7 ====== -->
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Mystery</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 7 chương</span></div>
-          <h3 class="story-title">[Tiêu đề truyện 7]</h3>
-          <p class="story-excerpt">Một đoạn mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh. Giúp người đọc hình dung được nội dung.</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status ongoing">Đang viết</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====== TRUYỆN 8 ====== -->
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Adventure</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 11 chương</span></div>
-          <h3 class="story-title">[Tiêu đề truyện 8]</h3>
-          <p class="story-excerpt">Một đoạn mô tả ngắn về cốt truyện, nhân vật, hoặc bối cảnh. Giúp người đọc hình dung được nội dung.</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status">Hoàn thành</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====== THÊM TRUYỆN MỚI: Copy block bên dưới rồi điền nội dung ======
-      <article class="story-card">
-        <div class="story-cover">
-          <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-          <span class="genre-badge">Thể loại</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> X chương</span></div>
-          <h3 class="story-title">Tiêu đề truyện</h3>
-          <p class="story-excerpt">Mô tả ngắn...</p>
-          <div class="story-footer">
-            <a href="#" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status ongoing">Đang viết</span>
-          </div>
-        </div>
-      </article>
-      ====================================================================== -->
-
     </div><!-- /stories-grid -->
+    <p class="reader-state" id="stories-empty" hidden><i class="fa-regular fa-folder-open"></i> Chưa có truyện nào khớp bộ lọc này.</p>
 
   </div><!-- /page-wrapper -->
 
@@ -222,6 +104,110 @@
     const menu   = document.getElementById('navMenu');
     toggle.addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="site-data.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var data, selected = new Set();
+
+      function readUrl() {
+        var raw = new URLSearchParams(location.search).get('tag');
+        if (raw) raw.split(',').forEach(function (id) { if (id) selected.add(id); });
+      }
+      function writeUrl() {
+        var u = new URL(location.href);
+        if (selected.size) u.searchParams.set('tag', Array.from(selected).join(','));
+        else u.searchParams.delete('tag');
+        history.replaceState(null, '', u);
+      }
+
+      function countFor(id) {
+        return data.stories.filter(function (s) { return s.tags.indexOf(id) >= 0; }).length;
+      }
+
+      function renderTagCard() {
+        var map = Site.tagMap(data);
+        var groups = data.tagGroups.length ? data.tagGroups : [{ id: 'all', label: 'Tất cả', icon: 'fa-tag', tags: data.tags.map(function (t) { return t.id; }) }];
+        $('tag-groups').innerHTML = groups.map(function (g) {
+          var chips = g.tags.filter(function (id) { return map[id]; }).map(function (id) {
+            var n = countFor(id);
+            return '<button type="button" class="tag-chip' + (n ? '' : ' empty') + '" data-tag="' + Site.esc(id) + '" aria-pressed="false">' +
+              '<span>' + Site.esc(map[id].label) + '</span><em>' + n + '</em></button>';
+          }).join('');
+          return '<div class="tag-group"><h3 class="tag-group-title"><i class="fa-solid ' + Site.esc(g.icon || 'fa-tag') + '"></i> ' + Site.esc(g.label) + '</h3>' +
+            '<div class="tag-list">' + chips + '</div></div>';
+        }).join('');
+        $('tag-card').hidden = false;
+      }
+
+      function showInfo(id) {
+        var t = Site.tagMap(data)[id];
+        var box = $('tag-info');
+        if (!t) { box.textContent = selected.size ? '' : 'Chọn một hoặc nhiều tag để lọc truyện.'; return; }
+        box.innerHTML = '<strong>' + Site.esc(t.label) + '</strong>' +
+          (t.en && t.en !== t.label ? ' <span class="dim">· ' + Site.esc(t.en) + '</span>' : '') +
+          (t.note ? '<br><span class="dim">' + Site.esc(t.note) + '</span>' : '');
+      }
+
+      function apply() {
+        // trạng thái nút
+        document.querySelectorAll('.tag-chip').forEach(function (b) {
+          var on = selected.has(b.getAttribute('data-tag'));
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        // lọc card (khớp TẤT CẢ tag đã chọn)
+        var shown = 0;
+        document.querySelectorAll('#stories-grid .story-card').forEach(function (c) {
+          var tags = (c.getAttribute('data-tags') || '').split(',');
+          var ok = Array.from(selected).every(function (id) { return tags.indexOf(id) >= 0; });
+          c.hidden = !ok;
+          if (ok) shown++;
+        });
+        $('stories-empty').hidden = shown > 0;
+        $('tag-clear').hidden = selected.size === 0;
+        $('tag-count').textContent = selected.size ? shown + ' / ' + data.stories.length + ' truyện' : data.stories.length + ' truyện';
+        document.querySelectorAll('.story-tag[data-tag]').forEach(function (a) {
+          a.classList.toggle('active', selected.has(a.getAttribute('data-tag')));
+        });
+        if (selected.size) showInfo(Array.from(selected).pop()); else showInfo(null);
+        writeUrl();
+      }
+
+      function toggleTag(id) {
+        if (selected.has(id)) selected.delete(id); else selected.add(id);
+        apply();
+        if (selected.has(id)) showInfo(id);
+      }
+
+      Site.load().then(function (d) {
+        data = d;
+        readUrl();
+        renderTagCard();
+        var grid = $('stories-grid');
+        if (data.stories.length) grid.innerHTML = data.stories.map(function (s) { return Site.storyCard(s, data); }).join('');
+        Site.bindCardClicks(grid);
+
+        $('tag-groups').addEventListener('click', function (e) {
+          var b = e.target.closest('.tag-chip'); if (b) toggleTag(b.getAttribute('data-tag'));
+        });
+        $('tag-groups').addEventListener('mouseover', function (e) {
+          var b = e.target.closest('.tag-chip'); if (b) showInfo(b.getAttribute('data-tag'));
+        });
+        $('tag-groups').addEventListener('mouseleave', function () {
+          if (selected.size) showInfo(Array.from(selected).pop()); else showInfo(null);
+        });
+        // chip tag nằm trong card truyện -> lọc ngay trên trang, không tải lại
+        grid.addEventListener('click', function (e) {
+          var a = e.target.closest('.story-tag[data-tag]');
+          if (a) { e.preventDefault(); toggleTag(a.getAttribute('data-tag')); }
+        });
+        $('tag-clear').addEventListener('click', function () { selected.clear(); apply(); });
+        apply();
+      }).catch(function () { /* giữ card dự phòng */ });
+    })();
   </script>
 </body>
 </html>
