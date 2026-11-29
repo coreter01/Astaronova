@@ -53,6 +53,17 @@
     return (story.chapters || []).slice().sort(function (a, b) { return a.n - b.n; });
   }
 
+  function storyUrl(story) { return 'story.html?s=' + encodeURIComponent(story.id); }
+
+  // <select> chọn nhanh chương; chọn xong chuyển trang. Mục cuối: về trang truyện.
+  function chapterSelect(story, current) {
+    var opts = sortedChapters(story).map(function (c) {
+      return '<option value="' + esc(chapterUrl(story, c)) + '"' + (c.n === current ? ' selected' : '') + '>Chương ' + roman(c.n) + ' — ' + esc(c.title) + '</option>';
+    }).join('');
+    return '<select class="chapter-select" aria-label="Chọn chương">' + opts +
+      '<option value="' + esc(storyUrl(story)) + '">☰ Trang truyện &amp; danh sách chương</option></select>';
+  }
+
   function chapterUrl(story, ch) {
     return ch.url || ('read.html?s=' + encodeURIComponent(story.id) + '&c=' + ch.n);
   }
@@ -83,10 +94,9 @@
 
   function storyCard(story, data) {
     var chs = sortedChapters(story);
-    var first = chs[0];
     var st = status(story.status);
     var badge = story.badge || (story.tags[0] ? tagLabel(data, story.tags[0]) : '');
-    var href = first ? chapterUrl(story, first) : '';
+    var href = storyUrl(story);
     var count = chs.length + (story.totalChapters ? ' / ' + story.totalChapters : '') + ' chương';
 
     var cover = story.cover
@@ -99,7 +109,7 @@
     var more = story.tags.length > 3 ? '<span class="story-tag more">+' + (story.tags.length - 3) + '</span>' : '';
 
     return '<article class="story-card" data-id="' + esc(story.id) + '" data-tags="' + esc(story.tags.join(',')) + '"' +
-      (href ? ' data-href="' + esc(href) + '"' : ' style="cursor:default"') + '>' +
+      ' data-href="' + esc(href) + '"' + '>' +
       '<div class="story-cover">' + cover + (badge ? '<span class="genre-badge">' + esc(badge) + '</span>' : '') + '</div>' +
       '<div class="story-body">' +
       '<div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> ' + esc(count) + '</span></div>' +
@@ -107,9 +117,7 @@
       '<p class="story-excerpt">' + esc(story.synopsis || '') + '</p>' +
       (shown ? '<div class="story-tags">' + shown + more + '</div>' : '') +
       '<div class="story-footer">' +
-      (href
-        ? '<a href="' + esc(href) + '" class="read-link">Đọc ngay <i class="fa-solid fa-arrow-right"></i></a>'
-        : '<span class="read-link soon">Sắp ra mắt</span>') +
+      '<a href="' + esc(href) + '" class="read-link">' + (chs.length ? 'Xem truyện' : 'Sắp ra mắt') + ' <i class="fa-solid fa-arrow-right"></i></a>' +
       '<span class="status ' + st.cls + '">' + st.label + '</span>' +
       '</div></div></article>';
   }
@@ -140,7 +148,7 @@
 
   window.Site = {
     esc: esc, load: load, roman: roman, status: status,
-    sortedChapters: sortedChapters, chapterUrl: chapterUrl,
+    sortedChapters: sortedChapters, chapterUrl: chapterUrl, storyUrl: storyUrl, chapterSelect: chapterSelect,
     tagMap: tagMap, tagLabel: tagLabel, fmtDate: fmtDate,
     genreChips: genreChips, storyCard: storyCard, postCard: postCard,
     sortedPosts: sortedPosts, bindCardClicks: bindCardClicks
