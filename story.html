@@ -118,6 +118,7 @@
         }).join('');
         $('sh-synopsis').textContent = story.synopsis || 'Chưa có mô tả.';
         $('sh-stats').textContent = chs.length + (story.totalChapters ? ' / ' + story.totalChapters : '') + ' chương' +
+          (story.authorName ? ' · Tác giả: ' + story.authorName : '') +
           (chs.length ? ' · ~' + chs.reduce(function (a, c) { return a + (Number(c.readMin) || 0); }, 0) + ' phút đọc' : '');
 
         var actions = '';

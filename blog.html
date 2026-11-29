@@ -117,7 +117,7 @@
 
         document.title = post.title + ' — Blog | Astaronova.BLOG';
         $('bc-current').textContent = post.title;
-        $('p-series').textContent = 'BLOG · ' + Site.fmtDate(post.date);
+        $('p-series').textContent = 'BLOG · ' + Site.fmtDate(post.date) + (post.authorName ? ' · ' + post.authorName : '');
         $('p-title').textContent = post.title;
         $('p-tags').innerHTML = (post.tags || []).map(function (t) {
           return '<span class="story-tag">' + Site.esc(t) + '</span>';

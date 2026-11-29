@@ -134,7 +134,7 @@
   function postCard(p, data) {
     var tags = (p.tags || []).slice(0, 4).map(function (t) { return '<span class="story-tag">' + esc(t) + '</span>'; }).join('');
     return '<article class="post-card" data-href="blog.html?p=' + encodeURIComponent(p.slug) + '">' +
-      '<div class="post-date mono"><i class="fa-regular fa-calendar"></i> ' + esc(fmtDate(p.date)) + '</div>' +
+      '<div class="post-date mono"><i class="fa-regular fa-calendar"></i> ' + esc(fmtDate(p.date)) + (p.authorName ? ' · <i class="fa-solid fa-user-pen"></i> ' + esc(p.authorName) : '') + '</div>' +
       '<h3 class="post-title">' + esc(p.title) + '</h3>' +
       (p.summary ? '<p class="post-summary">' + esc(p.summary) + '</p>' : '') +
       (tags ? '<div class="story-tags">' + tags + '</div>' : '') +
