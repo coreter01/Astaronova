@@ -56,7 +56,7 @@
       </div>
     </div>
       <aside class="hero-right" aria-label="Tác phẩm chủ lực và trạng thái">
-        <a class="spotlight" id="spotlight" href="stories.html" hidden></a>
+        <div id="spotlight" hidden></div>
         <div class="terminal" id="terminal">
           <div class="term-bar"><span></span><span></span><span></span><b class="mono">status.log</b></div>
           <pre class="term-body mono" id="term-body">&gt; đang tải trạng thái…</pre>
@@ -79,6 +79,15 @@
           </div>
         </div>
         <a href="stories.html" class="btn-outline">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Tìm truyện (chuyển sang stories.html?q=...) + nút rút truyện ngẫu nhiên -->
+      <div class="home-tools">
+        <form class="search-bar" action="stories.html" method="get" role="search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" name="q" placeholder="Tìm truyện theo tên, mô tả, tag…" aria-label="Tìm truyện" autocomplete="off">
+        </form>
+        <button type="button" class="btn-gacha" id="gacha-btn"><i class="fa-solid fa-dice"></i> Quay gacha</button>
       </div>
 
       <!-- Dựng từ data/content.json (tối đa 4 truyện mới cập nhật). Card dưới đây là bản dự phòng. -->
@@ -142,7 +151,7 @@
             <div class="modpack-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
             <div class="modpack-info">
               <div class="label">PROJECT ALPHA</div>
-              <h3 class="modpack-name">[Tên Modpack 1]</h3>
+              <h3 class="modpack-name">Đang phát triển</h3>
               <div class="modpack-badges">
                 <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.20.1</span>
                 <span class="badge badge-mods">150 mods</span>
@@ -164,7 +173,7 @@
             <div class="modpack-icon"><i class="fa-solid fa-microchip"></i></div>
             <div class="modpack-info">
               <div class="label">PROJECT BETA</div>
-              <h3 class="modpack-name">[Tên Modpack 2]</h3>
+              <h3 class="modpack-name">Đang phát triển</h3>
               <div class="modpack-badges">
                 <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.19.2</span>
                 <span class="badge badge-mods">200 mods</span>
@@ -186,7 +195,7 @@
             <div class="modpack-icon"><i class="fa-solid fa-flask"></i></div>
             <div class="modpack-info">
               <div class="label">PROJECT GAMMA</div>
-              <h3 class="modpack-name">[Tên Modpack 3]</h3>
+              <h3 class="modpack-name">Đang phát triển</h3>
               <div class="modpack-badges">
                 <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.21</span>
                 <span class="badge badge-mods">80 mods</span>
@@ -230,6 +239,8 @@
   </script>
   <script src="site-data.js"></script>
   <script src="reader-tools.js"></script>
+  <script src="spotlight.js"></script>
+  <script src="gacha.js" defer></script>
   <script src="bg-fx.js" defer></script>
   <script>
     Site.load().then(function (data) {
@@ -247,22 +258,7 @@
         var lines = [];
         if (story) {
           var chs = Site.sortedChapters(story), last = chs[chs.length - 1];
-          var sp = document.getElementById('spotlight');
-          // Đã đọc dở / đọc xong chương nào thì nút trỏ thẳng tới chương kế (lưu ở trình duyệt người đọc)
-          var rl = window.AstReader && AstReader.last(story.id), tgt = null;
-          if (rl) {
-            var cur = chs.filter(function (c) { return c.n === rl.n; })[0];
-            var nx = cur && chs.filter(function (c) { return c.n > cur.n; })[0];
-            tgt = cur ? (rl.pct >= 100 ? nx : cur) : null;
-          }
-          sp.href = tgt ? Site.chapterUrl(story, tgt) : Site.storyUrl(story);
-          sp.innerHTML =
-            '<div class="spot-cover">' + (story.cover ? '<img src="' + Site.esc(story.cover) + '" alt="' + Site.esc(story.title) + '">' : '<div class="cover-placeholder"><i class="fa-solid fa-image"></i></div>') +
-            '<span class="spot-badge"><i class="fa-solid fa-fire"></i> ĐANG HOT</span></div>' +
-            '<div class="spot-info"><div class="spot-label mono">TÁC PHẨM CHỦ LỰC</div><h3>' + Site.esc(story.title) + '</h3>' +
-            (last ? '<p class="mono">Mới nhất: Chương ' + Site.roman(last.n) + ' — ' + Site.esc(last.title) + '</p>' : '<p class="mono">Sắp ra mắt</p>') +
-            '<span class="read-link">' + (tgt ? 'Đọc tiếp chương ' + Site.roman(tgt.n) : (last ? 'Đọc ngay' : 'Xem truyện')) + ' <i class="fa-solid fa-arrow-right"></i></span></div>';
-          sp.hidden = false;
+          Spotlight.init(document.getElementById('spotlight'), story, data);
           var total = story.totalChapters || chs.length, pct = total ? Math.round(chs.length / total * 100) : 0;
           var bar = '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10));
           lines.push('&gt; <i>writing</i>  ' + Site.esc(story.title));

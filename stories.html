@@ -42,6 +42,16 @@
          CARD TAG — thư viện tag, bấm để lọc truyện.
          Nội dung tag nằm trong data/content.json ("tags", "tagGroups").
     ============================================================ -->
+    <!-- Tìm kiếm: khớp tên, mô tả, tác giả và tên tag (không phân biệt hoa/thường, có/không dấu). Phím "/" để nhảy vào ô. -->
+    <div class="search-wrap">
+      <div class="search-bar" role="search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="story-search" placeholder="Tìm truyện theo tên, mô tả, tag…" aria-label="Tìm truyện" autocomplete="off">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Xóa tìm kiếm" hidden>&times;</button>
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+    </div>
+
     <section class="tag-card" id="tag-card" aria-label="Thư viện tag" hidden>
       <div class="tag-card-head">
         <div class="label"><i class="fa-solid fa-tags"></i>&nbsp; TAG_ARCHIVE</div>
@@ -81,7 +91,7 @@
       </article>
 
     </div><!-- /stories-grid -->
-    <p class="reader-state" id="stories-empty" hidden><i class="fa-regular fa-folder-open"></i> Chưa có truyện nào khớp bộ lọc này.</p>
+    <p class="reader-state" id="stories-empty" hidden><i class="fa-regular fa-folder-open"></i> Không tìm thấy truyện nào khớp. Thử bớt từ khóa hoặc bỏ lọc tag nhé.</p>
 
   </div><!-- /page-wrapper -->
 
@@ -110,16 +120,38 @@
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
-      var data, selected = new Set();
+      var data, selected = new Set(), query = '', hay = {};
+
+      // bỏ dấu tiếng Việt + hạ chữ thường để "kiem hiep" vẫn khớp "Kiếm Hiệp"
+      function norm(t) {
+        return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+      }
+      function buildHay() {
+        hay = {};
+        data.stories.forEach(function (s) {
+          var tagText = s.tags.map(function (id) {
+            var t = Site.tagMap(data)[id]; return t ? (t.label + ' ' + (t.en || '')) : id;
+          }).join(' ');
+          hay[s.id] = norm([s.title, s.synopsis, s.author, s.authorName, s.badge, tagText].join(' '));
+        });
+      }
+      function matchQuery(id) {
+        if (!query) return true;
+        var h = hay[id]; if (!h) return false;
+        return norm(query).split(' ').every(function (tok) { return h.indexOf(tok) >= 0; });
+      }
 
       function readUrl() {
-        var raw = new URLSearchParams(location.search).get('tag');
+        var sp = new URLSearchParams(location.search), raw = sp.get('tag');
         if (raw) raw.split(',').forEach(function (id) { if (id) selected.add(id); });
+        query = (sp.get('q') || '').slice(0, 80);
+        $('story-search').value = query;
       }
       function writeUrl() {
         var u = new URL(location.href);
         if (selected.size) u.searchParams.set('tag', Array.from(selected).join(','));
         else u.searchParams.delete('tag');
+        if (query) u.searchParams.set('q', query); else u.searchParams.delete('q');
         history.replaceState(null, '', u);
       }
 
@@ -162,13 +194,13 @@
         var shown = 0;
         document.querySelectorAll('#stories-grid .story-card').forEach(function (c) {
           var tags = (c.getAttribute('data-tags') || '').split(',');
-          var ok = Array.from(selected).every(function (id) { return tags.indexOf(id) >= 0; });
+          var ok = Array.from(selected).every(function (id) { return tags.indexOf(id) >= 0; }) && matchQuery(c.getAttribute('data-id'));
           c.hidden = !ok;
           if (ok) shown++;
         });
         $('stories-empty').hidden = shown > 0;
         $('tag-clear').hidden = selected.size === 0;
-        $('tag-count').textContent = selected.size ? shown + ' / ' + data.stories.length + ' truyện' : data.stories.length + ' truyện';
+        $('tag-count').textContent = (selected.size || query) ? shown + ' / ' + data.stories.length + ' truyện' : data.stories.length + ' truyện';
         document.querySelectorAll('.story-tag[data-tag]').forEach(function (a) {
           a.classList.toggle('active', selected.has(a.getAttribute('data-tag')));
         });
@@ -184,6 +216,7 @@
 
       Site.load().then(function (d) {
         data = d;
+        buildHay();
         readUrl();
         renderTagCard();
         var grid = $('stories-grid');
@@ -205,6 +238,18 @@
           if (a) { e.preventDefault(); toggleTag(a.getAttribute('data-tag')); }
         });
         $('tag-clear').addEventListener('click', function () { selected.clear(); apply(); });
+
+        // ô tìm kiếm
+        var inp = $('story-search'), clr = $('search-clear'), st = 0;
+        function setQ(v) { query = v; clr.hidden = !v; apply(); }
+        inp.addEventListener('input', function () { clearTimeout(st); st = setTimeout(function () { setQ(inp.value); }, 120); });
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && inp.value) { inp.value = ''; setQ(''); } });
+        clr.addEventListener('click', function () { inp.value = ''; setQ(''); inp.focus(); });
+        document.addEventListener('keydown', function (e) {
+          var tg = e.target && e.target.tagName;
+          if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && tg !== 'INPUT' && tg !== 'TEXTAREA') { e.preventDefault(); inp.focus(); inp.select(); }
+        });
+        clr.hidden = !query;
         apply();
       }).catch(function () { /* giữ card dự phòng */ });
     })();
