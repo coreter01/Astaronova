@@ -229,6 +229,7 @@
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
   </script>
   <script src="site-data.js"></script>
+  <script src="reader-tools.js"></script>
   <script src="bg-fx.js" defer></script>
   <script>
     Site.load().then(function (data) {
@@ -247,13 +248,20 @@
         if (story) {
           var chs = Site.sortedChapters(story), last = chs[chs.length - 1];
           var sp = document.getElementById('spotlight');
-          sp.href = Site.storyUrl(story);
+          // Đã đọc dở / đọc xong chương nào thì nút trỏ thẳng tới chương kế (lưu ở trình duyệt người đọc)
+          var rl = window.AstReader && AstReader.last(story.id), tgt = null;
+          if (rl) {
+            var cur = chs.filter(function (c) { return c.n === rl.n; })[0];
+            var nx = cur && chs.filter(function (c) { return c.n > cur.n; })[0];
+            tgt = cur ? (rl.pct >= 100 ? nx : cur) : null;
+          }
+          sp.href = tgt ? Site.chapterUrl(story, tgt) : Site.storyUrl(story);
           sp.innerHTML =
             '<div class="spot-cover">' + (story.cover ? '<img src="' + Site.esc(story.cover) + '" alt="' + Site.esc(story.title) + '">' : '<div class="cover-placeholder"><i class="fa-solid fa-image"></i></div>') +
             '<span class="spot-badge"><i class="fa-solid fa-fire"></i> ĐANG HOT</span></div>' +
             '<div class="spot-info"><div class="spot-label mono">TÁC PHẨM CHỦ LỰC</div><h3>' + Site.esc(story.title) + '</h3>' +
             (last ? '<p class="mono">Mới nhất: Chương ' + Site.roman(last.n) + ' — ' + Site.esc(last.title) + '</p>' : '<p class="mono">Sắp ra mắt</p>') +
-            '<span class="read-link">' + (last ? 'Đọc ngay' : 'Xem truyện') + ' <i class="fa-solid fa-arrow-right"></i></span></div>';
+            '<span class="read-link">' + (tgt ? 'Đọc tiếp chương ' + Site.roman(tgt.n) : (last ? 'Đọc ngay' : 'Xem truyện')) + ' <i class="fa-solid fa-arrow-right"></i></span></div>';
           sp.hidden = false;
           var total = story.totalChapters || chs.length, pct = total ? Math.round(chs.length / total * 100) : 0;
           var bar = '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10));

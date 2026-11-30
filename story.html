@@ -86,6 +86,7 @@
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
   </script>
   <script src="site-data.js"></script>
+  <script src="reader-tools.js"></script>
   <script src="bg-fx.js" defer></script>
   <script>
     (function () {
@@ -122,8 +123,16 @@
           (chs.length ? ' · ~' + chs.reduce(function (a, c) { return a + (Number(c.readMin) || 0); }, 0) + ' phút đọc' : '');
 
         var actions = '';
+        var lastRead = window.AstReader && AstReader.last(story.id);
+        var resume = lastRead && chs.filter(function (c) { return c.n === lastRead.n; })[0];
+        if (resume) {
+          var done = lastRead.pct >= 100, nxt = chs.filter(function (c) { return c.n > resume.n; })[0];
+          var target = (done && nxt) ? nxt : resume;
+          actions += '<a class="btn-red" href="' + Site.esc(Site.chapterUrl(story, target)) + '"><i class="fa-solid fa-bookmark"></i> ' +
+            ((done && !nxt) ? 'Đọc lại chương ' : (done ? 'Đọc tiếp: chương ' : 'Tiếp tục chương ')) + Site.roman(target.n) + '</a>';
+        }
         if (chs.length) {
-          actions += '<a class="btn-red" href="' + Site.esc(Site.chapterUrl(story, chs[0])) + '"><i class="fa-solid fa-book-open"></i> Đọc từ đầu</a>';
+          actions += '<a class="' + (resume ? 'btn-outline' : 'btn-red') + '" href="' + Site.esc(Site.chapterUrl(story, chs[0])) + '"><i class="fa-solid fa-book-open"></i> Đọc từ đầu</a>';
           if (chs.length > 1) actions += '<a class="btn-outline" href="' + Site.esc(Site.chapterUrl(story, chs[chs.length - 1])) + '">Chương mới nhất <i class="fa-solid fa-arrow-right"></i></a>';
         } else {
           actions = '<span class="mono dim-text">Chưa có chương nào — sắp ra mắt.</span>';
@@ -138,9 +147,11 @@
             var meta = [];
             if (c.readMin) meta.push('~' + Number(c.readMin) + ' phút');
             if (c.date) meta.push(Site.fmtDate(c.date));
-            return '<li><a class="chapter-row" href="' + Site.esc(Site.chapterUrl(story, c)) + '">' +
+            var rd = window.AstReader && AstReader.isRead(story.id, c.n);
+            var isRes = resume && resume.n === c.n && !rd;
+            return '<li><a class="chapter-row' + (rd ? ' is-read' : '') + (isRes ? ' is-resume' : '') + '" href="' + Site.esc(Site.chapterUrl(story, c)) + '">' +
               '<span class="chapter-num mono">' + Site.roman(c.n) + '</span>' +
-              '<span class="chapter-name">' + Site.esc(c.title) + '</span>' +
+              '<span class="chapter-name">' + Site.esc(c.title) + (rd ? '<i class="fa-solid fa-check read-tick" title="Đã đọc"></i>' : '') + '</span>' +
               '<span class="chapter-meta mono">' + Site.esc(meta.join(' · ')) + '</span>' +
               '<i class="fa-solid fa-chevron-right"></i></a></li>';
           }).join('');

@@ -1257,3 +1257,112 @@ a.chapter-row:hover { border-color: var(--red); background: rgba(229,0,0,.07); t
 .file-btn { cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
 .file-btn input { display: none; }
 textarea.drop { outline: 2px dashed var(--red); outline-offset: -4px; }
+
+
+/* ==========================================================================
+   TRẢI NGHIỆM ĐỌC (reader-tools.js)
+   Biến --r-* do reader-tools.js đặt từ lựa chọn của người đọc; nếu chưa chọn
+   gì thì dùng đúng giá trị mặc định cũ nên giao diện không đổi.
+   ========================================================================== */
+.reader-wrapper { max-width: var(--r-width, 780px); }
+.reader-wrapper .story-content {
+  font-size: calc(1.05rem * var(--r-scale, 1));
+  line-height: var(--r-lh, 1.95);
+}
+@media (max-width: 600px) {
+  .reader-wrapper .story-content { font-size: calc(0.97rem * var(--r-scale, 1)); }
+}
+html[data-rfont="serif"] .story-content { font-family: 'Noto Serif', 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+html[data-ralign="left"] .story-content p { text-align: left; hyphens: manual; }
+
+/* Nền "Đen": tắt quầng sáng + lưới + đốm lửa để tiết kiệm pin (OLED) và bớt xao nhãng */
+html[data-rtheme="black"] body { background-color: #000; background-image: none; }
+html[data-rtheme="black"] body::before,
+html[data-rtheme="black"] body::after,
+html[data-rtheme="black"] #bg-fx { display: none; }
+
+/* Nền "Giấy": chữ tối trên nền kem, dễ đọc ban ngày */
+html[data-rtheme="paper"] body { background-color: #f1e8d4; background-image: none; color: #2b2419; }
+html[data-rtheme="paper"] body::before,
+html[data-rtheme="paper"] body::after,
+html[data-rtheme="paper"] #bg-fx { display: none; }
+html[data-rtheme="paper"] .story-content { color: #2f281c; }
+html[data-rtheme="paper"] .story-content em { color: #1b160d; }
+html[data-rtheme="paper"] .story-content strong { color: #a30000; }
+html[data-rtheme="paper"] .story-content .section-heading { color: #1b160d; border-bottom-color: rgba(163,0,0,.3); }
+html[data-rtheme="paper"] .story-content .section-break,
+html[data-rtheme="paper"] .story-content .story-quote { color: #4a4030; }
+html[data-rtheme="paper"] .story-main-title,
+html[data-rtheme="paper"] .story-chapter-title { color: #1b160d; text-shadow: none; }
+html[data-rtheme="paper"] .story-series,
+html[data-rtheme="paper"] .breadcrumb,
+html[data-rtheme="paper"] .breadcrumb a,
+html[data-rtheme="paper"] .story-meta-bar,
+html[data-rtheme="paper"] .story-meta-bar .meta-item,
+html[data-rtheme="paper"] .reader-state { color: #5a4e38; }
+html[data-rtheme="paper"] .chapter-nav a,
+html[data-rtheme="paper"] .chapter-select { color: #1b160d; background-color: rgba(0,0,0,.04); }
+html[data-rtheme="paper"] .end-marker { color: #5a4e38; }
+
+/* Thanh menu tự ẩn khi cuộn xuống */
+header { transition: transform .28s ease; }
+header.rt-hide { transform: translateY(-100%); }
+
+/* Nút nổi: Aa + lên đầu trang */
+.rt-fab {
+  position: fixed; right: 1rem; z-index: 90; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  background: rgba(13,13,13,.92); color: var(--white); border: var(--border);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+  backdrop-filter: blur(6px); transition: var(--transition);
+}
+.rt-fab:hover, .rt-fab:focus-visible { border-color: var(--red); box-shadow: 0 0 12px var(--red-glow-soft); outline: none; }
+.rt-fab small { font-size: .75em; }
+.rt-aa { bottom: 1rem; }
+.rt-top { bottom: 4rem; flex-direction: column; gap: 0; font-size: .7rem; line-height: 1; }
+.rt-top i { font-size: .8rem; color: var(--red); margin-bottom: 2px; }
+.rt-top b { font-size: .58rem; font-weight: 400; color: var(--grey-light); }
+
+.rt-panel {
+  position: fixed; right: 1rem; bottom: 4rem; z-index: 91; width: min(320px, calc(100vw - 2rem));
+  background: rgba(10,10,10,.97); border: var(--border); padding: .9rem 1rem 1rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,.6); color: #e8e8e8;
+}
+.rt-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .45rem 0; }
+.rt-row label { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--grey-light); }
+.rt-step, .rt-seg { display: flex; align-items: center; gap: .35rem; }
+.rt-step output { min-width: 3.4rem; text-align: center; font-family: var(--font-mono); font-size: .8rem; }
+.rt-step button, .rt-seg button {
+  min-width: 36px; height: 32px; padding: 0 .6rem; cursor: pointer; font-family: var(--font-display);
+  font-size: .85rem; font-weight: 600; color: #e8e8e8; background: #141414;
+  border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); transition: var(--transition);
+}
+.rt-step button:hover, .rt-seg button:hover { border-color: var(--red); }
+.rt-seg button.on { background: var(--red); border-color: var(--red); color: #fff; }
+.rt-reset {
+  margin-top: .5rem; width: 100%; height: 32px; cursor: pointer; background: none; color: var(--grey-light);
+  border: 1px dashed rgba(255,255,255,.2); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em;
+}
+.rt-reset:hover { color: var(--white); border-color: var(--red); }
+
+.rt-toast {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 95; max-width: calc(100vw - 2rem);
+  display: flex; align-items: center; gap: .7rem; padding: .6rem .9rem; background: rgba(10,10,10,.96); color: #e8e8e8;
+  border: var(--border); font-family: var(--font-mono); font-size: .75rem; box-shadow: 0 8px 24px rgba(0,0,0,.6);
+  animation: rtIn .3s ease; transition: opacity .4s;
+}
+.rt-toast.out { opacity: 0; }
+.rt-toast i { color: var(--red); }
+.rt-toast button { cursor: pointer; background: none; border: 1px solid rgba(255,255,255,.25); color: #e8e8e8; padding: .15rem .5rem; font: inherit; }
+.rt-toast button:hover { border-color: var(--red); }
+@keyframes rtIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* story.html: dấu đã đọc + nút đọc tiếp */
+.chapter-row.is-read .chapter-name { color: var(--grey-dim); }
+.chapter-row .read-tick { color: var(--red); font-size: .7rem; margin-left: .35rem; }
+.chapter-row.is-resume { border-color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  header, .rt-fab, .rt-toast { transition: none; animation: none; }
+}
+@media print { .rt-fab, .rt-panel, .rt-toast { display: none !important; } }
