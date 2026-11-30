@@ -1249,3 +1249,11 @@ a.chapter-row:hover { border-color: var(--red); background: rgba(229,0,0,.07); t
   .admin-page .brand { font-size: 1.05rem; }
   .admin-page nav ul li a { padding: .35rem .4rem; font-size: .68rem; letter-spacing: .04em; }
 }
+
+/* ===== Ảnh trong chương / bài viết (![mô tả](https://...)) ===== */
+.story-figure { margin: 1.8rem 0; text-align: center; }
+.story-figure img { max-width: 100%; height: auto; border: 1px solid rgba(255,255,255,.12); border-radius: 4px; display: inline-block; }
+.story-figure figcaption { margin-top: .5rem; font-size: .78rem; opacity: .65; font-style: italic; }
+.file-btn { cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+.file-btn input { display: none; }
+textarea.drop { outline: 2px dashed var(--red); outline-offset: -4px; }

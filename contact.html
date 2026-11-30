@@ -143,6 +143,9 @@
             <label for="message">Nội dung</label>
             <textarea id="message" name="message" placeholder="Viết nội dung tin nhắn..." required></textarea>
           </div>
+
+          <p class="form-note">* Form này cần cấu hình thêm để gửi email thật. Xem ghi chú trong code.</p>
+
           <button type="submit" class="btn-red" style="margin-top: 0.5rem; width: fit-content;">
             <i class="fa-solid fa-paper-plane"></i> Gửi tin nhắn
           </button>
@@ -175,5 +178,6 @@
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
   </script>
   <script src="bg-fx.js" defer></script>
+  <script src="admin-link.js" defer></script>
 </body>
 </html>

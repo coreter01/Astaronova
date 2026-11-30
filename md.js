@@ -13,6 +13,7 @@
      > Lời trích         -> khối trích dẫn; dòng cuối bắt đầu "— " là nguồn
      - mục danh sách     -> danh sách gạch đầu dòng
      **đậm**  *nghiêng*  [chữ](https://link)
+     ![mô tả](https://link-ảnh)  -> ảnh (viết riêng 1 dòng, chỉ nhận https)
    ============================================================ */
 (function () {
   function esc(s) {
@@ -79,6 +80,12 @@
       if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); flushList(); quote.push(m[1].trim()); return; }
       if (quote.length) flushQuote();
 
+      if ((m = line.trim().match(/^!\[([^\]\n]*)\]\((https:\/\/[^)\s]+)\)$/))) {
+        flushAll();
+        out.push('<figure class="story-figure"><img src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '" loading="lazy" referrerpolicy="no-referrer">' +
+          (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>');
+        return;
+      }
       if (line.trim() === '') { flushPara(); flushList(); return; }
       if (/^(-{3,}|\*{3,}|·\s*·\s*·)$/.test(line.trim())) { flushAll(); out.push('<div class="section-break">· · ·</div>'); return; }
       if ((m = line.match(/^###\s+(.+)$/))) { flushAll(); out.push('<h3 class="sub-heading">' + inline(esc(m[1])) + '</h3>'); return; }

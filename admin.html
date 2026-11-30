@@ -96,6 +96,11 @@
         <label class="field"><span>Nội dung</span>
           <textarea id="c-body" rows="18" placeholder="Dán hoặc gõ nội dung chương ở đây…"></textarea>
         </label>
+        <div class="btn-row tools-row">
+          <label class="btn-outline small file-btn"><input type="file" id="c-file" accept=".txt,.md,text/plain,text/markdown"> <i class="fa-solid fa-file-import"></i> Nạp từ file .txt / .md</label>
+          <button type="button" class="btn-outline small" id="c-img"><i class="fa-regular fa-image"></i> Chèn ảnh (link)</button>
+          <span class="mono dim-text" style="font-size:.7rem">hoặc kéo thả file vào ô nội dung</span>
+        </div>
         <div class="meta-line mono" id="c-stats"></div>
         <details class="help"><summary>Cú pháp định dạng</summary><div id="syntax-help-c"></div></details>
         <div class="btn-row">
@@ -118,6 +123,11 @@
         </div>
         <label class="field"><span>Tóm tắt ngắn (hiện ở danh sách)</span><input id="p-summary" type="text" maxlength="220" autocomplete="off"></label>
         <label class="field"><span>Nội dung</span><textarea id="p-body" rows="16" placeholder="Nội dung bài viết…"></textarea></label>
+        <div class="btn-row tools-row">
+          <label class="btn-outline small file-btn"><input type="file" id="p-file" accept=".txt,.md,text/plain,text/markdown"> <i class="fa-solid fa-file-import"></i> Nạp từ file .txt / .md</label>
+          <button type="button" class="btn-outline small" id="p-img"><i class="fa-regular fa-image"></i> Chèn ảnh (link)</button>
+          <span class="mono dim-text" style="font-size:.7rem">hoặc kéo thả file vào ô nội dung</span>
+        </div>
         <div class="meta-line mono" id="p-stats"></div>
         <details class="help"><summary>Cú pháp định dạng</summary><div id="syntax-help-p"></div></details>
         <div class="btn-row">
@@ -712,6 +722,7 @@
       '<li>Dòng trống = đoạn mới &nbsp;·&nbsp; xuống dòng đơn = ngắt dòng trong đoạn</li>' +
       '<li><code>---</code> — dấu ngăn cách <code>· · ·</code></li>' +
       '<li><code>&gt; Lời trích</code> rồi dòng cuối <code>&gt; — Nguồn</code> — khối trích dẫn</li>' +
+      '<li><code>![mô tả](https://…/anh.jpg)</code> — ảnh (viết riêng 1 dòng, chỉ nhận link https)</li>' +
       '<li><code>**đậm**</code> &nbsp; <code>*nghiêng*</code> &nbsp; <code>[chữ](https://…)</code> &nbsp; <code>- gạch đầu dòng</code></li></ul>';
     $('syntax-help-c').innerHTML = SYNTAX; $('syntax-help-p').innerHTML = SYNTAX;
 
@@ -749,6 +760,40 @@
 
     bindPreview('c-preview-btn', 'c-preview', 'c-preview-body', 'c-body');
     bindPreview('p-preview-btn', 'p-preview', 'p-preview-body', 'p-body');
+
+    // Nạp file văn bản + chèn ảnh
+    function importText(kind, text) {
+      text = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+      var m = text.match(/^#\s+(.+)\n+/);                 // dòng đầu "# Tiêu đề" -> làm tiêu đề nếu ô tiêu đề đang trống
+      var tid = kind === 'c' ? 'c-title' : 'p-title';
+      if (m && !$(tid).value.trim()) { $(tid).value = m[1].trim(); $(tid).dispatchEvent(new Event('input')); text = text.slice(m[0].length); }
+      var ta = $(kind + '-body');
+      if (ta.value.trim() && !confirm('Ô nội dung đang có chữ. Thay bằng nội dung file?')) return false;
+      ta.value = text.replace(/\s+$/, ''); ta.dispatchEvent(new Event('input'));
+      return true;
+    }
+    async function readFile(kind, file) {
+      if (!file) return;
+      if (file.size > 600 * 1024) return log('File quá lớn (' + Math.round(file.size / 1024) + 'KB, tối đa ~600KB).', 'err');
+      if (!/\.(txt|md)$/i.test(file.name) && !/^text\//.test(file.type)) return log('Chỉ nhận file .txt hoặc .md.', 'err');
+      if (importText(kind, await file.text())) log('Đã nạp "' + file.name + '" vào ô nội dung.', 'ok');
+    }
+    ['c', 'p'].forEach(function (k) {
+      var ta = $(k + '-body');
+      $(k + '-file').addEventListener('change', function (e) { readFile(k, e.target.files[0]); e.target.value = ''; });
+      ta.addEventListener('dragover', function (e) { e.preventDefault(); ta.classList.add('drop'); });
+      ta.addEventListener('dragleave', function () { ta.classList.remove('drop'); });
+      ta.addEventListener('drop', function (e) { e.preventDefault(); ta.classList.remove('drop'); readFile(k, e.dataTransfer.files[0]); });
+      $(k + '-img').addEventListener('click', function () {
+        var url = (prompt('Dán link ảnh (https://…):') || '').trim();
+        if (!url) return;
+        if (!/^https:\/\/\S+$/i.test(url) || /[)\s]/.test(url)) return log('Link ảnh phải bắt đầu bằng https:// và không chứa dấu cách hay ")".', 'err');
+        var alt = (prompt('Mô tả / chú thích ảnh (có thể để trống):') || '').replace(/[\[\]\n]/g, ' ').trim();
+        var s = ta.selectionStart, e2 = ta.selectionEnd, ins = '\n\n![' + alt + '](' + url + ')\n\n';
+        ta.value = ta.value.slice(0, s) + ins + ta.value.slice(e2);
+        ta.dispatchEvent(new Event('input')); ta.focus(); ta.selectionStart = ta.selectionEnd = s + ins.length;
+      });
+    });
 
     $('c-publish').addEventListener('click', publishChapter);
     $('p-publish').addEventListener('click', publishPost);
