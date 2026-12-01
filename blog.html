@@ -102,6 +102,35 @@
           ? posts.map(function (p) { return Site.postCard(p, data); }).join('')
           : '<p class="reader-state"><i class="fa-regular fa-folder-open"></i> Chưa có bài viết nào. Ghé lại sau nhé.</p>';
         Site.bindCardClicks(grid);
+        if (posts.length >= 3) addSearch(grid, posts);   // ít bài thì ô tìm chỉ gây rối, nên chỉ hiện khi có từ 3 bài
+      }
+
+      // Tìm bài: khớp tiêu đề, tóm tắt, tag, tác giả (không phân biệt hoa/thường, có/không dấu)
+      function norm(t) {
+        return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+      }
+      function addSearch(grid, posts) {
+        var hay = {};
+        posts.forEach(function (p) { hay[p.slug] = norm([p.title, p.summary, (p.tags || []).join(' '), p.authorName].join(' ')); });
+        var wrap = document.createElement('div');
+        wrap.className = 'search-wrap';
+        wrap.innerHTML = '<div class="search-bar" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>' +
+          '<input type="search" id="post-search" placeholder="Tìm bài viết…" aria-label="Tìm bài viết" autocomplete="off"></div>' +
+          '<p class="reader-state" id="post-empty" hidden>Không có bài nào khớp.</p>';
+        grid.parentNode.insertBefore(wrap, grid);
+        var inp = wrap.querySelector('input'), empty = wrap.querySelector('#post-empty'), t = 0;
+        inp.addEventListener('input', function () {
+          clearTimeout(t);
+          t = setTimeout(function () {
+            var toks = norm(inp.value).split(' ').filter(Boolean), shown = 0;
+            Array.prototype.forEach.call(grid.children, function (card) {
+              var slug = decodeURIComponent((card.getAttribute('data-href') || '').split('p=')[1] || '');
+              var ok = toks.every(function (k) { return (hay[slug] || '').indexOf(k) >= 0; });
+              card.hidden = !ok; if (ok) shown++;
+            });
+            empty.hidden = shown > 0;
+          }, 120);
+        });
       }
 
       async function showPost(data) {

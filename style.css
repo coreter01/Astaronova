@@ -1459,3 +1459,25 @@ header.rt-hide { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) {
   .gacha-overlay, .gacha-card.revealed, .gacha-card.rar-SSR::after { animation: none; }
 }
+
+/* Vé gacha + kỷ lục minigame */
+.ticket-line { margin: 0 0 1rem; font-size: .78rem; color: var(--grey-light); line-height: 1.6; }
+.ticket-line i { color: #ffc247; }
+.ticket-line b { color: var(--white); }
+.ticket-line a { color: #ffc247; margin-left: .3rem; white-space: nowrap; }
+.over-note { margin: 0 0 .6rem; min-height: 1em; font-size: 12px; color: #ffc247; text-align: center; padding: 0 .8rem; }
+.gacha-empty { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; padding: 2rem .5rem; }
+.gacha-empty i { font-size: 2rem; color: #ffc247; }
+
+/* Modpack chưa có bản tải: nút mờ, không bấm được */
+.btn-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; filter: grayscale(.4); }
+
+/* Khung xám khi đang tải danh sách truyện */
+.story-card.skeleton { pointer-events: none; }
+.story-card.skeleton .story-cover { min-height: 170px; background: rgba(255,255,255,.05); }
+.story-card.skeleton .story-body { display: flex; flex-direction: column; gap: .6rem; padding: 1rem; }
+.story-card.skeleton .story-body i { display: block; height: 12px; border-radius: 3px; background: rgba(255,255,255,.06); }
+.story-card.skeleton .story-body i.short { width: 55%; }
+.story-card.skeleton .story-cover, .story-card.skeleton .story-body i { animation: skelPulse 1.3s ease-in-out infinite; }
+@keyframes skelPulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .story-card.skeleton .story-cover, .story-card.skeleton .story-body i { animation: none; } }

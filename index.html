@@ -90,27 +90,11 @@
         <button type="button" class="btn-gacha" id="gacha-btn"><i class="fa-solid fa-dice"></i> Quay gacha</button>
       </div>
 
-      <!-- Dựng từ data/content.json (tối đa 4 truyện mới cập nhật). Card dưới đây là bản dự phòng. -->
-      <div class="stories-grid" id="home-stories">
-
-        <article class="story-card">
-          <div class="story-cover">
-            <!-- ✏️ Thay bằng <img src="anh.jpg" alt="..."> khi có ảnh -->
-<img src="https://res.cloudinary.com/dev2l8rm8/image/upload/v1781531339/acheron_ol1fwr.jpg" alt="Iron Outlaws">
-            <div class="cover-placeholder"><i class="fa-solid fa-image"></i><span>ẢNH BÌA</span></div>
-            <span class="genre-badge">Sci-Fi</span>
-          </div>
-          <div class="story-body">
-            <div class="story-meta"><span class="chapters"><i class="fa-solid fa-bookmark"></i> 5 chương</span></div>
-            <h3 class="story-title">Iron outlaws</h3>
-            <p class="story-excerpt">HomeBrew Wh40k.</p>
-            <div class="story-footer">
-              <a href="story.html?s=iron-outlaws" class="read-link">Xem truyện <i class="fa-solid fa-arrow-right"></i></a>
-              <span class="status ongoing">Đang viết</span>
-            </div>
-          </div>
-        </article>
-
+      <!-- Dựng từ data/content.json (tối đa 4 truyện mới cập nhật). Trong lúc chờ tải thì hiện khung xám (skeleton). -->
+      <div class="stories-grid" id="home-stories" aria-busy="true">
+        <article class="story-card skeleton" aria-hidden="true"><div class="story-cover"></div><div class="story-body"><i></i><i></i><i class="short"></i></div></article>
+        <article class="story-card skeleton" aria-hidden="true"><div class="story-cover"></div><div class="story-body"><i></i><i></i><i class="short"></i></div></article>
+        <article class="story-card skeleton" aria-hidden="true"><div class="story-cover"></div><div class="story-body"><i></i><i></i><i class="short"></i></div></article>
       </div>
     </section>
 
@@ -154,17 +138,17 @@
               <h3 class="modpack-name">Đang phát triển</h3>
               <div class="modpack-badges">
                 <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.20.1</span>
-                <span class="badge badge-mods">150 mods</span>
-                <span class="badge badge-new">MỚI</span>
+                <span class="badge badge-mods">??? mods</span>
+                <span class="badge badge-new">WIP</span>
               </div>
             </div>
           </div>
-          <p class="modpack-desc">Mô tả ngắn về modpack, chủ đề và điểm nổi bật.</p>
+          <p class="modpack-desc">Thông tin sẽ được cập nhật khi modpack hoàn thiện.</p>
           <div class="modpack-footer">
             <div class="modpack-stats">
-              <span class="stat"><i class="fa-solid fa-download"></i> 1.2k lượt</span>
+              <span class="stat"><i class="fa-solid fa-clock"></i> Sắp ra mắt</span>
             </div>
-            <a href="#" class="btn-red"><i class="fa-solid fa-download"></i> Download</a>
+            <span class="btn-red btn-disabled" aria-disabled="true"><i class="fa-solid fa-hourglass-half"></i> Chưa có bản tải</span>
           </div>
         </article>
 
@@ -176,17 +160,17 @@
               <h3 class="modpack-name">Đang phát triển</h3>
               <div class="modpack-badges">
                 <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.19.2</span>
-                <span class="badge badge-mods">200 mods</span>
+                <span class="badge badge-mods">??? mods</span>
 		<span class="badge badge-new">WIP</span>
               </div>
             </div>
           </div>
-          <p class="modpack-desc">Mô tả ngắn về modpack, chủ đề và điểm nổi bật.</p>
+          <p class="modpack-desc">Thông tin sẽ được cập nhật khi modpack hoàn thiện.</p>
           <div class="modpack-footer">
             <div class="modpack-stats">
-              <span class="stat"><i class="fa-solid fa-download"></i> 876 lượt</span>
+              <span class="stat"><i class="fa-solid fa-clock"></i> Sắp ra mắt</span>
             </div>
-            <a href="#" class="btn-red"><i class="fa-solid fa-eye"></i> Xem chi tiết</a>
+            <span class="btn-red btn-disabled" aria-disabled="true"><i class="fa-solid fa-hourglass-half"></i> Chưa có bản tải</span>
           </div>
         </article>
 
@@ -198,17 +182,17 @@
               <h3 class="modpack-name">Đang phát triển</h3>
               <div class="modpack-badges">
                 <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.21</span>
-                <span class="badge badge-mods">80 mods</span>
+                <span class="badge badge-mods">??? mods</span>
                 <span class="badge badge-new">WIP</span>
               </div>
             </div>
           </div>
-          <p class="modpack-desc">Mô tả ngắn về modpack, chủ đề và điểm nổi bật.</p>
+          <p class="modpack-desc">Thông tin sẽ được cập nhật khi modpack hoàn thiện.</p>
           <div class="modpack-footer">
             <div class="modpack-stats">
-              <span class="stat"><i class="fa-solid fa-clock"></i> Đang phát triển</span>
+              <span class="stat"><i class="fa-solid fa-clock"></i> Sắp ra mắt</span>
             </div>
-            <a href="#" class="btn-red"><i class="fa-solid fa-download"></i> Beta Test</a>
+            <span class="btn-red btn-disabled" aria-disabled="true"><i class="fa-solid fa-hourglass-half"></i> Chưa có bản tải</span>
           </div>
         </article>
 
@@ -240,6 +224,7 @@
   <script src="site-data.js"></script>
   <script src="reader-tools.js"></script>
   <script src="spotlight.js"></script>
+  <script src="ast-tickets.js"></script>
   <script src="gacha.js" defer></script>
   <script src="bg-fx.js" defer></script>
   <script>
@@ -247,6 +232,7 @@
       // Truyện nổi bật: 4 truyện cập nhật gần đây nhất (thứ tự trong JSON)
       if (data.stories.length) {
         var grid = document.getElementById('home-stories');
+        grid.removeAttribute('aria-busy');
         grid.innerHTML = data.stories.slice(0, 4).map(function (s) { return Site.storyCard(s, data); }).join('');
         Site.bindCardClicks(grid);
       }
@@ -278,7 +264,11 @@
         Site.bindCardClicks(pg);
         document.getElementById('home-posts-section').hidden = false;
       }
-    }).catch(function () { /* giữ nội dung dự phòng */ });
+    }).catch(function () {
+      var g = document.getElementById('home-stories');
+      g.removeAttribute('aria-busy');
+      g.innerHTML = '<p class="mono" style="grid-column:1/-1;opacity:.75">Không tải được danh sách truyện. Thử tải lại trang, hoặc vào <a href="stories.html" style="color:var(--red)">trang Stories</a>.</p>';
+    });
   </script>
   <script src="admin-link.js" defer></script>
 </body>

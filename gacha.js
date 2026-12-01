@@ -95,13 +95,26 @@
     read.href = Site.storyUrl(story); read.hidden = false;
     again.disabled = false; spinning = false; lastId = story.id;
     var s = stats(); s.pulls++; if (ri > s.best) s.best = ri; saveStats(s);
-    foot.textContent = 'Lượt quay: ' + s.pulls + ' · Hiếm nhất từng ra: ' + RAR[s.best].id;
+    foot.textContent = 'Lượt quay: ' + s.pulls + ' · Hiếm nhất từng ra: ' + RAR[s.best].id + ticketText().replace(/^ \((.*)\)$/, ' · Vé còn: $1');
+    paintBtn();
     sr.textContent = 'Bạn rút được ' + story.title + ', độ hiếm ' + rar.id + '.';
     read.focus();
   }
 
+  function ticketText() { return window.AstTickets ? ' (' + AstTickets.count() + ' vé)' : ''; }
+  function paintBtn() { btn.innerHTML = '<i class="fa-solid fa-dice"></i> Quay gacha' + ticketText(); }
+
   function pull() {
     if (spinning || !data) return;
+    if (window.AstTickets && !AstTickets.spend()) {            // hết vé
+      card.className = 'gacha-card';
+      card.innerHTML = '<div class="gacha-empty"><i class="fa-solid fa-ticket"></i><h3 class="gacha-title">Hết vé rồi</h3>' +
+        '<p class="gacha-syn">Mỗi ngày được tặng 1 vé, hoặc phá kỷ lục ở trang Beta (T-Rex, Balloon) để nhận thêm.</p></div>';
+      read.href = 'Beta.html'; read.innerHTML = '<i class="fa-solid fa-gamepad"></i> Đi kiếm vé'; read.hidden = false;
+      again.disabled = true; foot.textContent = 'Vé: 0'; paintBtn();
+      return;
+    }
+    read.innerHTML = '<i class="fa-solid fa-book-open"></i> Xem truyện';
     var p = pool();
     if (!p.length) { card.className = 'gacha-card'; card.innerHTML = '<p class="mono">Chưa có truyện nào để quay.</p>'; return; }
     var story = p[Math.floor(rnd() * p.length)], ri = rollRarity();
@@ -128,6 +141,11 @@
     again.focus();
     pull();
   }
+  window.addEventListener('ast:tickets', paintBtn);
+  window.addEventListener('pageshow', paintBtn);
+  paintBtn();
+  // link index.html#gacha (từ trang Beta) mở thẳng gacha
+  if (location.hash === '#gacha') setTimeout(function () { btn.click(); }, 300);
   function close() {
     clearTimeout(timer); spinning = false;
     box.hidden = true; document.body.style.overflow = '';

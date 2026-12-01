@@ -38,6 +38,12 @@
     <main class="game-station">
       <h2 class="section-title">// SYSTEM_OFFLINE_GAMES</h2>
       
+      <p class="ticket-line mono" id="ticket-line" hidden>
+        <i class="fa-solid fa-ticket"></i> Vé gacha: <b id="ticket-n">0</b>/10 —
+        phá kỷ lục cá nhân để nhận thêm (T-Rex: mỗi 10 điểm · Balloon: mỗi 100m). Mỗi ngày tặng 1 vé.
+        <a href="index.html#gacha">Đi quay →</a>
+      </p>
+
       <div class="game-tabs">
           <button class="tab-btn active" onclick="switchGame(event, 'dino')"><i class="fas fa-dragon"></i> T-Rex Runner</button>
           <button class="tab-btn" onclick="switchGame(event, 'balloon')"><i class="fa-solid fa-cloud-bolt"></i> Hot Air Balloon</button>
@@ -52,10 +58,11 @@
                   <div id="dino-obstacle"></div>
                   <div id="dino-over-text" class="game-over-screen">
                       <h3>GAME OVER</h3>
+                      <p class="over-note mono" id="dino-over-note"></p>
                       <span>Click để chơi lại</span>
                   </div>
               </div>
-              <div class="score-display">SCORE: <span id="dino-score">0</span></div>
+              <div class="score-display">SCORE: <span id="dino-score">0</span> · BEST: <span id="dino-best">0</span></div>
           </div>
 
           <div id="game-balloon" class="game-box">
@@ -65,10 +72,11 @@
                   <div id="balloon-obstacle">☄️</div>
                   <div id="balloon-over-text" class="game-over-screen">
                       <h3>MISSION FAILED</h3>
+                      <p class="over-note mono" id="balloon-over-note"></p>
                       <span>Click để bay lại</span>
                   </div>
               </div>
-              <div class="score-display">ALTITUDE: <span id="balloon-score">0</span>m</div>
+              <div class="score-display">ALTITUDE: <span id="balloon-score">0</span>m · BEST: <span id="balloon-best">0</span>m</div>
           </div>
 
       </div>
@@ -116,6 +124,7 @@
 
   </script>
   <!-- Logic 2 minigame (T-Rex Runner / Hot Air Balloon) được tách ra đây cho gọn -->
+  <script src="ast-tickets.js"></script>
   <script src="game.js" defer></script>
   <script src="bg-fx.js" defer></script>
   <script src="admin-link.js" defer></script>

@@ -46,6 +46,26 @@
     el.addEventListener('touchstart', (e) => { e.preventDefault(); handler(e); }, { passive: false });
   }
 
+  // ==================== KỶ LỤC + VÉ GACHA (ast-tickets.js) ====================
+  // Thua thì ghi kỷ lục; phá kỷ lục sẽ được thưởng vé gacha. Thiếu ast-tickets.js thì game vẫn chạy bình thường.
+  const T = window.AstTickets;
+  function paintBest() {
+    if (!T) return;
+    document.getElementById('dino-best').innerText = T.best('dino');
+    document.getElementById('balloon-best').innerText = T.best('balloon');
+    const line = document.getElementById('ticket-line');
+    if (line) { line.hidden = false; document.getElementById('ticket-n').innerText = T.count(); }
+  }
+  function endRun(kind, score, noteEl) {
+    if (!T) return;
+    const r = T.record(kind, score);
+    noteEl.textContent = !r.newBest ? '' :
+      'KỶ LỤC MỚI: ' + score + (kind === 'balloon' ? 'm' : '') +
+      (r.gained ? ' · +' + r.gained + ' vé gacha' : '') + (r.full ? ' (túi vé đã đầy)' : '');
+    paintBest();
+  }
+  window.addEventListener('ast:tickets', paintBest);
+
   // ==================== LOGIC GAME 1: T-REX RUNNER ====================
   const dPlayer = document.getElementById('dino-player');
   const dObstacle = document.getElementById('dino-obstacle');
@@ -107,6 +127,7 @@
     if (dObstacleLeft > 50 && dObstacleLeft < 75 && pBottom <= 30) {
       dIsAlive = false;
       dOverScreen.style.display = 'flex';
+      endRun('dino', dScore, document.getElementById('dino-over-note'));
     }
     dinoLoopId = requestAnimationFrame(runDinoGame);
   }
@@ -182,6 +203,7 @@
     if (Math.abs(pLeftPx - oLeftPx) < 25 && Math.abs(pTopPx - oTopPx) < 30) {
       bIsAlive = false;
       bOverScreen.style.display = 'flex';
+      endRun('balloon', bScore, document.getElementById('balloon-over-note'));
     }
     balloonLoopId = requestAnimationFrame(runBalloonGame);
   }
@@ -198,6 +220,7 @@
   onTapOrClick(bOverScreen, (e) => { e.stopPropagation(); resetBalloon(); });
 
   // Khởi động game khủng long trước tiên
+  paintBest();
   resetDino();
 
 })();
