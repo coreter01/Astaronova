@@ -40,13 +40,15 @@
       
       <p class="ticket-line mono" id="ticket-line" hidden>
         <i class="fa-solid fa-ticket"></i> Vé gacha: <b id="ticket-n">0</b>/10 —
-        phá kỷ lục cá nhân để nhận thêm (T-Rex: mỗi 10 điểm · Balloon: mỗi 100m). Mỗi ngày tặng 1 vé.
+        phá kỷ lục cá nhân để nhận thêm (T-Rex: mỗi 10 điểm · Balloon: mỗi 100m · Flappy: mỗi 5 ống · 2048: mỗi 1000 điểm). Mỗi ngày tặng 1 vé.
         <a href="index.html#gacha">Đi quay →</a>
       </p>
 
       <div class="game-tabs">
           <button class="tab-btn active" onclick="switchGame(event, 'dino')"><i class="fas fa-dragon"></i> T-Rex Runner</button>
           <button class="tab-btn" onclick="switchGame(event, 'balloon')"><i class="fa-solid fa-cloud-bolt"></i> Hot Air Balloon</button>
+          <button class="tab-btn" onclick="switchGame(event, 'flappy')"><i class="fa-solid fa-dove"></i> Flappy</button>
+          <button class="tab-btn" onclick="switchGame(event, 'g2048')"><i class="fa-solid fa-table-cells"></i> 2048</button>
       </div>
 
       <div class="game-viewport">
@@ -77,6 +79,39 @@
                   </div>
               </div>
               <div class="score-display">ALTITUDE: <span id="balloon-score">0</span>m · BEST: <span id="balloon-best">0</span>m</div>
+          </div>
+
+          <div id="game-flappy" class="game-box">
+              <p class="game-hint">Bấm <b>Space / ↑ / W</b> hoặc chạm màn hình để vỗ cánh, bay qua khe hở giữa các ống</p>
+              <div id="flappy-container">
+                  <canvas id="flappy-canvas" aria-label="Flappy"></canvas>
+                  <div id="flappy-over-text" class="game-over-screen">
+                      <h3>GAME OVER</h3>
+                      <p class="over-note mono" id="flappy-over-note"></p>
+                      <span>Chạm để chơi lại</span>
+                  </div>
+              </div>
+              <div class="score-display">PIPES: <span id="flappy-score">0</span> · BEST: <span id="flappy-best">0</span></div>
+          </div>
+
+          <div id="game-g2048" class="game-box">
+              <p class="game-hint">Dùng <b>mũi tên / WASD</b> hoặc <b>vuốt</b> để trượt các ô. Hai ô cùng số chạm nhau sẽ gộp lại — gom được ô <b>2048</b> là thắng</p>
+              <div id="g2048-wrap">
+                  <div id="g2048-grid">
+                      <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+                      <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+                      <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+                      <div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div><div class="g2048-cell"></div>
+                  </div>
+                  <div id="g2048-over-text" class="game-over-screen">
+                      <h3>HẾT NƯỚC ĐI</h3>
+                      <p class="over-note mono" id="g2048-over-note"></p>
+                      <span>Chạm để chơi ván mới</span>
+                  </div>
+              </div>
+              <div class="score-display">SCORE: <span id="g2048-score">0</span> · BEST: <span id="g2048-best">0</span></div>
+              <p class="over-note mono" id="g2048-msg" style="text-align:left;padding:0;margin:.6rem 0 0"></p>
+              <button type="button" class="btn-outline" id="g2048-new" style="margin-top:.7rem">Ván mới</button>
           </div>
 
       </div>
@@ -124,8 +159,10 @@
 
   </script>
   <!-- Logic 2 minigame (T-Rex Runner / Hot Air Balloon) được tách ra đây cho gọn -->
-  <script src="ast-tickets.js"></script>
-  <script src="game.js" defer></script>
+  <script src="js/ast-tickets.js"></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/game-flappy.js" defer></script>
+  <script src="js/game-2048.js" defer></script>
   <script src="bg-fx.js" defer></script>
   <script src="admin-link.js" defer></script>
 </body>

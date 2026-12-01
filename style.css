@@ -1481,3 +1481,42 @@ header.rt-hide { transform: translateY(-100%); }
 .story-card.skeleton .story-cover, .story-card.skeleton .story-body i { animation: skelPulse 1.3s ease-in-out infinite; }
 @keyframes skelPulse { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .story-card.skeleton .story-cover, .story-card.skeleton .story-body i { animation: none; } }
+
+/* ==========================================================================
+   FLAPPY + 2048 (js/game-flappy.js, js/game-2048.js)
+   ========================================================================== */
+.game-tabs { flex-wrap: wrap; }
+
+#flappy-container { position: relative; width: 100%; max-width: 360px; margin: 0 auto; background: #050505; border-bottom: 2px solid var(--red); overflow: hidden; cursor: pointer; touch-action: manipulation; user-select: none; }
+#flappy-canvas { display: block; width: 100%; height: auto; aspect-ratio: 320 / 480; }
+
+#g2048-wrap { position: relative; width: 100%; max-width: 360px; margin: 0 auto; padding: 8px; box-sizing: border-box; background: #0b0b0b; border: 1px solid rgba(255,255,255,.1); touch-action: none; user-select: none; }
+#g2048-grid { --gap: 8px; --cell: calc((100% - 3 * var(--gap)) / 4); position: relative; width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: var(--gap); }
+.g2048-cell { background: rgba(255,255,255,.04); border-radius: 3px; }
+.g2048-tile {
+  position: absolute; width: var(--cell); height: var(--cell); box-sizing: border-box;
+  left: calc(var(--c) * (var(--cell) + var(--gap))); top: calc(var(--r) * (var(--cell) + var(--gap)));
+  display: flex; align-items: center; justify-content: center; border-radius: 3px;
+  font-family: var(--font-mono); font-weight: 700; font-size: 1.7rem; color: #e8e8e8;
+  background: #1a1a1a; border: 1px solid rgba(255,255,255,.08);
+  transition: left .12s ease, top .12s ease;
+}
+.g2048-tile.d3 { font-size: 1.4rem; } .g2048-tile.d4 { font-size: 1.1rem; } .g2048-tile.d5 { font-size: .9rem; }
+.g2048-tile.v2 { background: #1d1d1d; }
+.g2048-tile.v4 { background: #2a1717; }
+.g2048-tile.v8 { background: #4a1b1b; color: #fff; }
+.g2048-tile.v16 { background: #6e1c1c; color: #fff; }
+.g2048-tile.v32 { background: #962020; color: #fff; }
+.g2048-tile.v64 { background: #c42a2a; color: #fff; box-shadow: 0 0 10px var(--red-glow-soft); }
+.g2048-tile.v128 { background: #b87a24; color: #fff; }
+.g2048-tile.v256 { background: #c98c2a; color: #fff; }
+.g2048-tile.v512 { background: #d99f31; color: #111; }
+.g2048-tile.v1024 { background: #e8b53b; color: #111; box-shadow: 0 0 12px rgba(255,194,71,.4); }
+.g2048-tile.v2048 { background: #ffd24a; color: #111; box-shadow: 0 0 18px rgba(255,194,71,.7); }
+.g2048-tile.v4096 { background: #fff; color: #111; }
+.g2048-tile.new { animation: g48new .18s ease .1s backwards; }
+.g2048-tile.pop { animation: g48pop .16s ease; }
+@keyframes g48new { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes g48pop { 50% { transform: scale(1.14); } }
+@media (max-width: 400px) { .g2048-tile { font-size: 1.35rem; } .g2048-tile.d3 { font-size: 1.1rem; } .g2048-tile.d4 { font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) { .g2048-tile { transition: none; } .g2048-tile.new, .g2048-tile.pop { animation: none; } }
