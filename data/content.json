@@ -361,7 +361,15 @@
     },
     {
       "id": "song-sot-tai-than-bi-phuc-to-nho-he-thong-mo-phong",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Mô phỏng",
+          "file": "content/song-sot-tai-than-bi-phuc-to-nho-he-thong-mo-phong/001.md",
+          "date": "2026-12-02T17:16:50.890Z",
+          "readMin": 6
+        }
+      ],
       "title": "Sống sót tại Thần bí phục tô nhờ hệ thống mô phỏng",
       "synopsis": "Không biết nói gì",
       "status": "ongoing",
