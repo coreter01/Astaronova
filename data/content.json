@@ -110,6 +110,16 @@
       "id": "comedy",
       "label": "Hài hước",
       "en": "Comedy"
+    },
+    {
+      "id": "linh-di",
+      "label": "Linh dị",
+      "en": "Linh dị"
+    },
+    {
+      "id": "fanfic",
+      "label": "Fanfic",
+      "en": "Fanfic"
     }
   ],
   "tagGroups": [
@@ -162,6 +172,15 @@
         "yuri",
         "naval-military",
         "comedy"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Khác",
+      "icon": "fa-tag",
+      "tags": [
+        "linh-di",
+        "fanfic"
       ]
     }
   ],
@@ -339,6 +358,20 @@
       ],
       "author": "mei",
       "authorName": "Mei meo meo"
+    },
+    {
+      "id": "song-sot-tai-than-bi-phuc-to-nho-he-thong-mo-phong",
+      "chapters": [],
+      "title": "Sống sót tại Thần bí phục tô nhờ hệ thống mô phỏng",
+      "synopsis": "Không biết nói gì",
+      "status": "ongoing",
+      "tags": [
+        "linh-di",
+        "fanfic",
+        "system"
+      ],
+      "author": "sep-cut",
+      "authorName": "Cụt đại ca"
     }
   ],
   "posts": [
