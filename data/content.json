@@ -384,7 +384,15 @@
     },
     {
       "id": "after-the-end",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Beginning",
+          "file": "content/after-the-end/001.md",
+          "date": "2026-12-05T08:31:01.192Z",
+          "readMin": 13
+        }
+      ],
       "title": "After The End",
       "synopsis": "Thế giới hậu tận thế, theo chân nhóm Interstellar bắt đầu hành trình khôi phục và tìm lại nguồn gốc của nhân loại",
       "status": "ongoing",
