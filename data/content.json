@@ -110,16 +110,6 @@
       "id": "comedy",
       "label": "Hài hước",
       "en": "Comedy"
-    },
-    {
-      "id": "linh-di",
-      "label": "Linh dị",
-      "en": "Linh dị"
-    },
-    {
-      "id": "fanfic",
-      "label": "Fanfic",
-      "en": "Fanfic"
     }
   ],
   "tagGroups": [
@@ -172,15 +162,6 @@
         "yuri",
         "naval-military",
         "comedy"
-      ]
-    },
-    {
-      "id": "other",
-      "label": "Khác",
-      "icon": "fa-tag",
-      "tags": [
-        "linh-di",
-        "fanfic"
       ]
     }
   ],
@@ -241,29 +222,6 @@
           "readMin": 20
         }
       ]
-    },
-    {
-      "id": "xuyen-khong-vao-hsr-he-thong-dung-ho-ta-nua",
-      "chapters": [
-        {
-          "n": 1,
-          "title": "Thử viết",
-          "file": "content/xuyen-khong-vao-hsr-he-thong-dung-ho-ta-nua/001.md",
-          "date": "2026-11-29T15:46:17.525Z",
-          "readMin": 26
-        }
-      ],
-      "title": "Xuyên không vào HSR hệ thống đừng hố ta nữa",
-      "synopsis": "( Truyện này được Aha tài trợ chi tiết nào không hợp lí thì tự não bổ do Aha)",
-      "status": "ongoing",
-      "tags": [
-        "action",
-        "system",
-        "isekai"
-      ],
-      "author": "sep-cut",
-      "authorName": "Cụt đại ca",
-      "cover": "https://cdn.phototourl.com/anon/2026-11-29-e716e9fc-d21d-4270-8fc7-93043dbee702.jpg"
     },
     {
       "id": "nu-phu-ac-doc-nay-co-thiet-giap-ham",
@@ -357,56 +315,85 @@
         "crossover"
       ],
       "author": "mei",
-      "authorName": "Mei meo meo"
+      "authorName": "Mei meo meo",
+      "cover": "/uploads/astaronova/202612-1035b8d7cf.png"
     },
     {
-      "id": "song-sot-tai-than-bi-phuc-to-nho-he-thong-mo-phong",
+      "id": "nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake",
       "chapters": [
         {
           "n": 1,
-          "title": "Mô phỏng",
-          "file": "content/song-sot-tai-than-bi-phuc-to-nho-he-thong-mo-phong/001.md",
-          "date": "2026-12-02T17:16:50.890Z",
+          "title": "Mười quả trứng, năm đồng bạc và cô người yêu cũ làm ở ban Dò thám",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/001.md",
+          "date": "2026-12-06T08:11:42.482Z",
+          "readMin": 8
+        },
+        {
+          "n": 2,
+          "title": "Răng Chó có răng thật, và cái giá của một phát đạn",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/002.md",
+          "date": "2026-12-06T08:11:42.483Z",
+          "readMin": 7
+        },
+        {
+          "n": 3,
+          "title": "Đơn xin lỗi cả hạm đội, hợp đồng cứu hộ và sáu cặp đầu gối",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/003.md",
+          "date": "2026-12-06T08:11:42.483Z",
           "readMin": 6
-        }
-      ],
-      "title": "Sống sót tại Thần bí phục tô nhờ hệ thống mô phỏng",
-      "synopsis": "Không biết nói gì",
-      "status": "ongoing",
-      "tags": [
-        "linh-di",
-        "fanfic",
-        "system"
-      ],
-      "author": "sep-cut",
-      "authorName": "Cụt đại ca",
-      "cover": "https://chatgpt.com/s/m_6b10520697a88191a824a39dacb71689"
-    },
-    {
-      "id": "after-the-end",
-      "chapters": [
+        },
         {
-          "n": 1,
-          "title": "The Beginning",
-          "file": "content/after-the-end/001.md",
-          "date": "2026-12-05T08:31:01.192Z",
-          "readMin": 13,
-          "updated": "2026-12-05T17:17:17.715Z"
+          "n": 4,
+          "title": "Bốn tháp laser làm việc của cái tủ lạnh, và tờ bằng khen không có số hóa đơn",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/004.md",
+          "date": "2026-12-06T08:11:42.483Z",
+          "readMin": 14
+        },
+        {
+          "n": 5,
+          "title": "Hàng miễn phí, chiều thứ Bảy không đồng hồ và thứ nằm dưới sáu nghìn mét",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/005.md",
+          "date": "2026-12-06T08:11:42.484Z",
+          "readMin": 18
+        },
+        {
+          "n": 6,
+          "title": "Quan Tài Có Máy Lạnh, và cảnh ba bị hoãn vô thời hạn",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/006.md",
+          "date": "2026-12-06T08:11:42.485Z",
+          "readMin": 17
+        },
+        {
+          "n": 7,
+          "title": "Bà Đảo ghé thăm, và nửa nồi thịt trong hầm lạnh",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/007.md",
+          "date": "2026-12-06T08:11:42.486Z",
+          "readMin": 14
+        },
+        {
+          "n": 8,
+          "title": "Bốn mươi sáu cái chuông, lượt triệu hồi thứ tám mươi và chiếc xe có vách kính",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/008.md",
+          "date": "2026-12-06T08:11:42.486Z",
+          "readMin": 14
         }
       ],
-      "title": "After The End",
-      "synopsis": "Thế giới hậu tận thế, theo chân nhóm Interstellar bắt đầu hành trình khôi phục và tìm lại nguồn gốc của nhân loại",
+      "title": "Nữ phụ này có thiết giáp hạm nhưng bản remake",
+      "synopsis": "Nữ phụ ác độc ba cảnh, mua được thiết giáp hạm với giá năm đồng, và vẫn đau ví mỗi lần bắn một phát pháo",
       "status": "ongoing",
       "tags": [
-        "grimdark",
+        "academy",
         "military",
-        "action",
-        "alt-history",
-        "sci-fi"
+        "engineering",
+        "naval-warship",
+        "villainess",
+        "isekai",
+        "system",
+        "yuri"
       ],
-      "cover": "https://i.imgur.com/nZxZ7ub.jpeg",
-      "author": "cecil",
-      "authorName": "Cecil"
+      "cover": "/uploads/astaronova/202612-8e9898d5b4.webp",
+      "author": "astaronova",
+      "authorName": "Astaronova"
     }
   ],
   "posts": [
@@ -421,6 +408,27 @@
       ],
       "author": "mei",
       "authorName": "Mei meo meo"
+    }
+  ],
+  "modpacks": [
+    {
+      "id": "ate",
+      "date": "2026-12-06T04:15:34.310Z",
+      "title": "ATE",
+      "version": "1.0.0",
+      "mc": "1.20.1",
+      "loader": "forge",
+      "summary": "Phía sau kết thúc là gì?",
+      "description": "Bộ modpack này có cốt truyện riêng, theo chân chúng ta khám phá và thám hiểm thứ gì kết thúc cả kết thúc của đại dịch",
+      "downloads": [
+        {
+          "label": "Tải xuống",
+          "url": "https://drive.google.com/file/d/1UdUoDnmAV_DEakoRZzv00hbzG0ZSX_MM/view?usp=sharing"
+        }
+      ],
+      "cover": "/uploads/astaronova/202612-bed003e6a3.webp",
+      "author": "astaronova",
+      "authorName": "Astaronova"
     }
   ]
 }

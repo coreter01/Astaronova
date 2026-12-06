@@ -74,8 +74,10 @@
         </div>
         <nav class="side-nav">
           <a class="side-link" href="#chapter" data-view="chapter"><i class="fa-solid fa-book-open"></i> Đăng chương</a>
+          <a class="side-link" href="#bulk" data-view="bulk"><i class="fa-solid fa-layer-group"></i> Nhập hàng loạt</a>
           <a class="side-link" href="#post" data-view="post"><i class="fa-solid fa-feather-pointed"></i> Đăng bài viết</a>
           <a class="side-link" href="#story" data-view="story"><i class="fa-solid fa-plus"></i> Truyện mới</a>
+          <a class="side-link" href="#modpack" data-view="modpack"><i class="fa-solid fa-cubes"></i> Đăng modpack</a>
           <a class="side-link" href="#mine" data-view="mine"><i class="fa-solid fa-pen-to-square"></i> Bài của tôi</a>
           <a class="side-link owner-only" href="#authors" data-view="authors" hidden><i class="fa-solid fa-users"></i> Tác giả</a>
         </nav>
@@ -99,6 +101,7 @@
         <div class="btn-row tools-row">
           <label class="btn-outline small file-btn"><input type="file" id="c-file" accept=".txt,.md,text/plain,text/markdown"> <i class="fa-solid fa-file-import"></i> Nạp từ file .txt / .md</label>
           <button type="button" class="btn-outline small" id="c-img"><i class="fa-regular fa-image"></i> Chèn ảnh (link)</button>
+          <label class="btn-outline small file-btn server-only" hidden><input type="file" id="c-up" accept="image/png,image/jpeg,image/gif,image/webp"> <i class="fa-solid fa-upload"></i> Tải ảnh lên</label>
           <span class="mono dim-text" style="font-size:.7rem">hoặc kéo thả file vào ô nội dung</span>
         </div>
         <div class="meta-line mono" id="c-stats"></div>
@@ -111,6 +114,27 @@
           <div class="preview-tag mono">XEM TRƯỚC</div>
           <div class="story-content" id="c-preview-body"></div>
         </div>
+        </section>
+
+        <section class="panel view" id="view-bulk" hidden>
+          <div class="panel-head"><span class="label"><i class="fa-solid fa-layer-group"></i>&nbsp; NHẬP HÀNG LOẠT CHƯƠNG</span></div>
+          <p class="notice" id="b-nostory" hidden>Bạn chưa có truyện nào — hãy tạo ở mục <a href="#story">Truyện mới</a> trước.</p>
+          <label class="field"><span>Truyện</span><select id="b-story"></select></label>
+          <div class="dropzone" id="b-drop">
+            <i class="fa-solid fa-file-arrow-up"></i>
+            <p>Kéo thả nhiều file vào đây, hoặc</p>
+            <label class="btn-outline small file-btn"><input type="file" id="b-files" multiple accept=".txt,.md,.markdown,.docx,.odt,.rtf,.html,.htm,.pdf,.zip"> <i class="fa-solid fa-folder-open"></i> Chọn file</label>
+            <p class="mono dim-text" style="font-size:.72rem">.txt .md .docx .odt .rtf .html .pdf — hoặc 1 file .zip chứa cả bộ chương. Một file có nhiều dòng "Chương N" sẽ được tách ra.</p>
+          </div>
+          <div class="meta-line mono" id="b-status"></div>
+          <div id="b-table-wrap" hidden>
+            <div class="field-row">
+              <label class="field narrow"><span>Chương đã có (trùng số)</span><select id="b-conf"><option value="skip">Bỏ qua</option><option value="over">Ghi đè</option></select></label>
+              <div class="field grow"><span>&nbsp;</span><div class="btn-row"><button type="button" class="btn-outline small" id="b-all">Chọn hết</button><button type="button" class="btn-outline small" id="b-none">Bỏ chọn hết</button><button type="button" class="btn-outline small danger" id="b-clear">Xóa danh sách</button></div></div>
+            </div>
+            <div class="bulk-scroll"><table class="bulk-table"><thead><tr><th></th><th>Chương</th><th>Tiêu đề</th><th>Từ</th><th>Trạng thái</th></tr></thead><tbody id="b-rows"></tbody></table></div>
+            <div class="btn-row"><button type="button" class="btn-red" id="b-publish"><i class="fa-solid fa-paper-plane"></i> Đăng các chương đã chọn</button></div>
+          </div>
         </section>
 
         <section class="panel view" id="view-post" hidden>
@@ -126,6 +150,7 @@
         <div class="btn-row tools-row">
           <label class="btn-outline small file-btn"><input type="file" id="p-file" accept=".txt,.md,text/plain,text/markdown"> <i class="fa-solid fa-file-import"></i> Nạp từ file .txt / .md</label>
           <button type="button" class="btn-outline small" id="p-img"><i class="fa-regular fa-image"></i> Chèn ảnh (link)</button>
+          <label class="btn-outline small file-btn server-only" hidden><input type="file" id="p-up" accept="image/png,image/jpeg,image/gif,image/webp"> <i class="fa-solid fa-upload"></i> Tải ảnh lên</label>
           <span class="mono dim-text" style="font-size:.7rem">hoặc kéo thả file vào ô nội dung</span>
         </div>
         <div class="meta-line mono" id="p-stats"></div>
@@ -149,7 +174,8 @@
         </div>
         <label class="field"><span>Giới thiệu ngắn</span><textarea id="s-synopsis" rows="3"></textarea></label>
         <div class="field-row">
-          <label class="field grow"><span>Link ảnh bìa (tuỳ chọn)</span><input id="s-cover" type="url" placeholder="https://…" autocomplete="off"></label>
+          <label class="field grow"><span>Ảnh bìa (tuỳ chọn): link https hoặc tải lên</span><input id="s-cover" type="text" placeholder="https://…" autocomplete="off">
+            <span class="server-only" hidden><label class="btn-outline small file-btn"><input type="file" id="s-coverfile" accept="image/png,image/jpeg,image/gif,image/webp"> <i class="fa-solid fa-upload"></i> Tải ảnh bìa lên</label></span></label>
           <label class="field narrow"><span>Trạng thái</span>
             <select id="s-status"><option value="ongoing">Đang viết</option><option value="completed">Hoàn thành</option><option value="hiatus">Tạm ngưng</option></select>
           </label>
@@ -167,6 +193,38 @@
         </div>
         </section>
 
+        <section class="panel view" id="view-modpack" hidden>
+          <div class="panel-head"><span class="label"><i class="fa-solid fa-cubes"></i>&nbsp; ĐĂNG / SỬA MODPACK</span></div>
+          <div class="editing-bar" id="m-editing" hidden><span></span> <button type="button" class="btn-outline small" data-cancel="modpack">Hủy sửa</button></div>
+          <div class="field-row">
+            <label class="field grow"><span>Tên modpack</span><input id="m-title" type="text" autocomplete="off"></label>
+            <label class="field grow"><span>Mã (id, dùng trong link)</span><input id="m-id" type="text" autocomplete="off" spellcheck="false" placeholder="tự tạo từ tên"></label>
+          </div>
+          <div class="field-row">
+            <label class="field narrow"><span>Phiên bản</span><input id="m-version" type="text" placeholder="1.0.0" autocomplete="off"></label>
+            <label class="field narrow"><span>Minecraft</span><input id="m-mc" type="text" placeholder="1.20.1" autocomplete="off"></label>
+            <label class="field narrow"><span>Loader</span><select id="m-loader"><option value="">—</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="fabric">Fabric</option><option value="quilt">Quilt</option><option value="other">Khác</option></select></label>
+          </div>
+          <label class="field"><span>Tóm tắt (hiện ở thẻ, ≤ 500 ký tự)</span><textarea id="m-summary" rows="2"></textarea></label>
+          <label class="field"><span>Giới thiệu chi tiết (cú pháp như bài viết; ≤ 6000 ký tự)</span><textarea id="m-desc" rows="8"></textarea></label>
+          <div class="field-row">
+            <label class="field grow"><span>Ảnh bìa (link https hoặc tải lên)</span><input id="m-cover" type="text" placeholder="https://…" autocomplete="off">
+              <span class="server-only" hidden><label class="btn-outline small file-btn"><input type="file" id="m-coverfile" accept="image/png,image/jpeg,image/gif,image/webp"> <i class="fa-solid fa-upload"></i> Tải ảnh lên</label></span></label>
+            <label class="field grow"><span>Tag (cách nhau bằng dấu phẩy)</span><input id="m-tags" type="text" placeholder="tech, hardcore" autocomplete="off"></label>
+          </div>
+          <div class="field"><span>File tải xuống</span>
+            <div id="m-dls"></div>
+            <div class="btn-row tools-row">
+              <label class="btn-outline small file-btn server-only" hidden><input type="file" id="m-file" accept=".zip,.mrpack,.jar,.7z,.rar"> <i class="fa-solid fa-upload"></i> Tải file lên (.zip .mrpack .jar .7z .rar)</label>
+              <button type="button" class="btn-outline small" id="m-addlink"><i class="fa-solid fa-link"></i> Thêm link ngoài (Modrinth, CurseForge…)</button>
+            </div>
+            <div class="meta-line mono" id="m-upstat"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-red" id="m-publish"><i class="fa-solid fa-paper-plane"></i> Đăng modpack</button>
+          </div>
+        </section>
+
         <section class="panel view" id="view-mine" hidden>
           <div class="panel-head"><span class="label"><i class="fa-solid fa-pen-to-square"></i>&nbsp; BÀI CỦA TÔI</span></div>
           <div id="mine-body"></div>
@@ -175,8 +233,23 @@
         <section class="panel view" id="view-authors" hidden>
           <div class="panel-head"><span class="label"><i class="fa-solid fa-users"></i>&nbsp; TÁC GIẢ &amp; KEY (CHỦ WEB)</span></div>
           <div id="authors-list" class="mine-list"></div>
-          <h3 class="mine-h">Tạo key cho tác giả mới</h3>
-          <div id="keygen-app"></div>
+          <div id="keys-managed" hidden>
+            <h3 class="mine-h">Key đang hoạt động</h3>
+            <div id="keys-list"></div>
+            <h3 class="mine-h">Cấp key mới</h3>
+            <p class="dim-text">Key được lưu trên máy chủ (chỉ lưu mã băm). Bấm "Thu hồi" là key chết ngay, không cần sửa cấu hình nào.</p>
+            <div class="field-row">
+              <label class="field"><span>Mã tác giả (id)</span><input id="km-id" type="text" placeholder="vd minh" autocomplete="off" spellcheck="false"></label>
+              <label class="field"><span>Tên hiển thị</span><input id="km-name" type="text" placeholder="vd Minh" autocomplete="off"></label>
+              <label class="field narrow"><span>Vai trò</span><select id="km-role"><option value="author">Tác giả</option><option value="owner">Chủ web</option></select></label>
+            </div>
+            <div class="btn-row"><button type="button" class="btn-outline" id="km-gen"><i class="fa-solid fa-key"></i> Tạo key</button></div>
+            <pre class="keyout mono" id="km-out" hidden></pre>
+          </div>
+          <div id="keys-manual">
+            <h3 class="mine-h">Tạo key cho tác giả mới</h3>
+            <div id="keygen-app"></div>
+          </div>
         </section>
 
         <section class="panel" id="panel-log">
@@ -191,6 +264,7 @@
   <script src="admin-config.js"></script>
   <script src="md.js"></script>
   <script src="site-data.js"></script>
+  <script src="js/import-reader.js"></script>
   <script src="bg-fx.js" defer></script>
   <script>
   (function () {
@@ -202,9 +276,11 @@
     // Trạng thái
     // ------------------------------------------------------------------
     var API = (window.ADMIN_API || '').replace(/\/+$/, '');
-    var key = '', me = null, data = null, baseSha = '';
+    var key = '', me = null, data = null, baseSha = '', serverMode = false;
+    function publishNote() { return serverMode ? 'Đã hiện trên web.' : 'GitHub Pages cần ~1–2 phút để cập nhật.'; }
     var pendingTags = [], selTags = new Set();
-    var editing = { chapter: null, post: null, story: null };
+    var editing = { chapter: null, post: null, story: null, modpack: null };
+    var mDownloads = [];
 
     var KEY_KEY = 'ao_key', DRAFT_KEY = 'ao_drafts';
     function lsGet(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
@@ -252,7 +328,8 @@
     }
     async function refresh() {
       var j = await api('/content');
-      data = j.data; baseSha = j.sha; me = j.me;
+      data = j.data; baseSha = j.sha; me = j.me; serverMode = !!j.server;
+      data.modpacks = data.modpacks || [];
     }
 
     // Lấy dữ liệu MỚI NHẤT -> áp thay đổi -> gửi. Nếu có người vừa đăng (409) thì làm lại.
@@ -313,20 +390,22 @@
     function logout() {
       key = ''; me = null; data = null; $('cfg-key').value = '';
       lsDel(localStorage, KEY_KEY); lsDel(sessionStorage, KEY_KEY);
-      ['chapter', 'post', 'story'].forEach(cancelEdit);
+      ['chapter', 'post', 'story', 'modpack'].forEach(cancelEdit);
       showApp(false); $('cfg-warn').hidden = true;
     }
 
     // ------------------------------------------------------------------
     // Điều hướng (mỗi mục là 1 "trang" riêng: admin.html#chapter ...)
     // ------------------------------------------------------------------
-    var VIEWS = ['chapter', 'post', 'story', 'mine', 'authors'];
+    var VIEWS = ['chapter', 'bulk', 'post', 'story', 'modpack', 'mine', 'authors'];
     function route() {
       if (!me) return;
       var v = (location.hash || '').slice(1);
       if (VIEWS.indexOf(v) < 0 || (v === 'authors' && !isOwner())) v = 'chapter';
       VIEWS.forEach(function (k) { $('view-' + k).hidden = (k !== v); });
       document.querySelectorAll('.side-link').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-view') === v); });
+      document.querySelectorAll('.server-only').forEach(function (el) { el.hidden = !serverMode; });
+      if (v === 'bulk') fillBulkStories();
       if (v === 'mine') renderMine();
       if (v === 'authors') renderAuthors();
     }
@@ -390,7 +469,7 @@
     // Chế độ SỬA (dùng lại đúng form đăng)
     // ------------------------------------------------------------------
     function setEditBar(kind, text) {
-      var bar = $({ chapter: 'c-editing', post: 'p-editing', story: 's-editing' }[kind]);
+      var bar = $({ chapter: 'c-editing', post: 'p-editing', story: 's-editing', modpack: 'm-editing' }[kind]);
       bar.hidden = !text; bar.querySelector('span').textContent = text || '';
     }
     function cancelEdit(kind) {
@@ -402,6 +481,8 @@
       } else if (kind === 'post') {
         $('p-slug').disabled = false; $('p-publish').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Đăng bài viết';
         ['p-title', 'p-slug', 'p-tags', 'p-summary', 'p-body'].forEach(function (id) { $(id).value = ''; }); slugTouched = false; loadDrafts(); updateStats('p-body', 'p-stats');
+      } else if (kind === 'modpack') {
+        resetModpackForm();
       } else {
         $('s-id').disabled = false; $('s-publish').innerHTML = '<i class="fa-solid fa-plus"></i> Tạo truyện';
         ['s-title', 's-id', 's-synopsis', 's-cover', 's-total'].forEach(function (id) { $(id).value = ''; }); $('s-status').value = 'ongoing';
@@ -417,7 +498,7 @@
       try {
         log('Đang tải chương ' + n + '…');
         var text = await api('/file?path=' + encodeURIComponent(c.file), null, true);
-        ['chapter', 'post', 'story'].forEach(function (k) { if (k !== 'chapter') cancelEdit(k); });
+        ['chapter', 'post', 'story', 'modpack'].forEach(function (k) { if (k !== 'chapter') cancelEdit(k); });
         editing.chapter = { sid: sid, n: n };
         fillStories(); $('c-story').value = sid; $('c-n').value = n;
         $('c-story').disabled = true; $('c-n').disabled = true;
@@ -434,7 +515,7 @@
       try {
         log('Đang tải bài…');
         var text = await api('/file?path=' + encodeURIComponent('content/posts/' + slug + '.md'), null, true);
-        ['chapter', 'post', 'story'].forEach(function (k) { if (k !== 'post') cancelEdit(k); });
+        ['chapter', 'post', 'story', 'modpack'].forEach(function (k) { if (k !== 'post') cancelEdit(k); });
         editing.post = slug;
         $('p-title').value = p.title; $('p-slug').value = slug; $('p-slug').disabled = true;
         $('p-tags').value = (p.tags || []).join(', '); $('p-summary').value = p.summary || '';
@@ -448,7 +529,7 @@
     function editStory(id) {
       var s = data.stories.filter(function (x) { return x.id === id; })[0];
       if (!s || !canEdit(s)) return log('Không thể sửa truyện này.', 'err');
-      ['chapter', 'post', 'story'].forEach(function (k) { if (k !== 'story') cancelEdit(k); });
+      ['chapter', 'post', 'story', 'modpack'].forEach(function (k) { if (k !== 'story') cancelEdit(k); });
       editing.story = id; selTags = new Set(s.tags); pendingTags = [];
       $('s-title').value = s.title; $('s-id').value = s.id; $('s-id').disabled = true;
       $('s-synopsis').value = s.synopsis || ''; $('s-cover').value = s.cover || '';
@@ -492,7 +573,7 @@
           return { files: [{ path: path, content: body(text) }], href: 'read.html?s=' + encodeURIComponent(s.id) + '&c=' + n };
         }, (edit ? 'Sửa chương ' : 'Đăng chương ') + n + ' — ' + story.title + ': ' + title);
 
-        log((edit ? 'Đã lưu chương ' : 'Đã đăng chương ') + n + ' — ' + title + '. GitHub Pages cần ~1–2 phút để cập nhật.', 'ok', res.href);
+        log((edit ? 'Đã lưu chương ' : 'Đã đăng chương ') + n + ' — ' + title + '. ' + publishNote(), 'ok', res.href);
         if (edit) cancelEdit('chapter'); else clearDraft('chapter');
         updateStats('c-body', 'c-stats'); $('c-preview-body').innerHTML = '';
         var keep = story.id; fillStories(); $('c-story').value = keep; suggestChapter();
@@ -533,7 +614,7 @@
           return { files: [{ path: path, content: body(text) }], href: 'blog.html?p=' + encodeURIComponent(slug) };
         }, (edit ? 'Sửa bài viết: ' : 'Đăng bài viết: ') + title);
 
-        log((edit ? 'Đã lưu bài "' : 'Đã đăng bài "') + title + '". GitHub Pages cần ~1–2 phút để cập nhật.', 'ok', res.href);
+        log((edit ? 'Đã lưu bài "' : 'Đã đăng bài "') + title + '". ' + publishNote(), 'ok', res.href);
         if (edit) cancelEdit('post'); else clearDraft('post');
         updateStats('p-body', 'p-stats'); $('p-preview-body').innerHTML = '';
       } catch (e) { log('Thất bại: ' + friendly(e), 'err'); }
@@ -574,7 +655,7 @@
       if (id === 'posts') return log('Mã "posts" được dành riêng, hãy chọn mã khác.', 'err');
       if (!edit && data.stories.some(function (s) { return s.id === id; })) return log('Mã truyện "' + id + '" đã tồn tại.', 'err');
       var cover = $('s-cover').value.trim();
-      if (cover && !/^https:\/\//i.test(cover)) return log('Link ảnh bìa phải bắt đầu bằng https://', 'err');
+      if (cover && !/^https:\/\//i.test(cover) && !(serverMode && /^\/uploads\/[A-Za-z0-9\/._-]+$/.test(cover))) return log('Ảnh bìa phải là link https:// hoặc ảnh đã tải lên.', 'err');
 
       var fields = {
         title: title, synopsis: $('s-synopsis').value.trim(), cover: cover, status: $('s-status').value,
@@ -631,6 +712,15 @@
                 '<button type="button" class="btn-outline small danger" data-act="del-ch" data-id="' + esc(s.id) + '" data-n="' + c.n + '">Xóa</button></span>') + '</li>';
           }).join('') + '</ul>' : '') + '</div>';
       }).join('') : '<p class="dim-text">Chưa có truyện nào. Tạo ở mục "Truyện mới".</p>';
+      var mods = (data.modpacks || []).filter(canEdit);
+      html += '<h3 class="mine-h">Modpack</h3>';
+      html += mods.length ? mods.map(function (m) {
+        return '<div class="mine-item"><div class="mine-row"><div class="mine-title"><b>' + esc(m.title) + '</b>' + by(m) +
+          '<span class="mono dim-text"> · ' + (m.downloads || []).length + ' mục tải</span></div>' +
+          '<div class="mine-btns"><a class="btn-outline small" href="modpack.html?m=' + encodeURIComponent(m.id) + '" target="_blank" rel="noopener">Xem</a>' +
+          '<button type="button" class="btn-outline small" data-act="edit-mp" data-id="' + esc(m.id) + '">Sửa</button>' +
+          '<button type="button" class="btn-outline small danger" data-act="del-mp" data-id="' + esc(m.id) + '">Xóa</button></div></div></div>';
+      }).join('') : '<p class="dim-text">Chưa có modpack nào.</p>';
       html += '<h3 class="mine-h">Bài viết</h3>';
       html += posts.length ? posts.map(function (p) {
         return '<div class="mine-item"><div class="mine-row"><div class="mine-title"><b>' + esc(p.title) + '</b>' + by(p) +
@@ -652,6 +742,13 @@
         label = 'chương ' + n; if (c.file) files.push({ path: c.file, content: null });
         build = function (d) { var t = d.stories.filter(function (x) { return x.id === id; })[0]; if (!t) throw new Error('Truyện không còn.'); t.chapters = t.chapters.filter(function (x) { return x.n !== n; }); return { files: files }; };
         msg = 'Xóa chương ' + n + ' — ' + s.title;
+      } else if (kind === 'mp') {
+        var mp = (data.modpacks || []).filter(function (x) { return x.id === id; })[0];
+        if (!mp) return;
+        if (!confirm('Xóa modpack "' + mp.title + '" và các file đã tải lên của nó? Không hoàn tác từ đây.')) return;
+        label = 'modpack "' + mp.title + '"';
+        build = function (d) { d.modpacks = (d.modpacks || []).filter(function (x) { return x.id !== id; }); return { files: files }; };
+        msg = 'Xóa modpack: ' + mp.title;
       } else if (kind === 'post') {
         var p = data.posts.filter(function (x) { return x.slug === id; })[0];
         if (!p) return;
@@ -672,7 +769,7 @@
         log('Đang xóa ' + label + '…');
         await publish(build, msg);
         log('Đã xóa ' + label + '.', 'ok');
-        ['chapter', 'post', 'story'].forEach(cancelEdit);
+        ['chapter', 'post', 'story', 'modpack'].forEach(cancelEdit);
         fillStories(); renderMine();
       } catch (e) { log('Xóa thất bại: ' + friendly(e), 'err'); }
     }
@@ -688,6 +785,21 @@
       $('authors-list').innerHTML = Object.keys(m).map(function (k) {
         return '<div class="mine-item"><div class="mine-row"><div class="mine-title"><b>' + esc(m[k].name) + '</b> <span class="mono dim-text">' + esc(k) + ' · ' + m[k].s + ' truyện · ' + m[k].p + ' bài</span></div></div></div>';
       }).join('') || '<p class="dim-text">Chưa có nội dung.</p>';
+      loadKeys();
+    }
+
+    // Quản lý key ngay trong admin (chỉ khi chạy trên máy chủ riêng; trên Cloudflare Worker thì dùng bộ tạo key thủ công)
+    function fmtD(iso) { return iso ? new Date(iso).toLocaleString('vi-VN', { hour12: false, dateStyle: 'short', timeStyle: 'short' }) : 'chưa dùng'; }
+    async function loadKeys() {
+      var managed = false, list = [];
+      try { var j = await api('/keys'); list = j.keys || []; managed = true; } catch (e) { managed = false; }
+      $('keys-managed').hidden = !managed; $('keys-manual').hidden = managed;
+      if (!managed) return;
+      $('keys-list').innerHTML = list.map(function (k) {
+        return '<div class="mine-item"><div class="mine-row"><div class="mine-title"><b>' + esc(k.name) + '</b> <span class="who-tag mono">' + esc(k.role === 'owner' ? 'CHỦ WEB' : 'TÁC GIẢ') + '</span>' +
+          '<span class="mono dim-text"> · ' + esc(k.id) + ' · tạo ' + esc(fmtD(k.created)) + ' · dùng lần cuối: ' + esc(fmtD(k.lastUsed)) + (k.current ? ' · <b>(key bạn đang dùng)</b>' : '') + '</span></div>' +
+          '<div class="mine-btns"><button type="button" class="btn-outline small danger" data-revoke="' + esc(k.kid) + '" data-name="' + esc(k.name) + '"' + (k.current ? ' disabled title="Không tự thu hồi key đang dùng"' : '') + '>Thu hồi</button></div></div></div>';
+      }).join('') || '<p class="dim-text">Chưa có key nào.</p>';
     }
 
     function keygenHTML(p) {
@@ -712,6 +824,21 @@
       });
     }
     $('keygen-login').innerHTML = keygenHTML('kg1'); bindKeygen('kg1');
+    $('keys-list').addEventListener('click', async function (e) {
+      var b = e.target.closest('[data-revoke]'); if (!b || b.disabled) return;
+      if (!confirm('Thu hồi key của "' + b.getAttribute('data-name') + '"? Người đó sẽ không đăng nhập được nữa (bài đã đăng vẫn giữ nguyên).')) return;
+      try { await api('/keys/' + b.getAttribute('data-revoke'), { method: 'DELETE' }); log('Đã thu hồi key của ' + b.getAttribute('data-name') + '.', 'ok'); loadKeys(); }
+      catch (err) { log('Thu hồi thất bại: ' + friendly(err), 'err'); }
+    });
+    $('km-gen').addEventListener('click', async function () {
+      var id = slugify($('km-id').value); if (!id) { $('km-id').focus(); return; }
+      var name = $('km-name').value.trim() || id;
+      try {
+        var j = await api('/keys', { method: 'POST', body: JSON.stringify({ id: id, name: name, role: $('km-role').value }) });
+        var out = $('km-out'); out.textContent = 'KEY của ' + name + ' (gửi riêng cho họ, chỉ hiện lần này):\n' + j.key; out.hidden = false;
+        $('km-id').value = ''; $('km-name').value = ''; log('Đã tạo key cho ' + name + '.', 'ok'); loadKeys();
+      } catch (err) { log('Tạo key thất bại: ' + friendly(err), 'err'); }
+    });
     $('keygen-app').innerHTML = keygenHTML('kg2'); bindKeygen('kg2');
 
     // ------------------------------------------------------------------
@@ -795,6 +922,314 @@
       });
     });
 
+
+    // ------------------------------------------------------------------
+    // TẢI ẢNH / FILE LÊN (chỉ khi chạy trên máy chủ riêng)
+    // ------------------------------------------------------------------
+    function xhrUpload(path, blob, onProgress) {
+      return new Promise(function (resolve, reject) {
+        var x = new XMLHttpRequest();
+        x.open('POST', API + path);
+        x.setRequestHeader('X-Author-Key', key);
+        x.upload.onprogress = function (e) { if (e.lengthComputable && onProgress) onProgress(e.loaded, e.total); };
+        x.onerror = function () { reject(Object.assign(new Error('Mất kết nối khi tải lên.'), { status: 0 })); };
+        x.onload = function () {
+          var j = null; try { j = JSON.parse(x.responseText); } catch (e) {}
+          if (x.status >= 200 && x.status < 300 && j) resolve(j);
+          else reject(Object.assign(new Error((j && j.error) || ('Lỗi ' + x.status)), { status: x.status }));
+        };
+        x.send(blob);
+      });
+    }
+    // Thu nhỏ ảnh lớn (tối đa 1920px) trước khi gửi để đỡ tốn băng thông
+    function shrinkImage(file) {
+      return new Promise(function (resolve) {
+        if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size < 400 * 1024) return resolve(file);
+        var url = URL.createObjectURL(file), img = new Image();
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.onload = function () {
+          URL.revokeObjectURL(url);
+          var r = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+          if (r === 1 && file.size < 1.5 * 1024 * 1024) return resolve(file);
+          var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(function (b) { resolve(b && b.size < file.size ? b : file); }, 'image/webp', 0.86);
+        };
+        img.src = url;
+      });
+    }
+    async function uploadImage(file, statEl) {
+      if (!serverMode) throw new Error('Tải ảnh lên chỉ có khi chạy trên máy chủ riêng.');
+      if (!/^image\/(png|jpeg|gif|webp)$/.test(file.type)) throw new Error('Chỉ nhận ảnh PNG, JPG, GIF, WebP.');
+      var blob = await shrinkImage(file);
+      if (blob.size > 5 * 1024 * 1024) throw new Error('Ảnh quá lớn (' + (blob.size / 1048576).toFixed(1) + 'MB, tối đa 5MB).');
+      var j = await xhrUpload('/upload?kind=image', blob, function (a, b) { if (statEl) statEl.textContent = 'Đang tải ảnh… ' + Math.round(a / b * 100) + '%'; });
+      if (statEl) statEl.textContent = '';
+      return j.url;
+    }
+    ['c', 'p'].forEach(function (k) {
+      $(k + '-up').addEventListener('change', async function (e) {
+        var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+        var ta = $(k + '-body');
+        try {
+          log('Đang tải ảnh "' + f.name + '"…');
+          var url = await uploadImage(f, $(k + '-stats'));
+          var alt = (prompt('Chú thích ảnh (có thể để trống):') || '').replace(/[\[\]\n]/g, ' ').trim();
+          var s = ta.selectionStart, ins = '\n\n![' + alt + '](' + url + ')\n\n';
+          ta.value = ta.value.slice(0, s) + ins + ta.value.slice(ta.selectionEnd);
+          ta.dispatchEvent(new Event('input')); ta.focus(); ta.selectionStart = ta.selectionEnd = s + ins.length;
+          log('Đã tải ảnh lên và chèn vào bài.', 'ok');
+        } catch (err) { log('Tải ảnh thất bại: ' + friendly(err), 'err'); }
+      });
+    });
+    function bindCoverUpload(inputId, targetId) {
+      $(inputId).addEventListener('change', async function (e) {
+        var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+        try { log('Đang tải ảnh bìa…'); $(targetId).value = await uploadImage(f); log('Đã tải ảnh bìa lên.', 'ok'); }
+        catch (err) { log('Tải ảnh thất bại: ' + friendly(err), 'err'); }
+      });
+    }
+    bindCoverUpload('s-coverfile', 's-cover'); bindCoverUpload('m-coverfile', 'm-cover');
+
+    // ------------------------------------------------------------------
+    // MODPACK
+    // ------------------------------------------------------------------
+    function fmtSize(n) { return Site.fmtSize(n) || ''; }
+    function renderDls() {
+      $('m-dls').innerHTML = mDownloads.length ? mDownloads.map(function (d, i) {
+        return '<div class="dl-edit"><input type="text" data-i="' + i + '" value="' + esc(d.label) + '" maxlength="100" aria-label="Tên nút tải">' +
+          '<span class="mono dim-text">' + (d.file ? 'File: ' + esc(d.file.split('/').pop()) + ' · ' + esc(fmtSize(d.size)) : esc(d.url)) + '</span>' +
+          '<button type="button" class="btn-outline small danger" data-rm="' + i + '">Gỡ</button></div>';
+      }).join('') : '<p class="dim-text">Chưa có file/link tải nào.</p>';
+    }
+    function resetModpackForm() {
+      editing.modpack = null; setEditBar('modpack', '');
+      ['m-title', 'm-id', 'm-version', 'm-mc', 'm-summary', 'm-desc', 'm-cover', 'm-tags'].forEach(function (id) { $(id).value = ''; });
+      $('m-loader').value = ''; $('m-id').disabled = false; mIdTouched = false; mDownloads = []; renderDls();
+      $('m-publish').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Đăng modpack'; $('m-upstat').textContent = '';
+    }
+    var mIdTouched = false;
+    $('m-id').addEventListener('input', function () { mIdTouched = $('m-id').value !== ''; });
+    $('m-title').addEventListener('input', function () { if (!mIdTouched && !editing.modpack) $('m-id').value = slugify($('m-title').value); });
+    $('m-dls').addEventListener('input', function (e) { var i = e.target.getAttribute('data-i'); if (i != null && mDownloads[i]) mDownloads[i].label = e.target.value; });
+    $('m-dls').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-rm]'); if (!b) return;
+      mDownloads.splice(+b.getAttribute('data-rm'), 1); renderDls();
+    });
+    $('m-addlink').addEventListener('click', function () {
+      var url = (prompt('Dán link tải (https://…):') || '').trim();
+      if (!url) return;
+      if (!/^https:\/\/\S+$/i.test(url)) return log('Link phải bắt đầu bằng https:// và không chứa dấu cách.', 'err');
+      var label = (prompt('Tên nút (VD: Modrinth, CurseForge):', 'Tải xuống') || '').trim() || 'Tải xuống';
+      if (mDownloads.length >= 20) return log('Tối đa 20 mục tải.', 'err');
+      mDownloads.push({ label: label.slice(0, 100), url: url }); renderDls();
+    });
+    $('m-file').addEventListener('change', async function (e) {
+      var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      var id = editing.modpack || slugify($('m-id').value || $('m-title').value);
+      if (!id) return log('Nhập tên hoặc mã modpack trước khi tải file lên.', 'err');
+      if (mDownloads.length >= 20) return log('Tối đa 20 mục tải.', 'err');
+      if (!/\.(zip|mrpack|jar|7z|rar)$/i.test(f.name)) return log('Chỉ nhận .zip, .mrpack, .jar, .7z, .rar.', 'err');
+      var st = $('m-upstat'); st.textContent = 'Đang tải lên… 0%';
+      try {
+        log('Đang tải file "' + f.name + '" (' + fmtSize(f.size) + ')…');
+        var j = await xhrUpload('/upload?kind=file&mp=' + encodeURIComponent(id) + '&name=' + encodeURIComponent(f.name), f, function (a, b) { st.textContent = 'Đang tải lên… ' + Math.round(a / b * 100) + '% (' + fmtSize(a) + ' / ' + fmtSize(b) + ')'; });
+        mDownloads = mDownloads.filter(function (d) { return d.file !== j.file; });
+        mDownloads.push({ label: f.name.replace(/\.[^.]+$/, '').slice(0, 100) || 'Tải xuống', file: j.file, size: j.size });
+        renderDls(); st.textContent = 'Đã tải lên xong.'; log('Đã tải "' + f.name + '" lên máy chủ. Bấm "Đăng modpack" để hiện lên web.', 'ok');
+      } catch (err) { st.textContent = ''; log('Tải file thất bại: ' + friendly(err), 'err'); }
+    });
+
+    function editModpack(id) {
+      var m = data.modpacks.filter(function (x) { return x.id === id; })[0];
+      if (!m || !canEdit(m)) return log('Không thể sửa modpack này.', 'err');
+      ['chapter', 'post', 'story'].forEach(cancelEdit);
+      resetModpackForm(); editing.modpack = id;
+      $('m-title').value = m.title; $('m-id').value = m.id; $('m-id').disabled = true;
+      $('m-version').value = m.version || ''; $('m-mc').value = m.mc || ''; $('m-loader').value = m.loader || '';
+      $('m-summary').value = m.summary || ''; $('m-desc').value = m.description || ''; $('m-cover').value = m.cover || '';
+      $('m-tags').value = (m.tags || []).join(', '); mDownloads = clone(m.downloads || []); renderDls();
+      $('m-publish').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu chỉnh sửa';
+      setEditBar('modpack', 'Đang sửa modpack: ' + m.title); go('modpack');
+    }
+
+    async function publishModpack() {
+      var edit = editing.modpack, title = $('m-title').value.trim();
+      var id = edit || slugify($('m-id').value || title);
+      if (!title) return log('Chưa nhập tên modpack.', 'err');
+      if (!id) return log('Không tạo được mã modpack — hãy nhập thủ công.', 'err');
+      if (!edit && data.modpacks.some(function (m) { return m.id === id; })) return log('Mã modpack "' + id + '" đã tồn tại.', 'err');
+      var cover = $('m-cover').value.trim();
+      if (cover && !/^https:\/\//i.test(cover) && !(serverMode && /^\/uploads\/[A-Za-z0-9\/._-]+$/.test(cover))) return log('Ảnh bìa phải là link https:// hoặc ảnh đã tải lên.', 'err');
+      if (!mDownloads.length) return log('Cần ít nhất 1 file hoặc link tải.', 'err');
+      var dls = mDownloads.map(function (d) {
+        var o = { label: String(d.label || '').trim() || 'Tải xuống' };
+        if (d.file) { o.file = d.file; o.size = d.size; } else o.url = d.url;
+        return o;
+      });
+      var fields = {
+        title: title, version: $('m-version').value.trim(), mc: $('m-mc').value.trim(), loader: $('m-loader').value,
+        summary: $('m-summary').value.trim(), description: $('m-desc').value.trim(), cover: cover,
+        tags: $('m-tags').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8), downloads: dls
+      };
+      var btn = $('m-publish'); btn.disabled = true;
+      log((edit ? 'Đang lưu modpack "' : 'Đang đăng modpack "') + title + '"…');
+      try {
+        await publish(function (d) {
+          d.modpacks = d.modpacks || [];
+          var m = d.modpacks.filter(function (x) { return x.id === id; })[0];
+          if (edit) { if (!m) throw new Error('Modpack không còn trên web.'); }
+          else { if (m) throw new Error('Mã modpack "' + id + '" đã tồn tại.'); m = { id: id, date: new Date().toISOString() }; d.modpacks.push(m); }
+          ['title', 'version', 'mc', 'loader', 'summary', 'description', 'tags', 'downloads'].forEach(function (k) {
+            if (fields[k] === '' || (Array.isArray(fields[k]) && !fields[k].length && k === 'tags')) delete m[k]; else m[k] = fields[k];
+          });
+          if (fields.cover) m.cover = fields.cover; else delete m.cover;
+          return { files: [] };
+        }, (edit ? 'Sửa modpack: ' : 'Đăng modpack: ') + title);
+        log((edit ? 'Đã lưu modpack "' : 'Đã đăng modpack "') + title + '". ' + publishNote(), 'ok', 'modpack.html?m=' + encodeURIComponent(id));
+        resetModpackForm();
+      } catch (e) { log('Thất bại: ' + friendly(e), 'err'); }
+      finally { btn.disabled = false; }
+    }
+    $('m-publish').addEventListener('click', publishModpack);
+    renderDls();
+
+
+    // ------------------------------------------------------------------
+    // NHẬP HÀNG LOẠT
+    // ------------------------------------------------------------------
+    var bItems = [], bBusy = false;
+    function bStory() { var id = $('b-story').value; return data && data.stories.filter(function (s) { return s.id === id; })[0]; }
+    function fillBulkStories() {
+      var sel = $('b-story'), keep = sel.value, list = myStories();
+      sel.innerHTML = '';
+      list.forEach(function (s) { var o = document.createElement('option'); o.value = s.id; o.textContent = s.title; sel.appendChild(o); });
+      if (keep && list.some(function (s) { return s.id === keep; })) sel.value = keep;
+      $('b-nostory').hidden = !!list.length; $('b-drop').hidden = !list.length;
+      renderBulk();
+    }
+    function bulkState(it, dupCount) {
+      var s = bStory(), ex = s && s.chapters.filter(function (c) { return c.n === it.n; })[0];
+      if (it.error) return { t: it.error, cls: 'err', ok: false };
+      if (!(it.n >= 1)) return { t: 'Thiếu số chương', cls: 'err', ok: false };
+      if (!it.title.trim()) return { t: 'Thiếu tiêu đề', cls: 'err', ok: false };
+      if (!it.text.trim()) return { t: 'Nội dung trống', cls: 'err', ok: false };
+      if (it.text.length > 480000) return { t: 'Quá dài (>480K ký tự)', cls: 'err', ok: false };
+      if (dupCount[it.n] > 1) return { t: 'Trùng số trong danh sách', cls: 'err', ok: false };
+      if (ex && ex.url && !ex.file) return { t: 'Là trang HTML viết tay — không ghi đè', cls: 'err', ok: false };
+      if (ex) return $('b-conf').value === 'over' ? { t: 'Ghi đè chương cũ', cls: 'warn', ok: true } : { t: 'Đã có — sẽ bỏ qua', cls: 'dim', ok: false, skip: true };
+      return { t: 'Mới', cls: 'ok', ok: true };
+    }
+    function renderBulk() {
+      $('b-table-wrap').hidden = !bItems.length;
+      var dup = {}; bItems.forEach(function (it) { if (it.sel && !it.error) dup[it.n] = (dup[it.n] || 0) + 1; });
+      $('b-rows').innerHTML = bItems.map(function (it, i) {
+        var st = it.sel || it.error ? bulkState(it, dup) : { t: 'Không đăng', cls: 'dim', ok: false };
+        return '<tr class="' + (it.error ? 'bad' : '') + '"><td><input type="checkbox" data-bi="' + i + '" data-f="sel"' + (it.sel ? ' checked' : '') + (it.error ? ' disabled' : '') + '></td>' +
+          '<td>' + (it.error ? '—' : '<input type="number" min="1" step="1" class="b-n" data-bi="' + i + '" data-f="n" value="' + (it.n || '') + '">') + '</td>' +
+          '<td>' + (it.error ? '<span class="mono dim-text">' + esc(it.src) + '</span>' : '<input type="text" class="b-t" data-bi="' + i + '" data-f="title" maxlength="120" value="' + esc(it.title) + '">') + '</td>' +
+          '<td class="mono">' + (it.error ? '' : MiniMD.words(it.text)) + '</td>' +
+          '<td class="mono b-st ' + st.cls + '">' + esc(st.t) + (it.src && !it.error ? '<br><span class="dim-text" style="font-size:.68rem">' + esc(it.src) + '</span>' : '') + '</td></tr>';
+      }).join('');
+      var n = bItems.filter(function (it) { return it.sel && !it.error; }).length;
+      $('b-publish').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Đăng ' + n + ' chương đã chọn';
+      $('b-publish').disabled = bBusy || !n;
+    }
+    async function bulkAdd(fileList) {
+      var files = Array.prototype.slice.call(fileList).sort(function (a, b) { return ImportReader.natural(a.name, b.name); });
+      if (!files.length) return;
+      var st = $('b-status'); bBusy = true;
+      var s = bStory(), maxN = 0;
+      if (s) s.chapters.forEach(function (c) { if (c.n > maxN) maxN = c.n; });
+      bItems.forEach(function (it) { if (!it.error && it.n > maxN) maxN = it.n; });
+      var added = [];
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i]; st.textContent = 'Đang đọc ' + (i + 1) + '/' + files.length + ': ' + f.name + '…';
+        if (f.size > 40 * 1024 * 1024) { added.push({ error: 'File quá lớn (>40MB)', src: f.name }); continue; }
+        try {
+          var parts = await ImportReader.readFile(f, function (p, t) { st.textContent = 'Đang đọc PDF ' + f.name + ': trang ' + p + '/' + t + '…'; });
+          parts.forEach(function (part) {
+            if (part.error) return added.push({ error: part.error, src: part.name });
+            if (!part.text.trim()) return added.push({ error: 'File trống', src: part.name });
+            var sp = ImportReader.splitChapters(part.text);
+            if (sp.items.length >= 2) {
+              sp.items.forEach(function (c) { added.push({ n: c.n, title: c.title || ('Chương ' + c.n), text: c.text, src: part.name, sel: true }); });
+              if (sp.preface.length > 400) added.push({ n: 0, title: 'Phần mở đầu', text: sp.preface, src: part.name + ' (trước chương đầu)', sel: false });
+            } else {
+              var c = ImportReader.singleChapter(part.name, part.text);
+              added.push({ n: c.n, title: c.title, text: c.text, src: part.name, sel: true });
+            }
+          });
+        } catch (e) { added.push({ error: e.message, src: f.name }); }
+      }
+      added.forEach(function (it) { if (!it.error && !it.n && it.sel) it.n = ++maxN; if (!it.error && it.n > maxN) maxN = it.n; });
+      bItems = bItems.concat(added);
+      bBusy = false; st.textContent = 'Đã đọc ' + files.length + ' file → ' + added.filter(function (x) { return !x.error; }).length + ' chương. Kiểm tra số chương, tiêu đề rồi bấm Đăng.';
+      renderBulk();
+    }
+    async function publishBulk() {
+      var s = bStory(); if (!s) return;
+      var dup = {}; bItems.forEach(function (it) { if (it.sel && !it.error) dup[it.n] = (dup[it.n] || 0) + 1; });
+      var list = [], skipped = 0;
+      for (var i = 0; i < bItems.length; i++) {
+        var it = bItems[i]; if (!it.sel || it.error) continue;
+        var st = bulkState(it, dup);
+        if (st.skip) { skipped++; continue; }
+        if (!st.ok) return log('Chương ' + (it.n || '?') + ' ("' + it.title + '"): ' + st.t + ' — sửa hoặc bỏ chọn rồi đăng lại.', 'err');
+        list.push(it);
+      }
+      if (!list.length) return log('Không có chương nào để đăng' + (skipped ? ' (' + skipped + ' chương bị bỏ qua vì đã có)' : '') + '.', 'err');
+      if (!confirm('Đăng ' + list.length + ' chương vào "' + s.title + '"?' + (skipped ? '\n(' + skipped + ' chương đã có sẽ bị bỏ qua)' : ''))) return;
+      bBusy = true; renderBulk();
+      var BATCH = 40, done = 0;
+      try {
+        for (var k = 0; k < list.length; k += BATCH) {
+          var chunk = list.slice(k, k + BATCH);
+          log('Đang đăng chương ' + chunk[0].n + '…' + chunk[chunk.length - 1].n + ' (' + (k + chunk.length) + '/' + list.length + ')');
+          await publish(function (d) {
+            var t = d.stories.filter(function (x) { return x.id === s.id; })[0];
+            if (!t) throw new Error('Truyện "' + s.id + '" không còn trên web.');
+            var files = [];
+            chunk.forEach(function (c) {
+              var path = 'content/' + t.id + '/' + pad3(c.n) + '.md';
+              var old = t.chapters.filter(function (x) { return x.n === c.n; })[0];
+              if (old && old.url && !old.file) throw new Error('Chương ' + c.n + ' là trang HTML viết tay.');
+              if (old && $('b-conf').value !== 'over') return;
+              var entry = { n: c.n, title: c.title.trim(), file: path, date: (old && old.date) || new Date().toISOString(), readMin: readMin(c.text) };
+              if (old) { entry.updated = new Date().toISOString(); t.chapters = t.chapters.filter(function (x) { return x.n !== c.n; }); }
+              t.chapters.push(entry); files.push({ path: path, content: body(c.text) });
+            });
+            t.chapters.sort(function (a, b) { return a.n - b.n; });
+            return { files: files };
+          }, 'Nhập hàng loạt ' + chunk.length + ' chương — ' + s.title);
+          done += chunk.length;
+        }
+        log('Đã đăng ' + done + ' chương vào "' + s.title + '". ' + publishNote(), 'ok', 'story.html?s=' + encodeURIComponent(s.id));
+        bItems = []; $('b-status').textContent = ''; fillStories();
+      } catch (e) {
+        log('Dừng sau ' + done + '/' + list.length + ' chương: ' + friendly(e) + (done ? ' (' + done + ' chương đầu đã đăng; đăng lại sẽ bỏ qua các chương đã có)' : ''), 'err');
+      }
+      bBusy = false; renderBulk();
+    }
+    $('b-story').addEventListener('change', renderBulk);
+    $('b-conf').addEventListener('change', renderBulk);
+    $('b-files').addEventListener('change', function (e) { bulkAdd(e.target.files); e.target.value = ''; });
+    ['dragover', 'dragenter'].forEach(function (ev) { $('b-drop').addEventListener(ev, function (e) { e.preventDefault(); $('b-drop').classList.add('drop'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { $('b-drop').addEventListener(ev, function () { $('b-drop').classList.remove('drop'); }); });
+    $('b-drop').addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files.length) bulkAdd(e.dataTransfer.files); });
+    $('b-rows').addEventListener('input', function (e) {
+      var i = e.target.getAttribute('data-bi'), f = e.target.getAttribute('data-f'); if (i == null) return;
+      if (f === 'n') bItems[i].n = parseInt(e.target.value, 10) || 0; else if (f === 'title') bItems[i].title = e.target.value;
+      else return;
+      clearTimeout(bTimer); bTimer = setTimeout(function () { var a = document.activeElement, id = a && a.getAttribute && a.getAttribute('data-bi'), fl = a && a.getAttribute('data-f'), pos = a && a.selectionStart; renderBulk(); if (id != null) { var el = document.querySelector('#b-rows [data-bi="' + id + '"][data-f="' + fl + '"]'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } } }, 400);
+    });
+    var bTimer = null;
+    $('b-rows').addEventListener('change', function (e) { if (e.target.getAttribute('data-f') === 'sel') { bItems[e.target.getAttribute('data-bi')].sel = e.target.checked; renderBulk(); } });
+    $('b-all').addEventListener('click', function () { bItems.forEach(function (it) { if (!it.error) it.sel = true; }); renderBulk(); });
+    $('b-none').addEventListener('click', function () { bItems.forEach(function (it) { it.sel = false; }); renderBulk(); });
+    $('b-clear').addEventListener('click', function () { bItems = []; $('b-status').textContent = ''; renderBulk(); });
+    $('b-publish').addEventListener('click', publishBulk);
+
     $('c-publish').addEventListener('click', publishChapter);
     $('p-publish').addEventListener('click', publishPost);
     $('s-publish').addEventListener('click', publishStory);
@@ -805,6 +1240,8 @@
       if (act === 'edit-ch') editChapter(id, n);
       else if (act === 'edit-post') editPost(id);
       else if (act === 'edit-story') editStory(id);
+      else if (act === 'edit-mp') editModpack(id);
+      else if (act === 'del-mp') doDelete('mp', id);
       else if (act === 'del-ch') doDelete('ch', id, n);
       else if (act === 'del-post') doDelete('post', id);
       else if (act === 'del-story') doDelete('story', id);

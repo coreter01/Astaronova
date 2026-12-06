@@ -1,0 +1,31 @@
+# Cài: sudo cp astaronova.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now astaronova
+# Sửa các đường dẫn / user bên dưới cho đúng máy của bạn.
+[Unit]
+Description=Astaronova (web + cổng đăng bài)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=astaronova
+WorkingDirectory=/srv/astaronova/site
+ExecStart=/usr/bin/node server/server.mjs
+Restart=always
+RestartSec=3
+Environment=PORT=8080
+Environment=HOST=127.0.0.1
+Environment=SITE_DIR=/srv/astaronova/site
+Environment=PRIVATE_DIR=/srv/astaronova/private
+Environment=BACKUP_DIR=/mnt/backup/astaronova
+Environment=GIT=1
+# Bỏ dấu # ở dòng dưới khi đã cấu hình quyền push GitHub (xem README):
+#Environment=GIT_PUSH=1
+Environment=TRUST_PROXY=1
+# Khóa bớt quyền của dịch vụ
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/astaronova /mnt/backup/astaronova
+
+[Install]
+WantedBy=multi-user.target

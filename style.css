@@ -1520,3 +1520,28 @@ header.rt-hide { transform: translateY(-100%); }
 @keyframes g48pop { 50% { transform: scale(1.14); } }
 @media (max-width: 400px) { .g2048-tile { font-size: 1.35rem; } .g2048-tile.d3 { font-size: 1.1rem; } .g2048-tile.d4 { font-size: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .g2048-tile { transition: none; } .g2048-tile.new, .g2048-tile.pop { animation: none; } }
+
+/* ---- Modpack từ admin ---- */
+.modpack-icon.has-img { padding: 0; overflow: hidden; }
+.modpack-icon.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modpack-name a { color: inherit; text-decoration: none; }
+.modpack-name a:hover { color: var(--red, #e50000); }
+.dl-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.1rem; margin-bottom: .6rem; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; background: rgba(255,255,255,.03); }
+.dl-info { display: flex; align-items: center; gap: .9rem; min-width: 0; }
+.dl-info > i { font-size: 1.4rem; opacity: .8; }
+.dl-label { font-weight: 600; overflow-wrap: anywhere; }
+.dl-meta { font-size: .8rem; opacity: .65; }
+@media (max-width: 560px) { .dl-row { flex-direction: column; align-items: stretch; } .dl-row .btn-red { text-align: center; } }
+.mp-desc { line-height: 1.8; max-width: 70ch; } .mp-desc img { max-width: 100%; }
+.dl-edit { display:flex; gap:.6rem; align-items:center; margin:.4rem 0; flex-wrap:wrap } .dl-edit input { flex:1 1 200px }
+
+/* ---- Nhập hàng loạt ---- */
+.dropzone { border: 2px dashed rgba(255,255,255,.18); border-radius: 10px; padding: 1.4rem 1rem; text-align: center; margin: .8rem 0; transition: border-color .2s, background .2s; }
+.dropzone.drop { border-color: var(--red, #e50000); background: rgba(229,0,0,.06); }
+.dropzone > i { font-size: 1.8rem; opacity: .7; }
+.bulk-scroll { overflow-x: auto; margin: .8rem 0; }
+.bulk-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.bulk-table th, .bulk-table td { padding: .4rem .5rem; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; vertical-align: top; }
+.bulk-table input[type=text], .bulk-table input[type=number] { width: 100%; min-width: 7rem; }
+.bulk-table input.b-n { width: 5rem; min-width: 0; }
+.b-st.ok { color: #4ade80; } .b-st.warn { color: #fbbf24; } .b-st.err { color: #f87171; } .b-st.dim { opacity: .6; }

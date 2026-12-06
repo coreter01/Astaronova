@@ -21,6 +21,8 @@
     d.tagGroups = d.tagGroups || [];
     d.stories = d.stories || [];
     d.posts = d.posts || [];
+    d.modpacks = d.modpacks || [];
+    d.modpacks.forEach(function (m) { m.tags = m.tags || []; m.downloads = m.downloads || []; });
     d.stories.forEach(function (s) { s.chapters = s.chapters || []; s.tags = s.tags || []; });
     return d;
   }
@@ -146,7 +148,39 @@
     return data.posts.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
   }
 
+  var LOADERS = { forge: 'Forge', neoforge: 'NeoForge', fabric: 'Fabric', quilt: 'Quilt', other: 'Khác' };
+  function fmtSize(n) {
+    n = Number(n) || 0;
+    if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' GB';
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+    if (n >= 1024) return Math.round(n / 1024) + ' KB';
+    return n ? n + ' B' : '';
+  }
+  function modpackUrl(m) { return 'modpack.html?m=' + encodeURIComponent(m.id); }
+  function dlHref(d) { return d.file ? d.file : d.url; }
+  function sortedModpacks(data) {
+    return data.modpacks.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  }
+  function modpackCard(m) {
+    var badges = '';
+    if (m.mc) badges += '<span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC ' + esc(m.mc) + '</span>';
+    if (m.loader && LOADERS[m.loader]) badges += '<span class="badge badge-mods"><i class="fa-solid fa-puzzle-piece"></i>&nbsp; ' + esc(LOADERS[m.loader]) + '</span>';
+    if (m.version) badges += '<span class="badge badge-new">v' + esc(m.version) + '</span>';
+    var first = m.downloads[0];
+    var icon = m.cover ? '<img src="' + esc(m.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<i class="fa-solid fa-cubes"></i>';
+    return '<article class="modpack-card" data-modpack="' + esc(m.id) + '">' +
+      '<div class="modpack-header"><div class="modpack-icon' + (m.cover ? ' has-img' : '') + '">' + icon + '</div>' +
+      '<div class="modpack-info"><div class="label">' + esc(m.authorName || 'ASTARONOVA') + '</div>' +
+      '<h3 class="modpack-name"><a href="' + esc(modpackUrl(m)) + '">' + esc(m.title) + '</a></h3>' +
+      '<div class="modpack-badges">' + badges + '</div></div></div>' +
+      '<p class="modpack-desc">' + esc(m.summary || '') + '</p>' +
+      '<div class="modpack-footer"><div class="modpack-stats"><span class="stat"><i class="fa-solid fa-clock"></i> ' + esc(fmtDate(m.date)) + '</span>' +
+      (first && first.size ? '<span class="stat"><i class="fa-solid fa-hard-drive"></i> ' + esc(fmtSize(first.size)) + '</span>' : '') + '</div>' +
+      '<a href="' + esc(modpackUrl(m)) + '" class="btn-red"><i class="fa-solid fa-download"></i> Chi tiết</a></div></article>';
+  }
+
   window.Site = {
+    modpackCard: modpackCard, modpackUrl: modpackUrl, sortedModpacks: sortedModpacks, fmtSize: fmtSize, dlHref: dlHref, loaderLabel: function (l) { return LOADERS[l] || ''; },
     esc: esc, load: load, roman: roman, status: status,
     sortedChapters: sortedChapters, chapterUrl: chapterUrl, storyUrl: storyUrl, chapterSelect: chapterSelect,
     tagMap: tagMap, tagLabel: tagLabel, fmtDate: fmtDate,

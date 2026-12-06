@@ -13,7 +13,7 @@
      > Lời trích         -> khối trích dẫn; dòng cuối bắt đầu "— " là nguồn
      - mục danh sách     -> danh sách gạch đầu dòng
      **đậm**  *nghiêng*  [chữ](https://link)
-     ![mô tả](https://link-ảnh)  -> ảnh (viết riêng 1 dòng, chỉ nhận https)
+     ![mô tả](https://link-ảnh)  -> ảnh (viết riêng 1 dòng; nhận https hoặc /uploads/... do máy chủ lưu)
    ============================================================ */
 (function () {
   function esc(s) {
@@ -80,7 +80,7 @@
       if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); flushList(); quote.push(m[1].trim()); return; }
       if (quote.length) flushQuote();
 
-      if ((m = line.trim().match(/^!\[([^\]\n]*)\]\((https:\/\/[^)\s]+)\)$/))) {
+      if ((m = line.trim().match(/^!\[([^\]\n]*)\]\(((?:https:\/\/|\/uploads\/)[^)\s]+)\)$/)) && m[2].indexOf('..') < 0) {
         flushAll();
         out.push('<figure class="story-figure"><img src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '" loading="lazy" referrerpolicy="no-referrer">' +
           (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>');

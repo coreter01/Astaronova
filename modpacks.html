@@ -43,6 +43,7 @@
          Để thêm modpack mới: copy 1 khối <article class="modpack-card">
          và dán vào trước </div><!-- /modpack-list -->
 
+    <div class="modpack-list" id="mp-dynamic"></div>
     <div class="modpack-list">
 
       <!-- ====== MODPACK 1 ====== -->
@@ -165,6 +166,15 @@
     const menu   = document.getElementById('navMenu');
     toggle.addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="site-data.js"></script>
+  <script>
+    Site.load().then(function (d) {
+      var box = document.getElementById('mp-dynamic'), list = Site.sortedModpacks(d);
+      if (!list.length) { box.remove(); return; }
+      box.innerHTML = list.map(Site.modpackCard).join('');
+      document.querySelectorAll('.modpack-list:not(#mp-dynamic) .modpack-card').forEach(function (c) { c.style.display = 'none'; });
+    }).catch(function () { var b = document.getElementById('mp-dynamic'); if (b) b.remove(); });
   </script>
   <script src="bg-fx.js" defer></script>
   <script src="admin-link.js" defer></script>

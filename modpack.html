@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modpack — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html" class="active">Modpacks</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Trang chi tiết modpack: modpack.html?m=<id> -->
+  <div class="page-wrapper story-page">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i>
+      <a href="modpacks.html">Modpacks</a><i class="fa-solid fa-chevron-right"></i>
+      <span class="current" id="bc-current">Đang tải…</span>
+    </nav>
+    <section class="story-hero" id="mp-hero" hidden>
+      <div class="story-hero-cover" id="mp-cover"></div>
+      <div class="story-hero-info">
+        <div class="story-series" id="mp-by"></div>
+        <h1 class="story-main-title" id="mp-title"></h1>
+        <div class="modpack-badges" id="mp-badges"></div>
+        <div class="story-tags" id="mp-tags"></div>
+        <p class="story-hero-synopsis" id="mp-summary"></p>
+        <div class="story-hero-stats mono" id="mp-stats"></div>
+      </div>
+    </section>
+    <section class="chapter-list-wrap" id="mp-dl-wrap" hidden>
+      <div class="section-divider"><div class="icon-box"><i class="fa-solid fa-download"></i><h2 class="section-title">TẢI <span>XUỐNG</span></h2></div></div>
+      <div id="mp-dl"></div>
+    </section>
+    <section class="chapter-list-wrap" id="mp-desc-wrap" hidden>
+      <div class="section-divider"><div class="icon-box"><i class="fa-solid fa-circle-info"></i><h2 class="section-title">GIỚI <span>THIỆU</span></h2></div></div>
+      <div class="mp-desc" id="mp-desc"></div>
+    </section>
+    <p class="reader-state" id="mp-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Đang tải…</p>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="site-data.js"></script>
+  <script src="md.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var mid = new URLSearchParams(location.search).get('m');
+      function fail(msg) {
+        document.title = 'Không tìm thấy modpack | Astaronova.BLOG';
+        $('bc-current').textContent = 'Lỗi';
+        $('mp-state').innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ' + Site.esc(msg) + '<br><a href="modpacks.html" class="read-link" style="margin-top:1rem;display:inline-flex">Về danh sách modpack</a>';
+      }
+      Site.load().then(function (data) {
+        var m = data.modpacks.filter(function (x) { return x.id === mid; })[0];
+        if (!mid || !m) return fail('Không tìm thấy modpack này.');
+        document.title = m.title + ' — Astaronova.BLOG';
+        $('bc-current').textContent = m.title;
+        $('mp-cover').innerHTML = m.cover ? '<img src="' + Site.esc(m.cover) + '" alt="' + Site.esc(m.title) + '" referrerpolicy="no-referrer">' : '<div class="cover-placeholder"><i class="fa-solid fa-cubes"></i><span>MODPACK</span></div>';
+        $('mp-by').textContent = m.authorName ? 'Bởi ' + m.authorName : 'MODPACK';
+        $('mp-title').textContent = m.title;
+        var b = '';
+        if (m.mc) b += '<span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC ' + Site.esc(m.mc) + '</span>';
+        if (Site.loaderLabel(m.loader)) b += '<span class="badge badge-mods">' + Site.esc(Site.loaderLabel(m.loader)) + '</span>';
+        if (m.version) b += '<span class="badge badge-new">v' + Site.esc(m.version) + '</span>';
+        $('mp-badges').innerHTML = b;
+        $('mp-tags').innerHTML = m.tags.map(function (t) { return '<span class="story-tag">' + Site.esc(t) + '</span>'; }).join('');
+        $('mp-summary').textContent = m.summary || '';
+        $('mp-stats').textContent = [m.date ? Site.fmtDate(m.date) : '', m.authorName ? 'Tác giả: ' + m.authorName : ''].filter(Boolean).join(' · ');
+        if (m.downloads.length) {
+          $('mp-dl').innerHTML = m.downloads.map(function (d) {
+            var ext = !!d.url, href = Site.dlHref(d);
+            return '<div class="dl-row"><div class="dl-info"><i class="fa-solid ' + (ext ? 'fa-up-right-from-square' : 'fa-file-zipper') + '"></i><div><div class="dl-label">' + Site.esc(d.label) + '</div>' +
+              '<div class="dl-meta mono">' + (ext ? 'Liên kết ngoài' : Site.esc(Site.fmtSize(d.size))) + '</div></div></div>' +
+              '<a class="btn-red" href="' + Site.esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><i class="fa-solid fa-download"></i> Tải</a></div>';
+          }).join('');
+          $('mp-dl-wrap').hidden = false;
+        }
+        if (m.description) { $('mp-desc').innerHTML = MiniMD.render(m.description); $('mp-desc-wrap').hidden = false; }
+        $('mp-hero').hidden = false; $('mp-state').hidden = true;
+      }).catch(function (e) { fail('Không tải được dữ liệu: ' + e.message); });
+    })();
+  </script>
+  <script src="admin-link.js" defer></script>
+</body>
+</html>

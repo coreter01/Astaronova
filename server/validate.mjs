@@ -1,0 +1,193 @@
+/* validate.mjs — bộ kiểm tra quyền & dữ liệu cho mọi thay đổi (cùng logic với worker/worker.js).
+   Tác giả thường chỉ được sửa/xóa truyện, bài viết, modpack của chính mình; chỉ ghi vào data/content.json và content/**. */
+const MAX_FILE = 500 * 1024;          // 1 chương tối đa ~500KB
+const MAX_JSON = 1500 * 1024;
+const MAX_FILES = 60;
+const ID_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
+const RESERVED_IDS = ['posts'];
+const CH_PATH = /^content\/([a-z0-9][a-z0-9-]{0,59})\/(\d{3})\.md$/;
+const POST_PATH = /^content\/posts\/([a-z0-9][a-z0-9-]{0,59})\.md$/;
+const KNOWN_KEYS = ['tags', 'tagGroups', 'stories', 'posts', 'modpacks'];
+const UP_IMG = /^\/uploads\/[a-z0-9][a-z0-9-]{0,59}\/[A-Za-z0-9._-]{1,100}$/;      // ảnh tải lên máy chủ riêng
+const DL_FILE = /^downloads\/([a-z0-9][a-z0-9-]{0,59})\/([A-Za-z0-9][A-Za-z0-9._-]{0,99})$/;
+const DL_EXT = /\.(zip|mrpack|jar|7z|rar)$/i;
+const LOADERS = ['', 'forge', 'neoforge', 'fabric', 'quilt', 'other'];
+function okImg(u, opts) { return isStr(u, 500) && (/^https:\/\/\S+$/i.test(u) || (!!opts.uploads && UP_IMG.test(u))); }
+
+export class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+const bad = (m) => new HttpError(400, m);
+const deny = (m) => new HttpError(403, m);
+
+function same(a, b) { return JSON.stringify(canon(a)) === JSON.stringify(canon(b)); }
+function canon(v) {
+  if (Array.isArray(v)) return v.map(canon);
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).sort().forEach(k => { o[k] = canon(v[k]); }); return o; }
+  return v;
+}
+const pad3 = (n) => String(n).padStart(3, '0');
+const isStr = (s, max) => typeof s === 'string' && s.length <= max;
+
+async function sha256hex(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function b64utf8(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+
+export { MAX_FILE, MAX_JSON, CH_PATH, POST_PATH, DL_FILE, UP_IMG };
+
+// ---------------------------------------------------------------- Kiểm tra thay đổi
+export function validate(me, oldD, newD, files, opts) {
+  opts = opts || {};
+  const owner = me.role === 'owner';
+  if (!newD || typeof newD !== 'object' || Array.isArray(newD)) throw bad('content.json không hợp lệ.');
+  ['tags', 'tagGroups', 'stories', 'posts'].forEach(k => { if (!Array.isArray(newD[k])) throw bad('Thiếu mảng "' + k + '".'); });
+
+  const oStories = new Map(oldD.stories.map(s => [s.id, s]));
+  const oPosts = new Map(oldD.posts.map(p => [p.slug, p]));
+
+  // tác giả của mục cũ không đổi được; mục mới gán cho người đăng
+  const seenS = new Set();
+  newD.stories.forEach(s => {
+    if (!s || !isStr(s.id, 60) || !ID_RE.test(s.id) || RESERVED_IDS.includes(s.id)) throw bad('Mã truyện không hợp lệ.');
+    if (seenS.has(s.id)) throw bad('Trùng mã truyện "' + s.id + '".'); seenS.add(s.id);
+    if (!isStr(s.title, 200) || !s.title.trim()) throw bad('Truyện cần có tên (≤200 ký tự).');
+    if (s.synopsis != null && !isStr(s.synopsis, 3000)) throw bad('Giới thiệu quá dài.');
+    if (s.cover && !okImg(s.cover, opts)) throw bad('Link ảnh bìa phải bắt đầu bằng https://' + (opts.uploads ? ' (hoặc ảnh đã tải lên)' : ''));
+    if (!Array.isArray(s.chapters) || !Array.isArray(s.tags)) throw bad('Truyện thiếu chapters/tags.');
+    const old = oStories.get(s.id);
+    if (old) { setAuthor(s, old); } else { s.author = me.id; s.authorName = me.name; }
+    const ns = new Set();
+    s.chapters.forEach(c => {
+      const n = c && c.n;
+      if (!Number.isInteger(n) || n < 1 || n > 9999) throw bad('Số chương không hợp lệ.');
+      if (ns.has(n)) throw bad('Trùng số chương ' + n + '.'); ns.add(n);
+      if (!isStr(c.title, 200) || !c.title.trim()) throw bad('Chương ' + n + ' thiếu tiêu đề.');
+      if (c.file) {
+        if (c.file !== 'content/' + s.id + '/' + pad3(n) + '.md') throw bad('Đường dẫn file chương không hợp lệ.');
+      } else if (c.url) {
+        const oc = old && old.chapters.find(x => x.n === n);
+        if (!owner && !(oc && oc.url === c.url)) throw deny('Chỉ chủ web mới được gắn chương là trang HTML viết tay.');
+      } else throw bad('Chương ' + n + ' thiếu file.');
+    });
+  });
+  const seenP = new Set();
+  newD.posts.forEach(p => {
+    if (!p || !isStr(p.slug, 60) || !ID_RE.test(p.slug)) throw bad('Slug bài viết không hợp lệ.');
+    if (seenP.has(p.slug)) throw bad('Trùng slug "' + p.slug + '".'); seenP.add(p.slug);
+    if (!isStr(p.title, 200) || !p.title.trim()) throw bad('Bài viết cần có tiêu đề.');
+    if (p.summary != null && !isStr(p.summary, 500)) throw bad('Tóm tắt quá dài.');
+    const old = oPosts.get(p.slug);
+    if (old) setAuthor(p, old); else { p.author = me.id; p.authorName = me.name; }
+  });
+  // ---- modpack
+  if (oldD.modpacks === undefined) oldD.modpacks = [];
+  if (newD.modpacks === undefined) newD.modpacks = [];
+  if (!Array.isArray(newD.modpacks) || !Array.isArray(oldD.modpacks)) throw bad('"modpacks" phải là mảng.');
+  const oMods = new Map(oldD.modpacks.map(m => [m.id, m]));
+  const seenM = new Set();
+  newD.modpacks.forEach(m => {
+    if (!m || !isStr(m.id, 60) || !ID_RE.test(m.id)) throw bad('Mã modpack không hợp lệ.');
+    if (seenM.has(m.id)) throw bad('Trùng mã modpack "' + m.id + '".'); seenM.add(m.id);
+    if (!isStr(m.title, 120) || !m.title.trim()) throw bad('Modpack cần có tên (≤120 ký tự).');
+    ['version', 'mc'].forEach(k => { if (m[k] != null && !isStr(m[k], 40)) throw bad('Trường "' + k + '" của modpack quá dài.'); });
+    if (m.loader != null && !LOADERS.includes(m.loader)) throw bad('Loader không hợp lệ.');
+    if (m.summary != null && !isStr(m.summary, 500)) throw bad('Tóm tắt modpack quá dài.');
+    if (m.description != null && !isStr(m.description, 6000)) throw bad('Mô tả modpack quá dài (tối đa 6000 ký tự).');
+    if (m.cover && !okImg(m.cover, opts)) throw bad('Ảnh bìa modpack phải là link https:// ' + (opts.uploads ? '(hoặc ảnh đã tải lên).' : '.'));
+    if (m.tags != null && (!Array.isArray(m.tags) || m.tags.length > 8 || m.tags.some(x => !isStr(x, 40)))) throw bad('Tag modpack không hợp lệ.');
+    if (!Array.isArray(m.downloads) || m.downloads.length > 20) throw bad('Danh sách tải về không hợp lệ (tối đa 20).');
+    m.downloads.forEach(d => {
+      if (!d || !isStr(d.label, 100) || !d.label.trim()) throw bad('Mỗi bản tải cần có nhãn.');
+      if (d.size != null && !(Number.isInteger(d.size) && d.size >= 0)) throw bad('Dung lượng file không hợp lệ.');
+      const hasUrl = !!d.url, hasFile = !!d.file;
+      if (hasUrl === hasFile) throw bad('Mỗi bản tải cần đúng một trong hai: link ngoài hoặc file tải lên.');
+      if (hasUrl && !(isStr(d.url, 500) && /^https:\/\/\S+$/i.test(d.url))) throw bad('Link tải phải bắt đầu bằng https://');
+      if (hasFile) {
+        if (!opts.uploads) throw bad('Cổng này không hỗ trợ tải file lên — hãy dùng link ngoài.');
+        const fm = DL_FILE.exec(String(d.file));
+        if (!fm || fm[1] !== m.id || !DL_EXT.test(fm[2])) throw bad('Đường dẫn file tải về không hợp lệ.');
+      }
+    });
+    const old = oMods.get(m.id);
+    if (old) setAuthor(m, old); else { m.author = me.id; m.authorName = me.name; }
+  });
+  const nMods = new Map(newD.modpacks.map(m => [m.id, m]));
+  const nStories = new Map(newD.stories.map(s => [s.id, s]));
+  const nPosts = new Map(newD.posts.map(p => [p.slug, p]));
+  const canTouch = (item) => owner || (item && item.author === me.id);
+
+  // mục cũ của người khác phải còn nguyên
+  oldD.stories.forEach(o => { if (!canTouch(o) && !same(o, nStories.get(o.id))) throw deny('Không được sửa/xóa truyện của người khác ("' + o.title + '").'); });
+  oldD.posts.forEach(o => { if (!canTouch(o) && !same(o, nPosts.get(o.slug))) throw deny('Không được sửa/xóa bài của người khác ("' + o.title + '").'); });
+  oldD.modpacks.forEach(o => { if (!canTouch(o) && !same(o, nMods.get(o.id))) throw deny('Không được sửa/xóa modpack của người khác ("' + o.title + '").'); });
+
+  if (!owner) {
+    Object.keys(oldD).concat(Object.keys(newD)).forEach(k => {
+      if (!KNOWN_KEYS.includes(k) && !same(oldD[k], newD[k])) throw deny('Không được sửa trường "' + k + '".');
+    });
+    // tag: chỉ thêm
+    const nTags = new Map(newD.tags.map(t => [t.id, t]));
+    oldD.tags.forEach(t => { if (!same(t, nTags.get(t.id))) throw deny('Không được sửa/xóa tag có sẵn.'); });
+    const added = newD.tags.filter(t => !oldD.tags.some(o => o.id === t.id));
+    if (added.length > 10) throw bad('Thêm quá nhiều tag một lần.');
+    added.forEach(t => { if (!isStr(t.id, 60) || !ID_RE.test(t.id) || !isStr(t.label, 80) || !t.label.trim()) throw bad('Tag mới không hợp lệ.'); });
+    const nGroups = new Map(newD.tagGroups.map(g => [g.id, g]));
+    oldD.tagGroups.forEach(g => {
+      const ng = nGroups.get(g.id);
+      if (!ng) throw deny('Không được xóa nhóm tag.');
+      if (g.id === 'other') {
+        if (!same(Object.assign({}, g, { tags: 0 }), Object.assign({}, ng, { tags: 0 })) || !g.tags.every(t => ng.tags.includes(t))) throw deny('Nhóm "Khác" chỉ được thêm tag.');
+      } else if (!same(g, ng)) throw deny('Không được sửa nhóm tag "' + g.label + '".');
+    });
+    newD.tagGroups.forEach(g => { if (!oldD.tagGroups.some(o => o.id === g.id) && g.id !== 'other') throw deny('Không được tạo nhóm tag mới.'); });
+  }
+  const tagIds = new Set(newD.tags.map(t => t.id));
+  newD.stories.forEach(s => s.tags.forEach(t => { if (!tagIds.has(t)) throw bad('Truyện dùng tag không tồn tại: ' + t); }));
+
+  // file
+  if (!Array.isArray(files) || files.length > MAX_FILES) throw bad('Danh sách file không hợp lệ.');
+  const referenced = (path) => {
+    for (const s of newD.stories) if (s.chapters.some(c => c.file === path)) return true;
+    for (const p of newD.posts) if ('content/posts/' + p.slug + '.md' === path) return true;
+    return false;
+  };
+  const existedBefore = (path) => {
+    for (const s of oldD.stories) if (s.chapters.some(c => c.file === path)) return true;
+    for (const p of oldD.posts) if ('content/posts/' + p.slug + '.md' === path) return true;
+    return false;
+  };
+  const seenF = new Set();
+  files.forEach(f => {
+    if (!f || typeof f.path !== 'string') throw bad('File thiếu đường dẫn.');
+    if (seenF.has(f.path)) throw bad('Trùng file ' + f.path); seenF.add(f.path);
+    let item, m;
+    if ((m = CH_PATH.exec(f.path)) && !RESERVED_IDS.includes(m[1])) item = nStories.get(m[1]) || oStories.get(m[1]);
+    else if ((m = POST_PATH.exec(f.path))) item = nPosts.get(m[1]) || oPosts.get(m[1]);
+    else throw deny('Đường dẫn không được phép: ' + f.path);
+    if (!item) throw bad('File ' + f.path + ' không thuộc truyện/bài nào.');
+    if (!canTouch(item)) throw deny('Không được ghi vào nội dung của người khác.');
+    if (f.content === null) {
+      if (referenced(f.path)) throw bad('Không thể xóa file còn được dùng: ' + f.path);
+      if (!existedBefore(f.path)) throw bad('File cần xóa không tồn tại: ' + f.path);
+    } else {
+      if (typeof f.content !== 'string' || f.content.length > MAX_FILE) throw bad('Nội dung file quá lớn (tối đa ~500KB).');
+      if (!referenced(f.path)) throw bad('File ' + f.path + ' chưa được khai báo trong content.json.');
+    }
+  });
+  // mọi chương/bài mới hoặc đổi tên file phải có file đi kèm
+  newD.stories.forEach(s => s.chapters.forEach(c => {
+    if (c.file && !existedBefore(c.file) && !files.some(f => f.path === c.file && f.content !== null)) throw bad('Chương ' + c.n + ' mới nhưng thiếu nội dung.');
+  }));
+  newD.posts.forEach(p => {
+    const path = 'content/posts/' + p.slug + '.md';
+    if (!existedBefore(path) && !files.some(f => f.path === path && f.content !== null)) throw bad('Bài "' + p.title + '" mới nhưng thiếu nội dung.');
+  });
+}
+function setAuthor(item, old) {
+  if (old.author === undefined) delete item.author; else item.author = old.author;
+  if (old.authorName === undefined) delete item.authorName; else item.authorName = old.authorName;
+}
+
