@@ -61,6 +61,8 @@
 
     <article class="story-content post-body" id="story-body"></article>
 
+    <section id="comments"></section>
+
     <nav class="chapter-nav">
       <a href="blog.html" class="back-to-list"><i class="fa-solid fa-arrow-left"></i> Tất cả bài viết</a>
     </nav>
@@ -145,6 +147,7 @@
           return;
         }
 
+        (function cm() { if (window.Comments) Comments.mount(document.getElementById('comments'), 'post:' + post.slug); else setTimeout(cm, 100); })();
         document.title = post.title + ' — Blog | Astaronova.BLOG';
         $('bc-current').textContent = post.title;
         $('p-series').innerHTML = 'BLOG · ' + Site.esc(Site.fmtDate(post.date)) + (post.authorName ? ' · ' + Site.authorLink(post) : '');
@@ -167,6 +170,7 @@
         });
     })();
   </script>
+  <script src="js/comments.js" defer></script>
   <script src="admin-link.js" defer></script>
 </body>
 </html>

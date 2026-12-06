@@ -59,6 +59,8 @@
 
     <div class="chapter-end" id="r-end" hidden></div>
 
+    <section id="comments"></section>
+
     <nav class="chapter-nav" id="r-nav" hidden>
       <a href="#" id="nav-prev" class="disabled"><i class="fa-solid fa-arrow-left"></i> Chương trước</a>
       <span id="nav-mid"></span>
@@ -130,6 +132,7 @@
         if (!res.ok) return fail('Không tải được nội dung chương (' + res.status + '). Nếu vừa đăng, đợi GitHub Pages cập nhật 1–2 phút rồi tải lại.');
         var md = await res.text();
 
+        (function cm() { if (window.Comments) Comments.mount(document.getElementById('comments'), 'ch:' + sid + ':' + n); else setTimeout(cm, 100); })();
         var chTitle = 'Chương ' + Site.roman(n) + ': ' + ch.title;
         document.title = story.title + ' — ' + chTitle + ' | Astaronova.BLOG';
         $('bc-current').insertAdjacentHTML('beforebegin', '<a href="' + Site.esc(Site.storyUrl(story)) + '">' + Site.esc(story.title) + '</a><i class="fa-solid fa-chevron-right"></i>');
@@ -166,6 +169,7 @@
       main().catch(function (e) { fail('Không tải được dữ liệu: ' + e.message); });
     })();
   </script>
+  <script src="js/comments.js" defer></script>
   <script src="admin-link.js" defer></script>
 </body>
 </html>

@@ -75,6 +75,7 @@
           <a class="side-link" href="#story" data-view="story"><i class="fa-solid fa-plus"></i> Truyện mới</a>
           <a class="side-link" href="#modpack" data-view="modpack"><i class="fa-solid fa-cubes"></i> Đăng modpack</a>
           <a class="side-link" href="#profile" data-view="profile"><i class="fa-solid fa-id-card"></i> Hồ sơ của tôi</a>
+          <a class="side-link server-only" hidden href="#modcm" data-view="modcm"><i class="fa-regular fa-comments"></i> Bình luận</a>
           <a class="side-link" href="#mine" data-view="mine"><i class="fa-solid fa-pen-to-square"></i> Bài của tôi</a>
           <a class="side-link owner-only" href="#authors" data-view="authors" hidden><i class="fa-solid fa-users"></i> Tác giả</a>
         </nav>
@@ -232,6 +233,12 @@
           <div class="field"><span>Liên kết (Facebook, Discord, Pixiv…; tối đa 6, chỉ https)</span><div id="pf-links"></div>
             <div class="btn-row"><button type="button" class="btn-outline small" id="pf-addlink"><i class="fa-solid fa-plus"></i> Thêm liên kết</button></div></div>
           <div class="btn-row"><button type="button" class="btn-red" id="pf-save"><i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ</button></div>
+        </section>
+
+        <section class="panel view" id="view-modcm" hidden>
+          <div class="panel-head"><span class="label"><i class="fa-regular fa-comments"></i>&nbsp; BÌNH LUẬN</span><button type="button" class="btn-outline small" id="cm-reload"><i class="fa-solid fa-rotate"></i> Tải lại</button></div>
+          <p class="dim-text" id="cm-hint">Bình luận mới nhất dưới truyện, bài và modpack của bạn. Bạn xóa được bình luận ở đây; chủ web còn cấm được thành viên.</p>
+          <div id="cm-mod"></div>
         </section>
 
         <section class="panel view" id="view-mine" hidden>
@@ -406,7 +413,7 @@
     // ------------------------------------------------------------------
     // Điều hướng (mỗi mục là 1 "trang" riêng: admin.html#chapter ...)
     // ------------------------------------------------------------------
-    var VIEWS = ['chapter', 'bulk', 'profile', 'post', 'story', 'modpack', 'mine', 'authors'];
+    var VIEWS = ['chapter', 'bulk', 'profile', 'modcm', 'post', 'story', 'modpack', 'mine', 'authors'];
     function route() {
       if (!me) return;
       var v = (location.hash || '').slice(1);
@@ -416,6 +423,7 @@
       document.querySelectorAll('.server-only').forEach(function (el) { el.hidden = !serverMode; });
       if (v === 'bulk') fillBulkStories();
       if (v === 'profile') loadProfileForm();
+      if (v === 'modcm') loadModComments();
       if (v === 'mine') renderMine();
       if (v === 'authors') renderAuthors();
     }
@@ -1287,6 +1295,38 @@
       } catch (e) { log('Thất bại: ' + friendly(e), 'err'); }
       finally { btn.disabled = false; }
     });
+
+
+    // ------------------------------------------------------------------
+    // QUẢN LÝ BÌNH LUẬN (máy chủ riêng + đã bật Discord)
+    // ------------------------------------------------------------------
+    function cmWhere(t) {
+      var m = /^(ch|post|mp):([^:]+)(?::(\d+))?$/.exec(t); if (!m) return esc(t);
+      if (m[1] === 'ch') { var s = data.stories.filter(function (x) { return x.id === m[2]; })[0]; return esc((s ? s.title : m[2]) + ' — chương ' + m[3]); }
+      if (m[1] === 'post') { var p = data.posts.filter(function (x) { return x.slug === m[2]; })[0]; return 'Blog: ' + esc(p ? p.title : m[2]); }
+      var k = (data.modpacks || []).filter(function (x) { return x.id === m[2]; })[0]; return 'Modpack: ' + esc(k ? k.title : m[2]);
+    }
+    async function loadModComments() {
+      var box = $('cm-mod'); box.innerHTML = '<p class="dim-text">Đang tải…</p>';
+      try {
+        var j = await api('/mod/comments');
+        box.innerHTML = j.comments.length ? j.comments.map(function (c) {
+          return '<div class="mine-item"><div class="mine-row"><div class="mine-title"><b>' + esc(c.user.name) + '</b>' + (c.banned ? ' <span class="mono" style="color:#f87171">[đã cấm]</span>' : '') +
+            '<span class="mono dim-text"> · ' + cmWhere(c.t) + ' · ' + esc(new Date(c.ts).toLocaleString('vi-VN')) + '</span>' +
+            '<div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.3rem">' + esc(c.text) + '</div></div>' +
+            '<div class="mine-btns"><button type="button" class="btn-outline small danger" data-cmdel="' + esc(c.id) + '">Xóa</button>' +
+            (me.role === 'owner' && c.user.id && !c.banned ? '<button type="button" class="btn-outline small danger" data-cmban="' + esc(c.user.id) + '" data-name="' + esc(c.user.name) + '">Cấm + xóa hết</button>' : '') + '</div></div></div>';
+        }).join('') : '<p class="dim-text">Chưa có bình luận nào.</p>';
+      } catch (e) { box.innerHTML = '<p class="dim-text">' + (e.status === 404 ? 'Tính năng bình luận chưa được bật trên máy chủ (cần cấu hình Discord).' : esc(friendly(e))) + '</p>'; }
+    }
+    $('cm-mod').addEventListener('click', async function (e) {
+      var d = e.target.closest('[data-cmdel]'), b = e.target.closest('[data-cmban]');
+      try {
+        if (d && confirm('Xóa bình luận này?')) { await api('/comments/' + d.getAttribute('data-cmdel'), { method: 'DELETE' }); loadModComments(); }
+        if (b && confirm('Cấm "' + b.getAttribute('data-name') + '" bình luận và xóa toàn bộ bình luận của họ?')) { await api('/mod/ban', { method: 'POST', body: JSON.stringify({ uid: b.getAttribute('data-cmban'), banned: true, purge: true }) }); loadModComments(); }
+      } catch (err) { log('Thất bại: ' + friendly(err), 'err'); }
+    });
+    $('cm-reload').addEventListener('click', loadModComments);
 
     $('c-publish').addEventListener('click', publishChapter);
     $('p-publish').addEventListener('click', publishPost);

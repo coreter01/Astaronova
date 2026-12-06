@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thành viên — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html">Modpacks</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hồ sơ thành viên (độc giả đăng nhập bằng Discord): reader.html?u=<id> -->
+  <div class="page-wrapper story-page">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i>
+      <span class="current" id="bc-current">Thành viên</span>
+    </nav>
+    <section class="reader-hero" id="rd-hero" hidden>
+      <div id="rd-avatar"></div>
+      <div class="author-info">
+        <div class="story-series" id="rd-role">THÀNH VIÊN</div>
+        <h1 class="story-main-title" id="rd-name"></h1>
+        <p class="author-bio" id="rd-bio"></p>
+        <div id="rd-edit" hidden>
+          <textarea id="rd-bio-in" rows="3" maxlength="300" placeholder="Giới thiệu bản thân (tối đa 300 ký tự)" style="width:100%"></textarea>
+          <div class="btn-row"><button type="button" class="btn-outline small" id="rd-save"><i class="fa-solid fa-floppy-disk"></i> Lưu giới thiệu</button> <span class="mono dim-text" id="rd-msg"></span></div>
+        </div>
+        <div class="story-hero-stats mono" id="rd-stats"></div>
+      </div>
+    </section>
+    <div id="rd-list"></div>
+    <p class="reader-state" id="rd-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Đang tải…</p>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="site-data.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); }, esc = Comments.esc;
+      var uid = new URLSearchParams(location.search).get('u');
+      function fail(msg) {
+        $('bc-current').textContent = 'Lỗi';
+        $('rd-state').innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ' + esc(msg) + '<br><a href="index.html" class="read-link" style="margin-top:1rem;display:inline-flex">Về trang chủ</a>';
+      }
+      function where(t, data) {
+        var m = /^(ch|post|mp):([^:]+)(?::(\d+))?$/.exec(t); if (!m) return { href: '#', label: t };
+        if (m[1] === 'ch') { var s = data.stories.filter(function (x) { return x.id === m[2]; })[0]; return { href: 'read.html?s=' + encodeURIComponent(m[2]) + '&c=' + m[3], label: (s ? s.title : m[2]) + ' — chương ' + m[3] }; }
+        if (m[1] === 'post') { var p = data.posts.filter(function (x) { return x.slug === m[2]; })[0]; return { href: 'blog.html?p=' + encodeURIComponent(m[2]), label: 'Blog: ' + (p ? p.title : m[2]) }; }
+        var k = data.modpacks.filter(function (x) { return x.id === m[2]; })[0]; return { href: 'modpack.html?m=' + encodeURIComponent(m[2]), label: 'Modpack: ' + (k ? k.title : m[2]) };
+      }
+      Promise.all([Comments.api('/auth/config'), Site.load()]).then(function (r) {
+        if (!r[0].enabled) throw new Error('Tính năng thành viên chưa được bật trên trang này.');
+        var data = r[1];
+        if (!/^u[0-9a-f]{10}$/.test(uid || '')) throw new Error('Không tìm thấy thành viên này.');
+        return Promise.all([Comments.api('/readers/' + uid), Comments.api('/reader/me')]).then(function (x) {
+          var u = x[0].user, me = x[1].user, mine = me && me.id === u.id;
+          document.title = u.name + ' — Astaronova.BLOG';
+          $('bc-current').textContent = u.name;
+          $('rd-avatar').innerHTML = Comments.avatar(u, 'big');
+          $('rd-name').textContent = u.name;
+          $('rd-bio').textContent = u.bio || (mine ? '' : 'Chưa có giới thiệu.');
+          $('rd-stats').textContent = 'Tham gia ' + Site.fmtDate(u.joined) + ' · ' + u.commentCount + ' bình luận';
+          if (mine) { $('rd-edit').hidden = false; $('rd-bio-in').value = u.bio || '';
+            $('rd-save').addEventListener('click', function () {
+              Comments.api('/reader/me', { method: 'PUT', body: { bio: $('rd-bio-in').value } }).then(function (j) { $('rd-bio').textContent = j.user.bio; $('rd-msg').textContent = 'Đã lưu.'; }).catch(function (e) { $('rd-msg').textContent = e.message; });
+            }); }
+          $('rd-list').innerHTML = x[0].comments.length ? '<section class="chapter-list-wrap"><div class="section-divider"><div class="icon-box"><i class="fa-regular fa-comments"></i><h2 class="section-title">BÌNH LUẬN <span>GẦN ĐÂY</span></h2></div></div>' +
+            x[0].comments.map(function (c) { var w = where(c.t, data); return '<div class="rd-comment"><div class="where"><a href="' + esc(w.href) + '">' + esc(w.label) + '</a> · ' + esc(Comments.ago(c.ts)) + '</div><div class="cm-text">' + esc(c.text) + '</div></div>'; }).join('') + '</section>' : '';
+          $('rd-hero').hidden = false; $('rd-state').hidden = true;
+        });
+      }).catch(function (e) { fail(e.status === 404 ? 'Không tìm thấy thành viên này.' : e.message); });
+    })();
+  </script>
+  <script src="admin-link.js" defer></script>
+</body>
+</html>

@@ -206,3 +206,29 @@ sudo sshd -t && sudo systemctl reload ssh
 sudo sshd -T | grep -i passwordauthentication     # phải ra: passwordauthentication no
 # 3. Từ cửa sổ mới thử: ssh -o PubkeyAuthentication=no server  → phải bị từ chối
 ```
+
+## Bình luận + hồ sơ thành viên (đăng nhập Discord)
+
+Độc giả đăng nhập bằng Discord để bình luận dưới **chương truyện, bài blog, modpack**. Mỗi người có trang hồ sơ công khai `reader.html?u=<id>` (tên + ảnh Discord, giới thiệu ≤300 ký tự, các bình luận gần đây). Máy chủ **không lưu mật khẩu**, chỉ xin quyền `identify` (tên + ảnh đại diện), không đọc được tin nhắn hay máy chủ Discord của họ.
+
+**Bật tính năng (làm 1 lần):**
+1. Vào <https://discord.com/developers/applications> → **New Application** → tab **OAuth2**.
+2. Mục **Redirects** → *Add Redirect* → dán `https://<địa-chỉ-Funnel-của-bạn>/api/auth/discord/callback` → Save.
+3. Chép **Client ID**, bấm **Reset Secret** để lấy **Client Secret**.
+4. Tạo file bí mật (quyền 600) rồi bật dòng `EnvironmentFile` trong file service:
+   ```bash
+   sudo install -m 600 -o astaronova /dev/null /srv/astaronova/private/discord.env
+   sudo nano /srv/astaronova/private/discord.env
+   #   PUBLIC_URL=https://<địa-chỉ-Funnel-của-bạn>
+   #   DISCORD_CLIENT_ID=...
+   #   DISCORD_CLIENT_SECRET=...
+   sudo nano /etc/systemd/system/astaronova.service     # bỏ dấu # ở dòng EnvironmentFile=.../discord.env
+   sudo systemctl daemon-reload && sudo systemctl restart astaronova
+   ```
+Thiếu 1 trong 3 biến thì tính năng tự tắt (khung bình luận không hiện), web vẫn chạy như cũ. Trên GitHub Pages cũng không có bình luận.
+
+**Chống spam / lạm dụng:** đăng nhập mới được bình luận; tối đa 5 bình luận/2 phút và 60/ngày mỗi người; tối đa 1500 ký tự, 2 đường link; chặn gửi trùng nội dung; yêu cầu ghi chỉ chấp nhận từ chính trang web (header + Origin + cookie SameSite). Bình luận hiển thị dưới dạng chữ thuần (không chạy mã).
+
+**Quản lý:** admin → **Bình luận**. Tác giả xóa được bình luận dưới truyện/bài/modpack **của mình**; chủ web xóa được tất cả và bấm **Cấm + xóa hết** với người quấy rối (người bị cấm không bình luận lại được kể cả đăng nhập lại). Mỗi người cũng tự xóa được bình luận của mình.
+
+**Dữ liệu** nằm ở `PRIVATE_DIR/community/` (ngoài thư mục web, không vào git) và được chép vào thư mục sao lưu hằng ngày. Nên báo trong trang/điều khoản rằng web lưu tên + ảnh Discord và nội dung bình luận của thành viên.

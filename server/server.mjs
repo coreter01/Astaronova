@@ -21,6 +21,7 @@
      MAX_UPLOAD_MB=300    file modpack tải lên tối đa (mặc định 300)
      AUTHOR_IMAGE_MB=500  hạn mức ảnh mỗi tác giả thường (chủ web không giới hạn)
      MAX_TOTAL_MB=20480   tổng dung lượng uploads/ + downloads/ (mặc định 20GB)
+     PUBLIC_URL, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET   bật đăng nhập Discord + bình luận (xem README)
    ============================================================ */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -30,6 +31,7 @@ import crypto from 'node:crypto';
 import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validate, HttpError, DL_FILE } from './validate.mjs';
+import { createCommunity } from './community.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(process.env.SITE_DIR || path.join(HERE, '..'));
@@ -127,6 +129,10 @@ function authenticate(req) {
   rec.lastUsed = new Date().toISOString(); dirtyUsed = true;
   return { id: rec.id, name: rec.name || rec.id, role: rec.role === 'owner' ? 'owner' : 'author', kid: rec.kid };
 }
+function tryAuthor(req) {                     // như authenticate nhưng trả null khi không có key (dùng cho API công khai)
+  if (!String(req.headers['x-author-key'] || '').trim()) return null;
+  try { return authenticate(req); } catch (e) { if (e instanceof HttpError && e.status === 429) throw e; return null; }
+}
 setInterval(() => { if (dirtyUsed) { dirtyUsed = false; try { saveKeys(loadKeys()); } catch (e) { /* bỏ qua */ } } }, 60 * 1000).unref();
 
 // ================================================================ Đọc / ghi nội dung
@@ -219,6 +225,7 @@ async function backupNow() {
     try { await fsp.cp(path.join(SITE, d), path.join(BACKUP, 'files', d), { recursive: true, force: false, errorOnExist: false, filter: (s) => !s.includes(path.sep + '.tmp') }); }
     catch (e) { if (e.code !== 'ENOENT') throw e; }
   }
+  await community.backupTo(dest);
   try { await fsp.copyFile(KEYS_FILE, path.join(dest, 'keys.json')); await fsp.chmod(path.join(dest, 'keys.json'), 0o600); } catch (e) { /* chưa có key */ }
   if (day !== lastBackupDay) {
     lastBackupDay = day;
@@ -385,6 +392,7 @@ function requireOwner(me) { if (me.role !== 'owner') throw new HttpError(403, 'C
 async function api(req, res, url) {
   const route = url.pathname.replace(/^\/api/, '') || '/';
   if (route === '/health') return send(res, 200, { ok: true });
+  if (await community.handle(req, res, url, route)) return;
   const me = authenticate(req);
 
   if (route === '/upload') return await handleUpload(req, res, url, me);
@@ -506,6 +514,8 @@ function notFound(res) {
   res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': b.length });
   res.end(b);
 }
+
+const community = createCommunity({ PRIVATE, HttpError, send, readBody, clientIp, readContent, tryAuthor });
 
 // ================================================================ Khởi động
 function makeServer() {

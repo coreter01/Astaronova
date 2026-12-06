@@ -53,6 +53,7 @@
       <div class="section-divider"><div class="icon-box"><i class="fa-solid fa-circle-info"></i><h2 class="section-title">GIỚI <span>THIỆU</span></h2></div></div>
       <div class="mp-desc" id="mp-desc"></div>
     </section>
+    <section id="comments"></section>
     <p class="reader-state" id="mp-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Đang tải…</p>
   </div>
 
@@ -113,10 +114,12 @@
           $('mp-dl-wrap').hidden = false;
         }
         if (m.description) { $('mp-desc').innerHTML = MiniMD.render(m.description); $('mp-desc-wrap').hidden = false; }
+        (function cm() { if (window.Comments) Comments.mount(document.getElementById('comments'), 'mp:' + m.id); else setTimeout(cm, 100); })();
         $('mp-hero').hidden = false; $('mp-state').hidden = true;
       }).catch(function (e) { fail('Không tải được dữ liệu: ' + e.message); });
     })();
   </script>
+  <script src="js/comments.js" defer></script>
   <script src="admin-link.js" defer></script>
 </body>
 </html>
