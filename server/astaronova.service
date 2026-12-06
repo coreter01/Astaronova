@@ -20,6 +20,8 @@ Environment=GIT=1
 # Bỏ dấu # ở dòng dưới khi đã cấu hình quyền push GitHub (xem README):
 #Environment=GIT_PUSH=1
 Environment=TRUST_PROXY=1
+# Tuỳ chọn (tạo key có trộn khung hình camera): đặt ENTROPY_RTSP_URL trong file bí mật, KHÔNG viết thẳng vào đây
+#EnvironmentFile=/srv/astaronova/private/camera.env
 # Khóa bớt quyền của dịch vụ
 NoNewPrivileges=true
 ProtectSystem=full

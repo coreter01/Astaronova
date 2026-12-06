@@ -56,10 +56,6 @@
         <summary>Chưa có key?</summary>
         <p>Nhờ chủ web cấp cho bạn 1 key riêng. Key chỉ cho phép đăng và sửa <b>bài của chính bạn</b>; không ai khác (kể cả khi lấy được trang này) đăng được nếu không có key.</p>
       </details>
-      <details class="help">
-        <summary>Tôi là chủ web — tạo key mới</summary>
-        <div id="keygen-login"></div>
-      </details>
     </section>
 
     <!-- ============================================================
@@ -78,6 +74,7 @@
           <a class="side-link" href="#post" data-view="post"><i class="fa-solid fa-feather-pointed"></i> Đăng bài viết</a>
           <a class="side-link" href="#story" data-view="story"><i class="fa-solid fa-plus"></i> Truyện mới</a>
           <a class="side-link" href="#modpack" data-view="modpack"><i class="fa-solid fa-cubes"></i> Đăng modpack</a>
+          <a class="side-link" href="#profile" data-view="profile"><i class="fa-solid fa-id-card"></i> Hồ sơ của tôi</a>
           <a class="side-link" href="#mine" data-view="mine"><i class="fa-solid fa-pen-to-square"></i> Bài của tôi</a>
           <a class="side-link owner-only" href="#authors" data-view="authors" hidden><i class="fa-solid fa-users"></i> Tác giả</a>
         </nav>
@@ -225,6 +222,18 @@
           </div>
         </section>
 
+        <section class="panel view" id="view-profile" hidden>
+          <div class="panel-head"><span class="label"><i class="fa-solid fa-id-card"></i>&nbsp; HỒ SƠ TÁC GIẢ</span></div>
+          <p class="dim-text">Hiện ở trang riêng của bạn (<a id="pf-view" href="#" target="_blank" rel="noopener">xem trang của tôi</a>); tên bạn ở dưới mỗi truyện/bài/modpack sẽ bấm vào được.</p>
+          <label class="field"><span>Tên hiển thị trên trang hồ sơ</span><input id="pf-name" type="text" maxlength="60" autocomplete="off"></label>
+          <label class="field"><span>Giới thiệu bản thân (≤ 600 ký tự)</span><textarea id="pf-bio" rows="5" maxlength="600"></textarea></label>
+          <label class="field"><span>Ảnh đại diện (link https hoặc tải lên)</span><input id="pf-avatar" type="text" placeholder="https://…" autocomplete="off">
+            <span class="server-only" hidden><label class="btn-outline small file-btn"><input type="file" id="pf-avfile" accept="image/png,image/jpeg,image/gif,image/webp"> <i class="fa-solid fa-upload"></i> Tải ảnh lên</label></span></label>
+          <div class="field"><span>Liên kết (Facebook, Discord, Pixiv…; tối đa 6, chỉ https)</span><div id="pf-links"></div>
+            <div class="btn-row"><button type="button" class="btn-outline small" id="pf-addlink"><i class="fa-solid fa-plus"></i> Thêm liên kết</button></div></div>
+          <div class="btn-row"><button type="button" class="btn-red" id="pf-save"><i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ</button></div>
+        </section>
+
         <section class="panel view" id="view-mine" hidden>
           <div class="panel-head"><span class="label"><i class="fa-solid fa-pen-to-square"></i>&nbsp; BÀI CỦA TÔI</span></div>
           <div id="mine-body"></div>
@@ -329,7 +338,7 @@
     async function refresh() {
       var j = await api('/content');
       data = j.data; baseSha = j.sha; me = j.me; serverMode = !!j.server;
-      data.modpacks = data.modpacks || [];
+      data.modpacks = data.modpacks || []; data.profiles = data.profiles || {};
     }
 
     // Lấy dữ liệu MỚI NHẤT -> áp thay đổi -> gửi. Nếu có người vừa đăng (409) thì làm lại.
@@ -397,7 +406,7 @@
     // ------------------------------------------------------------------
     // Điều hướng (mỗi mục là 1 "trang" riêng: admin.html#chapter ...)
     // ------------------------------------------------------------------
-    var VIEWS = ['chapter', 'bulk', 'post', 'story', 'modpack', 'mine', 'authors'];
+    var VIEWS = ['chapter', 'bulk', 'profile', 'post', 'story', 'modpack', 'mine', 'authors'];
     function route() {
       if (!me) return;
       var v = (location.hash || '').slice(1);
@@ -406,6 +415,7 @@
       document.querySelectorAll('.side-link').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-view') === v); });
       document.querySelectorAll('.server-only').forEach(function (el) { el.hidden = !serverMode; });
       if (v === 'bulk') fillBulkStories();
+      if (v === 'profile') loadProfileForm();
       if (v === 'mine') renderMine();
       if (v === 'authors') renderAuthors();
     }
@@ -823,7 +833,6 @@
         out.hidden = false;
       });
     }
-    $('keygen-login').innerHTML = keygenHTML('kg1'); bindKeygen('kg1');
     $('keys-list').addEventListener('click', async function (e) {
       var b = e.target.closest('[data-revoke]'); if (!b || b.disabled) return;
       if (!confirm('Thu hồi key của "' + b.getAttribute('data-name') + '"? Người đó sẽ không đăng nhập được nữa (bài đã đăng vẫn giữ nguyên).')) return;
@@ -1229,6 +1238,55 @@
     $('b-none').addEventListener('click', function () { bItems.forEach(function (it) { it.sel = false; }); renderBulk(); });
     $('b-clear').addEventListener('click', function () { bItems = []; $('b-status').textContent = ''; renderBulk(); });
     $('b-publish').addEventListener('click', publishBulk);
+
+
+    // ------------------------------------------------------------------
+    // HỒ SƠ TÁC GIẢ
+    // ------------------------------------------------------------------
+    function profLinkRow(l) {
+      return '<div class="dl-edit"><input type="text" class="pf-l-label" maxlength="40" placeholder="Tên (Facebook…)" value="' + esc(l.label || '') + '">' +
+        '<input type="text" class="pf-l-url" maxlength="300" placeholder="https://…" value="' + esc(l.url || '') + '">' +
+        '<button type="button" class="btn-outline small danger pf-rm">Gỡ</button></div>';
+    }
+    function loadProfileForm() {
+      var pr = (data.profiles || {})[me.id] || {};
+      $('pf-name').value = pr.name || me.name || ''; $('pf-bio').value = pr.bio || ''; $('pf-avatar').value = pr.avatar || '';
+      $('pf-links').innerHTML = (pr.links || []).map(profLinkRow).join('');
+      $('pf-view').href = 'author.html?a=' + encodeURIComponent(me.id);
+    }
+    $('pf-addlink').addEventListener('click', function () {
+      if ($('pf-links').children.length >= 6) return log('Tối đa 6 liên kết.', 'err');
+      $('pf-links').insertAdjacentHTML('beforeend', profLinkRow({}));
+    });
+    $('pf-links').addEventListener('click', function (e) { var b = e.target.closest('.pf-rm'); if (b) b.parentNode.remove(); });
+    $('pf-avfile').addEventListener('change', async function (e) {
+      var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      try { log('Đang tải ảnh đại diện…'); $('pf-avatar').value = await uploadImage(f); log('Đã tải ảnh lên — nhớ bấm Lưu hồ sơ.', 'ok'); }
+      catch (err) { log('Tải ảnh thất bại: ' + friendly(err), 'err'); }
+    });
+    $('pf-save').addEventListener('click', async function () {
+      var avatar = $('pf-avatar').value.trim(), links = [], bad = null;
+      if (avatar && !/^https:\/\//i.test(avatar) && !(serverMode && /^\/uploads\/[A-Za-z0-9\/._-]+$/.test(avatar))) return log('Ảnh đại diện phải là link https:// hoặc ảnh đã tải lên.', 'err');
+      Array.prototype.forEach.call($('pf-links').children, function (row) {
+        var label = row.querySelector('.pf-l-label').value.trim(), url = row.querySelector('.pf-l-url').value.trim();
+        if (!label && !url) return;
+        if (!label || !/^https:\/\/\S+$/i.test(url)) bad = 'Mỗi liên kết cần tên và link bắt đầu bằng https://';
+        links.push({ label: label, url: url });
+      });
+      if (bad) return log(bad, 'err');
+      var pr = { name: $('pf-name').value.trim(), bio: $('pf-bio').value.trim(), avatar: avatar, links: links };
+      Object.keys(pr).forEach(function (k) { if (!pr[k] || (Array.isArray(pr[k]) && !pr[k].length)) delete pr[k]; });
+      var btn = $('pf-save'); btn.disabled = true;
+      try {
+        await publish(function (d) {
+          d.profiles = d.profiles || {};
+          if (Object.keys(pr).length) d.profiles[me.id] = pr; else delete d.profiles[me.id];
+          return { files: [] };
+        }, 'Cập nhật hồ sơ: ' + me.name);
+        log('Đã lưu hồ sơ. ' + publishNote(), 'ok', 'author.html?a=' + encodeURIComponent(me.id));
+      } catch (e) { log('Thất bại: ' + friendly(e), 'err'); }
+      finally { btn.disabled = false; }
+    });
 
     $('c-publish').addEventListener('click', publishChapter);
     $('p-publish').addEventListener('click', publishPost);

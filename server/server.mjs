@@ -27,7 +27,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validate, HttpError, DL_FILE } from './validate.mjs';
 
@@ -70,8 +70,27 @@ function saveKeys(keys) {
   fs.renameSync(tmp, KEYS_FILE);
   keyCache = { mtime: fs.statSync(KEYS_FILE).mtimeMs, keys };
 }
-function newKey(id, name, role) {
-  const key = 'ak_' + crypto.randomBytes(24).toString('base64url');
+// Tuỳ chọn: trộn thêm 1 khung hình camera (ENTROPY_RTSP_URL) vào bytes ngẫu nhiên của key.
+// Luôn trộn cùng crypto.randomBytes của hệ điều hành nên KHÔNG thể yếu hơn mặc định; camera lỗi -> bỏ qua êm.
+function grabFrame() {
+  const url = process.env.ENTROPY_RTSP_URL;
+  if (!url) return Promise.resolve(Buffer.alloc(0));
+  return new Promise((resolve) => {
+    const chunks = []; let n = 0, done = false;
+    const fin = () => { if (!done) { done = true; clearTimeout(timer); resolve(Buffer.concat(chunks)); } };
+    let p; try { p = spawn('ffmpeg', ['-loglevel', 'quiet', '-rtsp_transport', 'tcp', '-i', url, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], { stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return resolve(Buffer.alloc(0)); }
+    const timer = setTimeout(() => { p.kill('SIGKILL'); p.stdout.destroy(); chunks.length = 0; fin(); }, 4000);
+    p.stdout.on('data', (c) => { n += c.length; if (n <= 8 * 1024 * 1024) chunks.push(c); });
+    p.on('error', () => { chunks.length = 0; fin(); });
+    p.on('close', (code) => { if (code !== 0) chunks.length = 0; fin(); });
+  });
+}
+async function randomKeyBytes(len) {
+  const frame = await grabFrame();
+  return crypto.createHash('sha512').update(crypto.randomBytes(64)).update(frame).update(String(process.hrtime.bigint())).digest().subarray(0, len);
+}
+async function newKey(id, name, role) {
+  const key = 'ak_' + (await randomKeyBytes(24)).toString('base64url');
   const rec = { kid: crypto.randomBytes(4).toString('hex'), id, name: name || id, role: role === 'owner' ? 'owner' : 'author', hash: sha256(key), created: new Date().toISOString(), lastUsed: null };
   return { key, rec };
 }
@@ -399,7 +418,7 @@ async function api(req, res, url) {
     const id = String(b.id || '').trim();
     if (!ID_RE.test(id)) throw bad('Mã tác giả chỉ gồm chữ thường không dấu, số, gạch ngang.');
     const name = String(b.name || id).trim().slice(0, 60) || id;
-    const { key, rec } = newKey(id, name, b.role);
+    const { key, rec } = await newKey(id, name, b.role);
     saveKeys(loadKeys().concat([rec]));
     return send(res, 200, { key, kid: rec.kid });
   }
@@ -507,12 +526,12 @@ function makeServer() {
   return srv;
 }
 
-function cli(args) {
+async function cli(args) {
   const [cmd, sub, a, b, c] = args;
   if (cmd !== 'keys') return false;
   if (sub === 'create') {
     if (!ID_RE.test(a || '')) { console.log('Dùng: keys create <id> "<Tên>" [owner|author]   (id: chữ thường không dấu, số, gạch ngang)'); process.exit(1); }
-    const { key, rec } = newKey(a, b, c); saveKeys(loadKeys().concat([rec]));
+    const { key, rec } = await newKey(a, b, c); saveKeys(loadKeys().concat([rec]));
     console.log('Đã tạo key (kid ' + rec.kid + ') cho ' + rec.name + ' [' + rec.role + '].\nKEY — gửi riêng cho người đó, chỉ hiện lần này:\n  ' + key);
   } else if (sub === 'list') {
     const ks = loadKeys(); if (!ks.length) console.log('(chưa có key nào)');
@@ -534,7 +553,7 @@ function cli(args) {
 
 export { makeServer };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (!cli(process.argv.slice(2))) {
+  if (!(await cli(process.argv.slice(2)))) {
     if (!fs.existsSync(CONTENT_JSON)) { console.error('Không thấy ' + CONTENT_JSON + ' — đặt SITE_DIR đúng thư mục web.'); process.exit(1); }
     if (!loadKeys().length) console.warn('⚠ Chưa có key nào: node server/server.mjs keys create <id> "<Tên>" owner');
     if (USE_GIT && !fs.existsSync(path.join(SITE, '.git'))) console.warn('⚠ GIT=1 nhưng ' + SITE + ' không phải repo git — bỏ qua commit.');

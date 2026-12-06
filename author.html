@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tác giả — Astaronova.BLOG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
+      <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="modpacks.html">Modpacks</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="Beta.html">Beta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Trang tác giả: author.html?a=<id> -->
+  <div class="page-wrapper story-page">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i>
+      <span class="current" id="bc-current">Tác giả</span>
+    </nav>
+    <section class="author-hero" id="au-hero" hidden>
+      <div class="author-avatar" id="au-avatar"></div>
+      <div class="author-info">
+        <div class="story-series" id="au-role"></div>
+        <h1 class="story-main-title" id="au-name"></h1>
+        <p class="author-bio" id="au-bio"></p>
+        <div class="author-links" id="au-links"></div>
+        <div class="story-hero-stats mono" id="au-stats"></div>
+      </div>
+    </section>
+    <div id="au-lists"></div>
+    <p class="reader-state" id="au-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Đang tải…</p>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span>Astaronova</span>.BLOG</div>
+      <p class="footer-copy mono">© 2026 Astaronova — All rights reserved</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/raiden.mei.728763?locale=vi_VN" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://discord.gg/h4uCNxK2Vc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://github.com/coreter01" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+  <script src="site-data.js"></script>
+  <script src="bg-fx.js" defer></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var aid = new URLSearchParams(location.search).get('a');
+      function fail(msg) {
+        document.title = 'Không tìm thấy tác giả | Astaronova.BLOG';
+        $('bc-current').textContent = 'Lỗi';
+        $('au-state').innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ' + Site.esc(msg) + '<br><a href="index.html" class="read-link" style="margin-top:1rem;display:inline-flex">Về trang chủ</a>';
+      }
+      Site.load().then(function (data) {
+        var mine = function (x) { return x.author === aid; };
+        var stories = data.stories.filter(mine), posts = data.posts.filter(mine), mods = data.modpacks.filter(mine);
+        var pr = data.profiles[aid] || null;
+        if (!aid || (!pr && !stories.length && !posts.length && !mods.length)) return fail('Không tìm thấy tác giả này.');
+        var any = stories[0] || posts[0] || mods[0];
+        var name = (pr && pr.name) || (any && any.authorName) || aid;
+        document.title = name + ' — Astaronova.BLOG';
+        $('bc-current').textContent = name;
+        var ini = Site.esc(name.trim().charAt(0).toUpperCase() || '?');
+        $('au-avatar').innerHTML = pr && pr.avatar ? '<img src="' + Site.esc(pr.avatar) + '" alt="" referrerpolicy="no-referrer">' : '<span>' + ini + '</span>';
+        $('au-role').textContent = 'TÁC GIẢ';
+        $('au-name').textContent = name;
+        $('au-bio').textContent = (pr && pr.bio) || '';
+        $('au-links').innerHTML = ((pr && pr.links) || []).map(function (l) {
+          return '<a class="btn-outline small" href="' + Site.esc(l.url) + '" target="_blank" rel="noopener noreferrer nofollow"><i class="fa-solid fa-link"></i> ' + Site.esc(l.label) + '</a>';
+        }).join('');
+        $('au-stats').textContent = [stories.length ? stories.length + ' truyện' : '', posts.length ? posts.length + ' bài viết' : '', mods.length ? mods.length + ' modpack' : ''].filter(Boolean).join(' · ');
+        var html = '';
+        function section(icon, title, inner) { return inner ? '<section class="chapter-list-wrap"><div class="section-divider"><div class="icon-box"><i class="fa-solid ' + icon + '"></i><h2 class="section-title">' + title + '</h2></div></div>' + inner + '</section>' : ''; }
+        html += section('fa-book', 'TRUYỆN <span>CỦA TÁC GIẢ</span>', stories.length ? '<div class="stories-grid full">' + stories.map(function (s) { return Site.storyCard(s, data); }).join('') + '</div>' : '');
+        html += section('fa-pen-nib', 'BÀI <span>VIẾT</span>', posts.length ? '<div class="post-grid">' + posts.map(function (p) { return Site.postCard(p, data); }).join('') + '</div>' : '');
+        html += section('fa-cubes', 'MOD<span>PACK</span>', mods.length ? '<div class="modpack-list">' + mods.map(Site.modpackCard).join('') + '</div>' : '');
+        $('au-lists').innerHTML = html;
+        $('au-hero').hidden = false; $('au-state').hidden = true;
+      }).catch(function (e) { fail('Không tải được dữ liệu: ' + e.message); });
+    })();
+  </script>
+  <script src="admin-link.js" defer></script>
+</body>
+</html>

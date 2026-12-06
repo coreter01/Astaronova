@@ -177,3 +177,32 @@ Admin → **Nhập hàng loạt**: kéo thả nhiều file (hoặc 1 file `.zip`
 - Chương trùng số với chương đã có: mặc định **bỏ qua**, đổi sang **ghi đè** nếu muốn.
 - PDF dạng ảnh chụp/scan không có chữ để đọc → báo lỗi, cần OCR trước. Định dạng `.doc` cũ → mở bằng Word, lưu thành `.docx`.
 - Đọc PDF dùng thư viện pdf.js (Apache-2.0) đặt ở `js/vendor/`, chỉ tải khi bạn thật sự chọn file PDF.
+
+## Tạo key có trộn ảnh camera (tuỳ chọn)
+
+Nếu cài `ffmpeg` và đặt biến `ENTROPY_RTSP_URL`, mỗi key mới được băm từ **khung hình camera + 64 byte ngẫu nhiên của hệ điều hành + thời gian**. Camera lỗi/treo quá 4 giây thì tự bỏ qua, key vẫn được tạo bằng ngẫu nhiên của hệ điều hành. Vì luôn có phần của hệ điều hành, key **không bao giờ yếu hơn** mặc định (nhưng camera cũng không làm nó mạnh hơn đáng kể).
+
+```bash
+sudo apt install -y ffmpeg
+sudo install -m 600 -o astaronova /dev/null /srv/astaronova/private/camera.env
+sudo nano /srv/astaronova/private/camera.env     # 1 dòng: ENTROPY_RTSP_URL=rtsp://TÀI_KHOẢN:MẬT_KHẨU@192.168.1.12:554/stream2
+# trong /etc/systemd/system/astaronova.service bỏ dấu # ở dòng EnvironmentFile=..., rồi:
+sudo systemctl daemon-reload && sudo systemctl restart astaronova
+```
+
+Dùng **file riêng quyền 600** thay vì ghi mật khẩu vào file service (file service ai trên máy cũng đọc được, `systemctl show` cũng lộ). Nên tạo riêng một tài khoản camera chỉ có quyền xem.
+
+## Hồ sơ tác giả
+
+Mỗi tác giả có thể điền **Hồ sơ của tôi** trong admin (tên hiển thị, giới thiệu, ảnh đại diện, tối đa 6 link). Trang công khai: `author.html?a=<id>` — liệt kê truyện, bài viết, modpack của người đó; tên tác giả dưới mỗi truyện/bài/modpack bấm vào được. Mỗi người chỉ sửa được hồ sơ của mình (chủ web sửa được tất cả). Dữ liệu nằm trong `data/content.json` (mục `profiles`).
+
+## Khóa đăng nhập bằng mật khẩu SSH (an toàn)
+
+```bash
+# 1. Trước tiên chắc chắn đăng nhập bằng KHÓA đã chạy được (mở 1 cửa sổ mới thử, giữ nguyên cửa sổ cũ)
+# 2. Tạo file cấu hình — tên bắt đầu bằng 00- để thắng các file khác (như 50-cloud-init.conf):
+echo 'PasswordAuthentication no' | sudo tee /etc/ssh/sshd_config.d/00-no-password.conf
+sudo sshd -t && sudo systemctl reload ssh
+sudo sshd -T | grep -i passwordauthentication     # phải ra: passwordauthentication no
+# 3. Từ cửa sổ mới thử: ssh -o PubkeyAuthentication=no server  → phải bị từ chối
+```

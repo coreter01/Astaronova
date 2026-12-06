@@ -119,9 +119,10 @@
         }).join('');
         $('sh-synopsis').textContent = story.synopsis || 'Chưa có mô tả.';
         $('sh-stats').textContent = chs.length + (story.totalChapters ? ' / ' + story.totalChapters : '') + ' chương' +
-          (story.authorName ? ' · Tác giả: ' + story.authorName : '') +
+          '' +
           (chs.length ? ' · ~' + chs.reduce(function (a, c) { return a + (Number(c.readMin) || 0); }, 0) + ' phút đọc' : '');
 
+        if (story.authorName) $('sh-stats').innerHTML = Site.esc($('sh-stats').textContent) + ' · Tác giả: ' + Site.authorLink(story);
         var actions = '';
         var lastRead = window.AstReader && AstReader.last(story.id);
         var resume = lastRead && chs.filter(function (c) { return c.n === lastRead.n; })[0];

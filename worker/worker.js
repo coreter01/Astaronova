@@ -26,7 +26,7 @@ const ID_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const RESERVED_IDS = ['posts'];
 const CH_PATH = /^content\/([a-z0-9][a-z0-9-]{0,59})\/(\d{3})\.md$/;
 const POST_PATH = /^content\/posts\/([a-z0-9][a-z0-9-]{0,59})\.md$/;
-const KNOWN_KEYS = ['tags', 'tagGroups', 'stories', 'posts', 'modpacks'];
+const KNOWN_KEYS = ['tags', 'tagGroups', 'stories', 'posts', 'modpacks', 'profiles'];
 const UP_IMG = /^\/uploads\/[a-z0-9][a-z0-9-]{0,59}\/[A-Za-z0-9._-]{1,100}$/;      // ảnh tải lên máy chủ riêng
 const DL_FILE = /^downloads\/([a-z0-9][a-z0-9-]{0,59})\/([A-Za-z0-9][A-Za-z0-9._-]{0,99})$/;
 const DL_EXT = /\.(zip|mrpack|jar|7z|rar)$/i;
@@ -137,6 +137,26 @@ function validate(me, oldD, newD, files, opts) {
   if (oldD.modpacks === undefined) oldD.modpacks = [];
   if (newD.modpacks === undefined) newD.modpacks = [];
   if (!Array.isArray(newD.modpacks) || !Array.isArray(oldD.modpacks)) throw bad('"modpacks" phải là mảng.');
+  // ---- hồ sơ tác giả: profiles = { "<id tác giả>": { name, bio, avatar, links:[{label,url}] } }
+  const oP = (oldD.profiles && typeof oldD.profiles === 'object' && !Array.isArray(oldD.profiles)) ? oldD.profiles : {};
+  const nP = newD.profiles === undefined ? {} : newD.profiles;
+  if (!nP || typeof nP !== 'object' || Array.isArray(nP)) throw bad('"profiles" phải là đối tượng.');
+  if (Object.keys(nP).length > 300) throw bad('Quá nhiều hồ sơ.');
+  Object.keys(nP).forEach(id => {
+    const pr = nP[id];
+    if (!ID_RE.test(id)) throw bad('Mã hồ sơ không hợp lệ.');
+    if (!owner && id !== me.id) { if (!same(oP[id], pr)) throw deny('Không được sửa hồ sơ của người khác.'); return; }
+    if (!pr || typeof pr !== 'object' || Array.isArray(pr)) throw bad('Hồ sơ không hợp lệ.');
+    Object.keys(pr).forEach(k => { if (!['name', 'bio', 'avatar', 'links'].includes(k)) throw bad('Hồ sơ có trường lạ: ' + k); });
+    if (pr.name !== undefined && !isStr(pr.name, 60)) throw bad('Tên hiển thị tối đa 60 ký tự.');
+    if (pr.bio !== undefined && !isStr(pr.bio, 600)) throw bad('Giới thiệu bản thân tối đa 600 ký tự.');
+    if (pr.avatar !== undefined && pr.avatar !== '' && !okImg(pr.avatar, opts)) throw bad('Ảnh đại diện phải là link https://' + (opts.uploads ? ' (hoặc ảnh đã tải lên).' : '.'));
+    if (pr.links !== undefined) {
+      if (!Array.isArray(pr.links) || pr.links.length > 6) throw bad('Tối đa 6 liên kết.');
+      pr.links.forEach(l => { if (!l || !isStr(l.label, 40) || !l.label.trim() || !isStr(l.url, 300) || !/^https:\/\/\S+$/i.test(l.url)) throw bad('Liên kết hồ sơ không hợp lệ (cần tên + link https).'); });
+    }
+  });
+  Object.keys(oP).forEach(id => { if (!owner && id !== me.id && !same(oP[id], nP[id])) throw deny('Không được sửa/xóa hồ sơ của người khác.'); });
   const oMods = new Map(oldD.modpacks.map(m => [m.id, m]));
   const seenM = new Set();
   newD.modpacks.forEach(m => {

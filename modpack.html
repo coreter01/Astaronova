@@ -93,7 +93,7 @@
         document.title = m.title + ' — Astaronova.BLOG';
         $('bc-current').textContent = m.title;
         $('mp-cover').innerHTML = m.cover ? '<img src="' + Site.esc(m.cover) + '" alt="' + Site.esc(m.title) + '" referrerpolicy="no-referrer">' : '<div class="cover-placeholder"><i class="fa-solid fa-cubes"></i><span>MODPACK</span></div>';
-        $('mp-by').textContent = m.authorName ? 'Bởi ' + m.authorName : 'MODPACK';
+        $('mp-by').innerHTML = m.authorName ? 'Bởi ' + Site.authorLink(m) : 'MODPACK';
         $('mp-title').textContent = m.title;
         var b = '';
         if (m.mc) b += '<span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC ' + Site.esc(m.mc) + '</span>';
@@ -102,7 +102,7 @@
         $('mp-badges').innerHTML = b;
         $('mp-tags').innerHTML = m.tags.map(function (t) { return '<span class="story-tag">' + Site.esc(t) + '</span>'; }).join('');
         $('mp-summary').textContent = m.summary || '';
-        $('mp-stats').textContent = [m.date ? Site.fmtDate(m.date) : '', m.authorName ? 'Tác giả: ' + m.authorName : ''].filter(Boolean).join(' · ');
+        $('mp-stats').textContent = m.date ? Site.fmtDate(m.date) : '';
         if (m.downloads.length) {
           $('mp-dl').innerHTML = m.downloads.map(function (d) {
             var ext = !!d.url, href = Site.dlHref(d);

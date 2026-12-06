@@ -22,6 +22,7 @@
     d.stories = d.stories || [];
     d.posts = d.posts || [];
     d.modpacks = d.modpacks || [];
+    d.profiles = (d.profiles && typeof d.profiles === 'object' && !Array.isArray(d.profiles)) ? d.profiles : {};
     d.modpacks.forEach(function (m) { m.tags = m.tags || []; m.downloads = m.downloads || []; });
     d.stories.forEach(function (s) { s.chapters = s.chapters || []; s.tags = s.tags || []; });
     return d;
@@ -179,7 +180,14 @@
       '<a href="' + esc(modpackUrl(m)) + '" class="btn-red"><i class="fa-solid fa-download"></i> Chi tiết</a></div></article>';
   }
 
+  function authorUrl(id) { return 'author.html?a=' + encodeURIComponent(id); }
+  // Tên tác giả dạng link tới trang hồ sơ (item.author = id tác giả; chưa có -> chỉ chữ)
+  function authorLink(item) {
+    if (!item || !item.authorName) return '';
+    return item.author ? '<a class="author-link" href="' + esc(authorUrl(item.author)) + '">' + esc(item.authorName) + '</a>' : esc(item.authorName);
+  }
   window.Site = {
+    authorUrl: authorUrl, authorLink: authorLink,
     modpackCard: modpackCard, modpackUrl: modpackUrl, sortedModpacks: sortedModpacks, fmtSize: fmtSize, dlHref: dlHref, loaderLabel: function (l) { return LOADERS[l] || ''; },
     esc: esc, load: load, roman: roman, status: status,
     sortedChapters: sortedChapters, chapterUrl: chapterUrl, storyUrl: storyUrl, chapterSelect: chapterSelect,
