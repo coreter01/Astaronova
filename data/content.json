@@ -429,6 +429,24 @@
       "cover": "/uploads/astaronova/202612-9770bb8909.jpg",
       "author": "astaronova",
       "authorName": "Astaronova"
+    },
+    {
+      "id": "idk-bro",
+      "date": "2026-12-08T13:58:21.470Z",
+      "title": "IDK bro",
+      "version": "1.1.1",
+      "mc": "1.21.11",
+      "loader": "fabric",
+      "summary": "chill and travel",
+      "description": "somthing in here",
+      "downloads": [
+        {
+          "label": "Tải xuống",
+          "url": "https://drive.google.com/file/d/1KdYcwpvPgcXoUPPvXD1K6NdasDqTsJWB/view?usp=sharing"
+        }
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
     }
   ],
   "profiles": {
