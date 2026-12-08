@@ -397,7 +397,15 @@
     },
     {
       "id": "after-the-end",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Beginning",
+          "file": "content/after-the-end/001.md",
+          "date": "2026-12-08T14:14:11.447Z",
+          "readMin": 13
+        }
+      ],
       "title": "After The End",
       "synopsis": "After The End, hành trình đến tận cùng qua đôi mắt của những kẻ sống sót sau hậu tận thế",
       "status": "ongoing",
