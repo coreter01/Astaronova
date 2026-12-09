@@ -26,12 +26,14 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validate, HttpError, DL_FILE } from './validate.mjs';
 import { createCommunity } from './community.mjs';
+import { createExtras } from './extras.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(process.env.SITE_DIR || path.join(HERE, '..'));
@@ -159,7 +161,7 @@ function git(args) {
   return new Promise((resolve) => {
     execFile('git', ['-C', SITE, '-c', 'user.name=Astaronova Server', '-c', 'user.email=server@localhost', ...args], { timeout: 60000 }, (err, so, se) => {
       const nothing = err && args[0] === 'commit' && /nothing (added )?to commit|no changes added/.test(String(so) + String(se));   // commit trước đã gom luôn thay đổi này
-      if (err && !nothing) console.error('[git]', args[0], String(se || so || err.message).trim().slice(0, 300));
+      if (err && !nothing) { console.error('[git]', args[0], String(se || so || err.message).trim().slice(0, 300)); if (args[0] === 'push') extras.alert('push', '⚠️ Astaronova: git push lên GitHub thất bại — ' + String(se || err.message).trim().slice(0, 300)); }
       resolve(!err);
     });
   });
@@ -206,6 +208,7 @@ async function doCommit(me, body) {
     }).catch(() => {});
   }
   gcModpackFiles(oldD, newD).catch(e => console.error('[gc]', e.message));
+  extras.announce(oldD, newD).catch(e => console.error('[webhook]', e.message));
   backupSoon();
   return { ok: true, sha: contentSha(json) };
 }
@@ -213,7 +216,7 @@ async function doCommit(me, body) {
 // ================================================================ Sao lưu mỗi ngày
 let lastBackupDay = '';
 let backupTimer = null;
-function backupSoon() { if (backupTimer) return; backupTimer = setTimeout(() => { backupTimer = null; backupNow().catch(e => console.error('[backup]', e.message)); }, 2000); backupTimer.unref(); }
+function backupSoon() { if (backupTimer) return; backupTimer = setTimeout(() => { backupTimer = null; backupNow().catch(e => { console.error('[backup]', e.message); extras.alert('backup', '⚠️ Astaronova: sao lưu thất bại — ' + e.message); }); }, 2000); backupTimer.unref(); }
 async function backupNow() {
   if (!BACKUP) return;
   const day = new Date().toISOString().slice(0, 10);
@@ -225,8 +228,12 @@ async function backupNow() {
     try { await fsp.cp(path.join(SITE, d), path.join(BACKUP, 'files', d), { recursive: true, force: false, errorOnExist: false, filter: (s) => !s.includes(path.sep + '.tmp') }); }
     catch (e) { if (e.code !== 'ENOENT') throw e; }
   }
+  if (process.env.BACKUP_SKIP_SECRETS === '1') return finishBackup(day);      // ổ sao lưu không có phân quyền (vfat/Samba): không chép key + dữ liệu thành viên
   await community.backupTo(dest);
   try { await fsp.copyFile(KEYS_FILE, path.join(dest, 'keys.json')); await fsp.chmod(path.join(dest, 'keys.json'), 0o600); } catch (e) { /* chưa có key */ }
+  return finishBackup(day);
+}
+async function finishBackup(day) {
   if (day !== lastBackupDay) {
     lastBackupDay = day;
     const dirs = (await fsp.readdir(BACKUP)).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
@@ -444,8 +451,12 @@ async function api(req, res, url) {
 const pub = (me) => ({ id: me.id, name: me.name, role: me.role });
 
 function send(res, status, obj) {
-  const b = Buffer.from(JSON.stringify(obj));
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Length': b.length });
+  let b = Buffer.from(JSON.stringify(obj));
+  const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+  const gz = status === 200 ? extras.gzipJson(res.req, b) : null;
+  if (gz) { b = gz; h['Content-Encoding'] = 'gzip'; h['Vary'] = 'Accept-Encoding'; }
+  h['Content-Length'] = b.length;
+  res.writeHead(status, h);
   res.end(b);
 }
 function sendText(res, text) {
@@ -476,6 +487,12 @@ async function serveStatic(req, res, url) {
     res.writeHead(200, { 'Content-Type': MIME['.js'], 'Content-Length': b.length, 'Cache-Control': 'no-cache' });
     return res.end(req.method === 'HEAD' ? undefined : b);
   }
+  if (rel === '/feed.xml') {
+    let xml; try { xml = Buffer.from(await extras.rss(req)); } catch (e) { return notFound(res); }
+    const h = { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+    if (extras.wantsGzip(req)) { xml = zlib.gzipSync(xml); h['Content-Encoding'] = 'gzip'; h['Vary'] = 'Accept-Encoding'; }
+    h['Content-Length'] = xml.length; res.writeHead(200, h); return res.end(req.method === 'HEAD' ? undefined : xml);
+  }
   const segs = rel.split('/').filter(Boolean);
   if (segs.some(s => s.startsWith('.') || HIDDEN_DIRS.has(s))) return notFound(res);
   const ext = path.extname(rel).toLowerCase();
@@ -495,6 +512,24 @@ async function serveStatic(req, res, url) {
   };
   if (segs[0] === 'downloads') headers['Content-Disposition'] = 'attachment; filename="' + path.basename(full).replace(/[^A-Za-z0-9._-]/g, '_') + '"';
   if (segs[0] === 'downloads' || segs[0] === 'uploads') headers['Content-Security-Policy'] = "default-src 'none'; sandbox";
+  // trang động có query (đọc chương, truyện, bài, modpack, tác giả): chèn thẻ xem trước khi chia sẻ (Open Graph)
+  const gzOk = extras.COMPRESSIBLE.has(ext) && extras.wantsGzip(req) && !req.headers.range;
+  if (extras.COMPRESSIBLE.has(ext)) headers['Vary'] = 'Accept-Encoding';
+  if (ext === '.html' && url.search) {
+    let html = await fsp.readFile(full, 'utf8'); html = await extras.injectOg(req, url, html);
+    let body = Buffer.from(html); delete headers['ETag'];
+    if (gzOk) { body = zlib.gzipSync(body, { level: 5 }); headers['Content-Encoding'] = 'gzip'; }
+    headers['Content-Length'] = body.length; res.writeHead(200, headers);
+    return res.end(req.method === 'HEAD' ? undefined : body);
+  }
+  if (gzOk && st.size > 1024) {                             // Tailscale Funnel không tự nén -> nén ở đây
+    const getag = etag.slice(0, -1) + '-gz"';
+    headers['ETag'] = getag;
+    if (req.headers['if-none-match'] === getag) { res.writeHead(304, headers); return res.end(); }
+    const gz = await extras.gzipCached(full + '|' + st.size + '|' + Math.floor(st.mtimeMs), await fsp.readFile(full));
+    headers['Content-Encoding'] = 'gzip'; headers['Content-Length'] = gz.length; res.writeHead(200, headers);
+    return res.end(req.method === 'HEAD' ? undefined : gz);
+  }
   headers['Accept-Ranges'] = 'bytes';
   if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
   let start = 0, end = st.size - 1, status = 200;
@@ -515,6 +550,7 @@ function notFound(res) {
   res.end(b);
 }
 
+const extras = createExtras({ SITE, readContent, TRUST_PROXY });
 const community = createCommunity({ PRIVATE, HttpError, send, readBody, clientIp, readContent, tryAuthor });
 
 // ================================================================ Khởi động
@@ -536,8 +572,77 @@ function makeServer() {
   return srv;
 }
 
+
+// ================================================================ doctor: tự kiểm tra cấu hình
+async function doctor() {
+  let bads = 0, warns = 0;
+  const say = (lv, msg) => { if (lv === 'bad') bads++; if (lv === 'warn') warns++; console.log((lv === 'ok' ? ' ✔ ' : lv === 'warn' ? ' ⚠ ' : ' ✘ ') + msg); };
+  const run = (cmd, args) => new Promise((r) => execFile(cmd, args, { timeout: 12000 }, (e, so, se) => r({ ok: !e, out: String(so || '').trim(), err: String(se || (e && e.message) || '').trim() })));
+  console.log('Astaronova doctor — ' + SITE + '\n');
+  const major = parseInt(process.versions.node, 10); major >= 18 ? say('ok', 'Node.js ' + process.versions.node) : say('bad', 'Node.js ' + process.versions.node + ' quá cũ (cần ≥ 18)');
+  try { const d = JSON.parse(fs.readFileSync(CONTENT_JSON, 'utf8')); say('ok', 'data/content.json đọc được (' + (d.stories || []).length + ' truyện, ' + (d.posts || []).length + ' bài, ' + (d.modpacks || []).length + ' modpack)'); }
+  catch (e) { say('bad', 'Không đọc được data/content.json: ' + e.message); }
+  fs.existsSync(path.join(SITE, 'index.html')) ? say('ok', 'index.html có trong thư mục web') : say('bad', 'Thiếu index.html trong ' + SITE);
+  // khóa bí mật
+  try {
+    const m = fs.statSync(PRIVATE).mode & 0o077; m ? say('warn', 'PRIVATE_DIR ' + PRIVATE + ' cho nhóm/người khác đọc — chạy: chmod 700 ' + PRIVATE) : say('ok', 'PRIVATE_DIR quyền riêng tư (' + PRIVATE + ')');
+    if (PRIVATE.startsWith(SITE + path.sep)) say('bad', 'PRIVATE_DIR nằm TRONG thư mục web — phải đặt ngoài (đang có nguy cơ lộ key)');
+  } catch (e) { say('warn', 'Chưa có PRIVATE_DIR (' + PRIVATE + ') — sẽ tự tạo khi tạo key đầu tiên'); }
+  const ks = (() => { try { return loadKeys(); } catch (e) { return []; } })();
+  ks.some(k => k.role === 'owner') ? say('ok', ks.length + ' key (có chủ web)') : say('bad', 'Chưa có key chủ web: node server/server.mjs keys create <id> "<Tên>" owner');
+  // sao lưu
+  if (!BACKUP) say('warn', 'BACKUP_DIR chưa đặt — không có sao lưu hằng ngày');
+  else {
+    try {
+      fs.mkdirSync(BACKUP, { recursive: true }); const probe = path.join(BACKUP, '.doctor-' + process.pid); fs.writeFileSync(probe, 'x'); fs.rmSync(probe);
+      say('ok', 'BACKUP_DIR ghi được (' + BACKUP + ')');
+      const f = await run('stat', ['-f', '-c', '%T', BACKUP]);
+      if (f.ok && /msdos|vfat|exfat|fuseblk|ntfs/i.test(f.out)) say('warn', 'Ổ sao lưu là ' + f.out + ' (không có phân quyền): key và dữ liệu thành viên chép sang sẽ ai trong Samba cũng đọc được → đổi sang ext4, hoặc đặt BACKUP_SKIP_SECRETS=1');
+      else if (f.ok) say('ok', 'Hệ tệp ổ sao lưu: ' + f.out);
+      const days = fs.readdirSync(BACKUP).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+      days.length ? say('ok', 'Bản sao lưu gần nhất: ' + days[days.length - 1] + ' (' + days.length + ' ngày)') : say('warn', 'Chưa có bản sao lưu nào (sẽ có sau lần đăng đầu tiên)');
+    } catch (e) { say('bad', 'BACKUP_DIR không ghi được: ' + e.message); }
+  }
+  // đĩa
+  if (fsp.statfs) { try { const s = await fsp.statfs(SITE), free = s.bavail * s.bsize; free < 2 * 1024 ** 3 ? say('bad', 'Ổ đĩa web chỉ còn ' + (free / 1024 ** 3).toFixed(1) + 'GB') : say('ok', 'Ổ đĩa web còn ' + (free / 1024 ** 3).toFixed(0) + 'GB'); } catch (e) { /* bỏ qua */ } }
+  // git
+  if (!USE_GIT) say('warn', 'GIT chưa bật (GIT=1) — không có lịch sử/hoàn tác bằng git');
+  else {
+    const g = await run('git', ['--version']);
+    if (!g.ok) say('bad', 'Chưa cài git');
+    else if (!fs.existsSync(path.join(SITE, '.git'))) say('bad', 'GIT=1 nhưng ' + SITE + ' không phải repo git');
+    else {
+      say('ok', 'git sẵn sàng');
+      const st = await run('git', ['-C', SITE, 'status', '--porcelain', '--', 'data', 'content']);
+      st.out ? say('warn', 'Có thay đổi chưa commit trong data/ content/ (lần đăng tới sẽ gom vào)') : say('ok', 'data/ và content/ đã commit sạch');
+      if (GIT_PUSH) {
+        const lr = await run('git', ['-C', SITE, 'ls-remote', '--heads', 'origin']);
+        lr.ok ? say('ok', 'GIT_PUSH: kết nối được remote origin') : say('bad', 'GIT_PUSH=1 nhưng không kết nối được origin: ' + lr.err.slice(0, 200));
+        const ab = await run('git', ['-C', SITE, 'status', '-sb']);
+        /ahead/.test(ab.out.split('\n')[0]) && say('warn', 'Có commit chưa push lên GitHub: ' + ab.out.split('\n')[0]);
+      }
+    }
+  }
+  // Discord
+  const dv = ['PUBLIC_URL', 'DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET'].filter(k => !process.env[k]);
+  if (!process.env.DISCORD_CLIENT_ID && !process.env.DISCORD_CLIENT_SECRET) say('warn', 'Bình luận Discord chưa bật (chưa đặt DISCORD_CLIENT_ID/SECRET)');
+  else if (dv.length) say('bad', 'Cấu hình Discord thiếu: ' + dv.join(', '));
+  else say('ok', 'Cấu hình đăng nhập Discord đủ');
+  if (!process.env.PUBLIC_URL) say('warn', 'PUBLIC_URL chưa đặt — link trong thẻ chia sẻ/RSS sẽ lấy theo tên miền của người truy cập');
+  else /^https:\/\//.test(process.env.PUBLIC_URL) ? say('ok', 'PUBLIC_URL dùng https (' + process.env.PUBLIC_URL + ')') : say('warn', 'PUBLIC_URL không phải https — đăng nhập Discord và cookie an toàn cần https');
+  if (process.env.DISCORD_WEBHOOK_URL) (extras.hookOk(process.env.DISCORD_WEBHOOK_URL) && process.env.PUBLIC_URL) ? say('ok', 'Webhook thông báo bài mới đã cấu hình') : say('bad', 'DISCORD_WEBHOOK_URL sai dạng hoặc thiếu PUBLIC_URL');
+  else say('warn', 'Chưa đặt DISCORD_WEBHOOK_URL (không tự báo bài mới lên Discord)');
+  if (process.env.ALERT_WEBHOOK_URL) extras.hookOk(process.env.ALERT_WEBHOOK_URL) ? say('ok', 'Webhook cảnh báo sự cố đã cấu hình') : say('bad', 'ALERT_WEBHOOK_URL sai dạng');
+  else say('warn', 'Chưa đặt ALERT_WEBHOOK_URL (không có cảnh báo khi sao lưu/push lỗi)');
+  if (process.env.ENTROPY_RTSP_URL) { const f = await run('ffmpeg', ['-version']); f.ok ? say('ok', 'ENTROPY_RTSP_URL đặt và có ffmpeg') : say('warn', 'ENTROPY_RTSP_URL đặt nhưng chưa cài ffmpeg (key vẫn tạo được bằng ngẫu nhiên hệ điều hành)'); }
+  if (!TRUST_PROXY) say('warn', 'TRUST_PROXY chưa bật — sau Tailscale Funnel/Tunnel nên đặt TRUST_PROXY=1 để chống dò key theo IP thật');
+  console.log('\n' + (bads ? '✘ ' + bads + ' lỗi cần sửa' : '✔ Không có lỗi') + (warns ? ', ' + warns + ' cảnh báo.' : '.'));
+  process.exit(bads ? 1 : 0);
+}
+
 async function cli(args) {
   const [cmd, sub, a, b, c] = args;
+  if (cmd === 'doctor') { await doctor(); return true; }
   if (cmd !== 'keys') return false;
   if (sub === 'create') {
     if (!ID_RE.test(a || '')) { console.log('Dùng: keys create <id> "<Tên>" [owner|author]   (id: chữ thường không dấu, số, gạch ngang)'); process.exit(1); }
@@ -568,6 +673,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (!loadKeys().length) console.warn('⚠ Chưa có key nào: node server/server.mjs keys create <id> "<Tên>" owner');
     if (USE_GIT && !fs.existsSync(path.join(SITE, '.git'))) console.warn('⚠ GIT=1 nhưng ' + SITE + ' không phải repo git — bỏ qua commit.');
     setTimeout(() => sweepOrphans().catch(() => {}), 60 * 1000).unref(); setInterval(() => sweepOrphans().catch(() => {}), 6 * 3600 * 1000).unref();
+    extras.alert('start', '🟢 Astaronova đã khởi động.');
+    setInterval(async () => { try { const s = await fsp.statfs(SITE), free = s.bavail * s.bsize; if (free < 3 * 1024 ** 3) extras.alert('disk', '⚠️ Astaronova: ổ đĩa web chỉ còn ' + (free / 1024 ** 3).toFixed(1) + 'GB.'); } catch (e) { /* bỏ qua */ } }, 6 * 3600 * 1000).unref();
     makeServer().listen(PORT, HOST, () => console.log('Astaronova chạy tại http://' + HOST + ':' + PORT + '  (web: ' + SITE + ')'));
     process.on('SIGTERM', () => process.exit(0));
   }

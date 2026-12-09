@@ -6,6 +6,7 @@
   <title>Home — Astaronova.BLOG</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Astaronova.BLOG" href="feed.xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -115,9 +116,24 @@
     </section>
 
     <!-- ============================================================
-         PREVIEW: MODPACKS — Hiển thị tất cả modpack
+         TÁC GIẢ HOẠT ĐỘNG GẦN ĐÂY — chỉ hiện khi có bài đăng từ admin.html
     ============================================================ -->
-    <section class="preview-section">
+    <section class="preview-section" id="home-authors-section" hidden>
+      <div class="preview-header">
+        <div class="section-divider" style="flex:1; margin-bottom:0;">
+          <div class="icon-box">
+            <i class="fa-solid fa-users"></i>
+            <h2 class="section-title">TÁC GIẢ <span>HOẠT ĐỘNG</span></h2>
+          </div>
+        </div>
+      </div>
+      <div class="author-grid" id="home-authors"></div>
+    </section>
+
+    <!-- ============================================================
+         PREVIEW: MODPACKS — 3 modpack mới nhất từ data/content.json (ẩn nếu chưa có)
+    ============================================================ -->
+    <section class="preview-section" id="home-modpacks-section" hidden>
       <div class="preview-header">
         <div class="section-divider" style="flex:1; margin-bottom:0;">
           <div class="icon-box">
@@ -127,76 +143,7 @@
         </div>
         <a href="modpacks.html" class="btn-outline">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
       </div>
-
-      <div class="modpack-grid">
-
-        <article class="modpack-card">
-          <div class="modpack-header">
-            <div class="modpack-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
-            <div class="modpack-info">
-              <div class="label">PROJECT ALPHA</div>
-              <h3 class="modpack-name">Đang phát triển</h3>
-              <div class="modpack-badges">
-                <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.20.1</span>
-                <span class="badge badge-mods">??? mods</span>
-                <span class="badge badge-new">WIP</span>
-              </div>
-            </div>
-          </div>
-          <p class="modpack-desc">Thông tin sẽ được cập nhật khi modpack hoàn thiện.</p>
-          <div class="modpack-footer">
-            <div class="modpack-stats">
-              <span class="stat"><i class="fa-solid fa-clock"></i> Sắp ra mắt</span>
-            </div>
-            <span class="btn-red btn-disabled" aria-disabled="true"><i class="fa-solid fa-hourglass-half"></i> Chưa có bản tải</span>
-          </div>
-        </article>
-
-        <article class="modpack-card">
-          <div class="modpack-header">
-            <div class="modpack-icon"><i class="fa-solid fa-microchip"></i></div>
-            <div class="modpack-info">
-              <div class="label">PROJECT BETA</div>
-              <h3 class="modpack-name">Đang phát triển</h3>
-              <div class="modpack-badges">
-                <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.19.2</span>
-                <span class="badge badge-mods">??? mods</span>
-		<span class="badge badge-new">WIP</span>
-              </div>
-            </div>
-          </div>
-          <p class="modpack-desc">Thông tin sẽ được cập nhật khi modpack hoàn thiện.</p>
-          <div class="modpack-footer">
-            <div class="modpack-stats">
-              <span class="stat"><i class="fa-solid fa-clock"></i> Sắp ra mắt</span>
-            </div>
-            <span class="btn-red btn-disabled" aria-disabled="true"><i class="fa-solid fa-hourglass-half"></i> Chưa có bản tải</span>
-          </div>
-        </article>
-
-        <article class="modpack-card">
-          <div class="modpack-header">
-            <div class="modpack-icon"><i class="fa-solid fa-flask"></i></div>
-            <div class="modpack-info">
-              <div class="label">PROJECT GAMMA</div>
-              <h3 class="modpack-name">Đang phát triển</h3>
-              <div class="modpack-badges">
-                <span class="badge badge-mc"><i class="fa-solid fa-cube"></i>&nbsp; MC 1.21</span>
-                <span class="badge badge-mods">??? mods</span>
-                <span class="badge badge-new">WIP</span>
-              </div>
-            </div>
-          </div>
-          <p class="modpack-desc">Thông tin sẽ được cập nhật khi modpack hoàn thiện.</p>
-          <div class="modpack-footer">
-            <div class="modpack-stats">
-              <span class="stat"><i class="fa-solid fa-clock"></i> Sắp ra mắt</span>
-            </div>
-            <span class="btn-red btn-disabled" aria-disabled="true"><i class="fa-solid fa-hourglass-half"></i> Chưa có bản tải</span>
-          </div>
-        </article>
-
-      </div>
+      <div class="modpack-grid" id="home-modpacks"></div>
     </section>
 
   </div><!-- /page-wrapper -->
@@ -251,11 +198,22 @@
           lines.push('  [' + bar + '] ' + chs.length + '/' + total + ' (' + pct + '%)');
           if (last) lines.push('&gt; <i>latest</i>   Ch.' + Site.roman(last.n) + (last.date ? ' · ' + Site.esc(Site.fmtDate(last.date)) : ''));
         }
-        // ✏️ Dòng này sửa tay: việc đang làm khác (modpack, dự án…)
-        lines.push('&gt; <i>modding</i>  modpack — đang chuẩn bị');
+        // Dòng modding lấy từ modpack mới nhất; chưa có modpack nào thì hiện "đang chuẩn bị"
+        var mp0 = Site.sortedModpacks(data)[0];
+        lines.push('&gt; <i>modding</i>  ' + (mp0 ? Site.esc(mp0.title) + (mp0.version ? ' v' + Site.esc(mp0.version) : '') : 'modpack — đang chuẩn bị'));
         lines.push('&gt; <i>status</i>   online<span class="cursor">_</span>');
         document.getElementById('term-body').innerHTML = lines.join('\n');
       })();
+      // Tác giả hoạt động gần đây
+      var au = Site.recentAuthors(data, 6);
+      if (au.length) { document.getElementById('home-authors').innerHTML = Site.authorCards(au); document.getElementById('home-authors-section').hidden = false; }
+      // Modpack mới nhất (thật, từ admin)
+      var mods = Site.sortedModpacks(data).slice(0, 3);
+      if (mods.length) {
+        var mg = document.getElementById('home-modpacks');
+        mg.innerHTML = mods.map(Site.modpackCard).join('');
+        document.getElementById('home-modpacks-section').hidden = false;
+      }
       // Bài viết mới
       var posts = Site.sortedPosts(data).slice(0, 3);
       if (posts.length) {

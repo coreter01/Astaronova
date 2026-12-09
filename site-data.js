@@ -22,8 +22,10 @@
     d.stories = d.stories || [];
     d.posts = d.posts || [];
     d.modpacks = d.modpacks || [];
+    d.characters = d.characters || [];
     d.profiles = (d.profiles && typeof d.profiles === 'object' && !Array.isArray(d.profiles)) ? d.profiles : {};
     d.modpacks.forEach(function (m) { m.tags = m.tags || []; m.downloads = m.downloads || []; });
+    d.characters.forEach(function (c) { c.facts = c.facts || []; });
     d.stories.forEach(function (s) { s.chapters = s.chapters || []; s.tags = s.tags || []; });
     return d;
   }
@@ -186,7 +188,64 @@
     if (!item || !item.authorName) return '';
     return item.author ? '<a class="author-link" href="' + esc(authorUrl(item.author)) + '">' + esc(item.authorName) + '</a>' : esc(item.authorName);
   }
+  function ago(iso) {
+    var s = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
+    if (!(s >= 0)) return fmtDate(iso);
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' phút trước';
+    if (s < 86400) return Math.round(s / 3600) + ' giờ trước';
+    if (s < 30 * 86400) return Math.round(s / 86400) + ' ngày trước';
+    return fmtDate(iso);
+  }
+  // Tác giả hoạt động gần đây: gom chương/bài/modpack theo item.author, xếp theo thời điểm đăng mới nhất
+  function recentAuthors(data, max) {
+    var by = {};
+    function note(id, name, iso, what, href) {
+      if (!id || !iso || isNaN(new Date(iso))) return;
+      var a = by[id] || (by[id] = { id: id, name: name || id, last: '', what: '', href: '', chapters: 0, posts: 0, modpacks: 0, characters: 0, stories: {} });
+      if (what.kind === 'ch') { a.chapters++; a.stories[what.story] = 1; } else if (what.kind === 'post') a.posts++; else if (what.kind === 'char') a.characters++; else a.modpacks++;
+      if (new Date(iso) > new Date(a.last || 0)) { a.last = iso; a.what = what.text; a.href = href; }
+    }
+    data.stories.forEach(function (s) {
+      s.chapters.forEach(function (c) { note(c.author || s.author, c.authorName || s.authorName, c.date, { kind: 'ch', story: s.id, text: s.title + ' — chương ' + roman(c.n) }, chapterUrl(s, c)); });
+    });
+    data.posts.forEach(function (p) { note(p.author, p.authorName, p.date, { kind: 'post', text: 'Bài: ' + p.title }, 'blog.html?p=' + encodeURIComponent(p.slug)); });
+    data.modpacks.forEach(function (m) { note(m.author, m.authorName, m.date, { kind: 'mp', text: 'Modpack: ' + m.title }, modpackUrl(m)); });
+    data.characters.forEach(function (c) { note(c.author, c.authorName, c.date, { kind: 'char', text: 'Nhân vật: ' + c.name }, authorUrl(c.author)); });
+    return Object.keys(by).map(function (k) {
+      var a = by[k], pr = data.profiles[k] || {};
+      a.name = pr.name || a.name; a.avatar = pr.avatar || ''; a.nStories = Object.keys(a.stories).length;
+      a.active = Date.now() - new Date(a.last).getTime() < 7 * 86400000;
+      return a;
+    }).sort(function (x, y) { return new Date(y.last) - new Date(x.last); }).slice(0, max || 6);
+  }
+  // ---- Nhân vật (gacha): hạng thấp -> cao
+  var RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SR', 'SSR'];
+  function rankIdx(r) { return RANKS.indexOf(r); }
+  function characterCard(c, data) {
+    var st = c.story && data ? data.stories.filter(function (s) { return s.id === c.story; })[0] : null;
+    var img = c.image ? '<img src="' + esc(c.image) + '" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">' : '<span class="char-ph"><i class="fa-solid fa-user-ninja"></i></span>';
+    return '<article class="char-card rk-' + esc(c.rank) + '">' +
+      '<div class="char-img">' + img + '<span class="char-rank mono">' + esc(c.rank) + '</span></div>' +
+      '<div class="char-body"><h3 class="char-name">' + esc(c.name) + '</h3>' +
+      (c.title ? '<div class="char-title mono">' + esc(c.title) + '</div>' : '') +
+      (st ? '<a class="char-story mono" href="' + esc(storyUrl(st)) + '">' + esc(st.title) + '</a>' : '') + '</div></article>';
+  }
+  function authorCards(list) {
+    return list.map(function (a) {
+      var ini = esc((a.name || '?').trim().charAt(0).toUpperCase());
+      var stats = [a.nStories ? a.nStories + ' truyện' : '', a.chapters ? a.chapters + ' chương' : '', a.posts ? a.posts + ' bài' : '', a.modpacks ? a.modpacks + ' modpack' : '', a.characters ? a.characters + ' nhân vật' : ''].filter(Boolean).join(' · ');
+      return '<article class="author-card' + (a.active ? ' is-active' : '') + '">' +
+        '<a class="ac-avatar" href="' + esc(authorUrl(a.id)) + '" aria-label="' + esc(a.name) + '">' + (a.avatar ? '<img src="' + esc(a.avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span>' + ini + '</span>') + '</a>' +
+        '<div class="ac-info"><a class="ac-name" href="' + esc(authorUrl(a.id)) + '">' + esc(a.name) + '</a>' +
+        '<div class="ac-status mono"><span class="ac-dot"></span>' + (a.active ? 'Đang hoạt động · ' : '') + esc(ago(a.last)) + '</div>' +
+        '<a class="ac-last" href="' + esc(a.href) + '">' + esc(a.what) + '</a>' +
+        '<div class="ac-stats mono">' + esc(stats) + '</div></div></article>';
+    }).join('');
+  }
+
   window.Site = {
+    recentAuthors: recentAuthors, authorCards: authorCards, ago: ago,
+    RANKS: RANKS, rankIdx: rankIdx, characterCard: characterCard,
     authorUrl: authorUrl, authorLink: authorLink,
     modpackCard: modpackCard, modpackUrl: modpackUrl, sortedModpacks: sortedModpacks, fmtSize: fmtSize, dlHref: dlHref, loaderLabel: function (l) { return LOADERS[l] || ''; },
     esc: esc, load: load, roman: roman, status: status,

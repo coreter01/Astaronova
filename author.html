@@ -80,9 +80,10 @@
       Site.load().then(function (data) {
         var mine = function (x) { return x.author === aid; };
         var stories = data.stories.filter(mine), posts = data.posts.filter(mine), mods = data.modpacks.filter(mine);
+        var chars = data.characters.filter(mine).sort(function (a, b) { return Site.rankIdx(b.rank) - Site.rankIdx(a.rank); });
         var pr = data.profiles[aid] || null;
-        if (!aid || (!pr && !stories.length && !posts.length && !mods.length)) return fail('Không tìm thấy tác giả này.');
-        var any = stories[0] || posts[0] || mods[0];
+        if (!aid || (!pr && !stories.length && !posts.length && !mods.length && !chars.length)) return fail('Không tìm thấy tác giả này.');
+        var any = stories[0] || posts[0] || mods[0] || chars[0];
         var name = (pr && pr.name) || (any && any.authorName) || aid;
         document.title = name + ' — Astaronova.BLOG';
         $('bc-current').textContent = name;
@@ -94,12 +95,13 @@
         $('au-links').innerHTML = ((pr && pr.links) || []).map(function (l) {
           return '<a class="btn-outline small" href="' + Site.esc(l.url) + '" target="_blank" rel="noopener noreferrer nofollow"><i class="fa-solid fa-link"></i> ' + Site.esc(l.label) + '</a>';
         }).join('');
-        $('au-stats').textContent = [stories.length ? stories.length + ' truyện' : '', posts.length ? posts.length + ' bài viết' : '', mods.length ? mods.length + ' modpack' : ''].filter(Boolean).join(' · ');
+        $('au-stats').textContent = [stories.length ? stories.length + ' truyện' : '', posts.length ? posts.length + ' bài viết' : '', mods.length ? mods.length + ' modpack' : '', chars.length ? chars.length + ' nhân vật' : ''].filter(Boolean).join(' · ');
         var html = '';
         function section(icon, title, inner) { return inner ? '<section class="chapter-list-wrap"><div class="section-divider"><div class="icon-box"><i class="fa-solid ' + icon + '"></i><h2 class="section-title">' + title + '</h2></div></div>' + inner + '</section>' : ''; }
         html += section('fa-book', 'TRUYỆN <span>CỦA TÁC GIẢ</span>', stories.length ? '<div class="stories-grid full">' + stories.map(function (s) { return Site.storyCard(s, data); }).join('') + '</div>' : '');
         html += section('fa-pen-nib', 'BÀI <span>VIẾT</span>', posts.length ? '<div class="post-grid">' + posts.map(function (p) { return Site.postCard(p, data); }).join('') + '</div>' : '');
         html += section('fa-cubes', 'MOD<span>PACK</span>', mods.length ? '<div class="modpack-list">' + mods.map(Site.modpackCard).join('') + '</div>' : '');
+        html += section('fa-user-ninja', 'NHÂN <span>VẬT</span>', chars.length ? '<div class="char-grid">' + chars.map(function (c) { return Site.characterCard(c, data); }).join('') + '</div>' : '');
         $('au-lists').innerHTML = html;
         $('au-hero').hidden = false; $('au-state').hidden = true;
       }).catch(function (e) { fail('Không tải được dữ liệu: ' + e.message); });

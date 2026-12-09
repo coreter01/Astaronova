@@ -7,7 +7,8 @@ const ID_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const RESERVED_IDS = ['posts'];
 const CH_PATH = /^content\/([a-z0-9][a-z0-9-]{0,59})\/(\d{3})\.md$/;
 const POST_PATH = /^content\/posts\/([a-z0-9][a-z0-9-]{0,59})\.md$/;
-const KNOWN_KEYS = ['tags', 'tagGroups', 'stories', 'posts', 'modpacks', 'profiles'];
+const KNOWN_KEYS = ['tags', 'tagGroups', 'stories', 'posts', 'modpacks', 'profiles', 'characters'];
+const RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SR', 'SSR'];       // hạng nhân vật gacha, thấp -> cao
 const UP_IMG = /^\/uploads\/[a-z0-9][a-z0-9-]{0,59}\/[A-Za-z0-9._-]{1,100}$/;      // ảnh tải lên máy chủ riêng
 const DL_FILE = /^downloads\/([a-z0-9][a-z0-9-]{0,59})\/([A-Za-z0-9][A-Za-z0-9._-]{0,99})$/;
 const DL_EXT = /\.(zip|mrpack|jar|7z|rar)$/i;
@@ -132,7 +133,35 @@ export function validate(me, oldD, newD, files, opts) {
     const old = oMods.get(m.id);
     if (old) setAuthor(m, old); else { m.author = me.id; m.authorName = me.name; }
   });
+  // ---- nhân vật gacha: characters = [{ id, name, rank, title, story, image, quote, facts[], author, authorName, date }]
+  if (oldD.characters === undefined) oldD.characters = [];
+  if (newD.characters === undefined) newD.characters = [];
+  if (!Array.isArray(newD.characters) || !Array.isArray(oldD.characters)) throw bad('"characters" phải là mảng.');
+  if (newD.characters.length > 500) throw bad('Tối đa 500 nhân vật.');
+  const oChars = new Map(oldD.characters.map(c => [c.id, c]));
+  const seenC = new Set();
+  newD.characters.forEach(c => {
+    if (!c || !isStr(c.id, 60) || !ID_RE.test(c.id)) throw bad('Mã nhân vật không hợp lệ (chữ thường không dấu, số, gạch ngang).');
+    if (seenC.has(c.id)) throw bad('Trùng mã nhân vật "' + c.id + '".'); seenC.add(c.id);
+    if (!isStr(c.name, 80) || !c.name.trim()) throw bad('Nhân vật cần có tên (≤80 ký tự).');
+    if (!RANKS.includes(c.rank)) throw bad('Hạng nhân vật phải là một trong: ' + RANKS.join(', ') + '.');
+    if (c.title != null && !isStr(c.title, 80)) throw bad('Danh hiệu nhân vật tối đa 80 ký tự.');
+    if (c.quote != null && !isStr(c.quote, 300)) throw bad('Câu thoại tối đa 300 ký tự.');
+    if (c.story != null && c.story !== '' && !(isStr(c.story, 60) && ID_RE.test(c.story))) throw bad('Mã truyện của nhân vật không hợp lệ.');
+    if (c.image && !okImg(c.image, opts)) throw bad('Ảnh nhân vật phải là link https://' + (opts.uploads ? ' (hoặc ảnh đã tải lên).' : '.'));
+    if (c.facts != null && (!Array.isArray(c.facts) || c.facts.length > 8 || c.facts.some(x => !isStr(x, 240) || !x.trim()))) throw bad('Fact nhân vật: tối đa 8 dòng, mỗi dòng ≤240 ký tự.');
+    const old = oChars.get(c.id);
+    if (old) setAuthor(c, old); else { c.author = me.id; c.authorName = me.name; }
+  });
+  // SSR: mỗi tác giả chỉ được 1 SSR trên mỗi 10 nhân vật của chính mình (chỉ chặn khi số SSR tăng lên)
+  const tally = (list) => { const m = {}; list.forEach(c => { const a = (m[c.author] = m[c.author] || { n: 0, ssr: 0 }); a.n++; if (c.rank === 'SSR') a.ssr++; }); return m; };
+  const nTally = tally(newD.characters), oTally = tally(oldD.characters);
+  Object.keys(nTally).forEach(a => {
+    const q = nTally[a], before = (oTally[a] || { ssr: 0 }).ssr;
+    if (q.ssr > before && q.ssr > Math.floor(q.n / 10)) throw bad('Hạng SSR giới hạn 1 nhân vật cho mỗi 10 nhân vật của cùng tác giả (hiện ' + q.n + ' nhân vật, ' + q.ssr + ' SSR). Thêm nhân vật khác hoặc hạ bớt một SSR.');
+  });
   const nMods = new Map(newD.modpacks.map(m => [m.id, m]));
+  const nChars = new Map(newD.characters.map(c => [c.id, c]));
   const nStories = new Map(newD.stories.map(s => [s.id, s]));
   const nPosts = new Map(newD.posts.map(p => [p.slug, p]));
   const canTouch = (item) => owner || (item && item.author === me.id);
@@ -141,6 +170,7 @@ export function validate(me, oldD, newD, files, opts) {
   oldD.stories.forEach(o => { if (!canTouch(o) && !same(o, nStories.get(o.id))) throw deny('Không được sửa/xóa truyện của người khác ("' + o.title + '").'); });
   oldD.posts.forEach(o => { if (!canTouch(o) && !same(o, nPosts.get(o.slug))) throw deny('Không được sửa/xóa bài của người khác ("' + o.title + '").'); });
   oldD.modpacks.forEach(o => { if (!canTouch(o) && !same(o, nMods.get(o.id))) throw deny('Không được sửa/xóa modpack của người khác ("' + o.title + '").'); });
+  oldD.characters.forEach(o => { if (!canTouch(o) && !same(o, nChars.get(o.id))) throw deny('Không được sửa/xóa nhân vật của người khác ("' + o.name + '").'); });
 
   if (!owner) {
     Object.keys(oldD).concat(Object.keys(newD)).forEach(k => {

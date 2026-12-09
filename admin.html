@@ -74,6 +74,7 @@
           <a class="side-link" href="#post" data-view="post"><i class="fa-solid fa-feather-pointed"></i> Đăng bài viết</a>
           <a class="side-link" href="#story" data-view="story"><i class="fa-solid fa-plus"></i> Truyện mới</a>
           <a class="side-link" href="#modpack" data-view="modpack"><i class="fa-solid fa-cubes"></i> Đăng modpack</a>
+          <a class="side-link" href="#character" data-view="character"><i class="fa-solid fa-user-ninja"></i> Nhân vật (gacha)</a>
           <a class="side-link" href="#profile" data-view="profile"><i class="fa-solid fa-id-card"></i> Hồ sơ của tôi</a>
           <a class="side-link server-only" hidden href="#modcm" data-view="modcm"><i class="fa-regular fa-comments"></i> Bình luận</a>
           <a class="side-link" href="#mine" data-view="mine"><i class="fa-solid fa-pen-to-square"></i> Bài của tôi</a>
@@ -223,6 +224,44 @@
           </div>
         </section>
 
+        <section class="panel view" id="view-character" hidden>
+          <div class="panel-head"><span class="label"><i class="fa-solid fa-user-ninja"></i>&nbsp; NHÂN VẬT (GACHA)</span></div>
+          <div class="editing-bar" id="ch-editing" hidden><span></span> <button type="button" class="btn-outline small" data-cancel="character">Hủy sửa</button></div>
+          <p class="dim-text">Nhân vật được nạp ở đây sẽ nằm trong vòng quay gacha ở trang chủ và hiện ở trang tác giả. Hạng đi từ F (thấp) đến SSR (cao nhất).</p>
+          <p class="slot-note" id="ch-slots"></p>
+          <div class="field-row">
+            <label class="field grow"><span>Tên nhân vật</span><input id="ch-name" type="text" maxlength="80" autocomplete="off"></label>
+            <label class="field grow"><span>Mã (id, tự tạo từ tên)</span><input id="ch-id" type="text" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <div class="field-row">
+            <label class="field narrow"><span>Hạng</span><select id="ch-rank">
+              <option value="F">F — Vô danh</option><option value="E">E — Phổ thông</option><option value="D">D — Quen mặt</option><option value="C">C — Đáng nhớ</option><option value="B">B — Nổi bật</option><option value="A">A — Xuất sắc</option><option value="S">S — Đỉnh cao</option><option value="SR">SR — Siêu hiếm</option><option value="SSR">SSR — Huyền thoại</option>
+            </select></label>
+            <label class="field grow"><span>Danh hiệu / biệt danh (không bắt buộc)</span><input id="ch-title" type="text" maxlength="80" autocomplete="off"></label>
+          </div>
+          <label class="field"><span>Truyện liên quan (không bắt buộc, để nút "Xem truyện" trên thẻ gacha dẫn tới)</span><select id="ch-story"></select></label>
+          <div class="field-row">
+            <label class="field grow"><span>Ảnh nhân vật (link https hoặc tải lên)</span><input id="ch-image" type="text" placeholder="https://…" autocomplete="off">
+              <span class="server-only" hidden><label class="btn-outline small file-btn"><input type="file" id="ch-imgfile" accept="image/png,image/jpeg,image/gif,image/webp"> <i class="fa-solid fa-upload"></i> Tải ảnh lên</label></span></label>
+            <label class="field grow"><span>Câu thoại đặc trưng (≤ 300 ký tự)</span><input id="ch-quote" type="text" maxlength="300" autocomplete="off"></label>
+          </div>
+          <label class="field"><span>Fact về nhân vật (mỗi dòng 1 fact, tối đa 8 dòng, mỗi dòng ≤ 240 ký tự)</span><textarea id="ch-facts" rows="6"></textarea></label>
+          <div class="btn-row"><button type="button" class="btn-red" id="ch-publish"><i class="fa-solid fa-paper-plane"></i> Đăng nhân vật</button></div>
+
+          <h3 class="mine-h">Nhân vật của tôi</h3>
+          <div class="btn-row tools-row"><button type="button" class="btn-outline small danger" id="ch-delall"><i class="fa-solid fa-trash"></i> Xóa tất cả nhân vật của tôi</button></div>
+          <div id="ch-list"></div>
+
+          <h3 class="mine-h">Nạp nhiều nhân vật từ file</h3>
+          <p class="dim-text">File .md hoặc .txt: mỗi nhân vật mở đầu bằng dòng <code>## Tên nhân vật</code>, tiếp theo là các dòng <code>Hạng: A</code>, <code>Danh hiệu: …</code>, <code>Truyện: mã-truyện</code>, <code>Ảnh: https://…</code>, <code>Thoại: …</code>; dòng nào bắt đầu bằng <code>- </code> là một fact. File .json: mảng các đối tượng có trường name, rank, title, story, image, quote, facts.</p>
+          <div class="btn-row tools-row"><label class="btn-outline small file-btn"><input type="file" id="ch-file" accept=".md,.txt,.json,text/plain,application/json"> <i class="fa-solid fa-file-import"></i> Chọn file nhân vật</label></div>
+          <div id="ch-imp" hidden>
+            <div id="ch-imp-rows"></div>
+            <label class="field narrow"><span>Nếu mã đã có</span><select id="ch-imp-conf"><option value="skip">Bỏ qua</option><option value="over">Ghi đè</option></select></label>
+            <div class="btn-row"><button type="button" class="btn-red" id="ch-imp-go"><i class="fa-solid fa-file-import"></i> Nạp các nhân vật đã chọn</button><button type="button" class="btn-outline" id="ch-imp-clear">Hủy</button></div>
+          </div>
+        </section>
+
         <section class="panel view" id="view-profile" hidden>
           <div class="panel-head"><span class="label"><i class="fa-solid fa-id-card"></i>&nbsp; HỒ SƠ TÁC GIẢ</span></div>
           <p class="dim-text">Hiện ở trang riêng của bạn (<a id="pf-view" href="#" target="_blank" rel="noopener">xem trang của tôi</a>); tên bạn ở dưới mỗi truyện/bài/modpack sẽ bấm vào được.</p>
@@ -295,7 +334,7 @@
     var key = '', me = null, data = null, baseSha = '', serverMode = false;
     function publishNote() { return serverMode ? 'Đã hiện trên web.' : 'GitHub Pages cần ~1–2 phút để cập nhật.'; }
     var pendingTags = [], selTags = new Set();
-    var editing = { chapter: null, post: null, story: null, modpack: null };
+    var editing = { chapter: null, post: null, story: null, modpack: null, character: null };
     var mDownloads = [];
 
     var KEY_KEY = 'ao_key', DRAFT_KEY = 'ao_drafts';
@@ -345,7 +384,7 @@
     async function refresh() {
       var j = await api('/content');
       data = j.data; baseSha = j.sha; me = j.me; serverMode = !!j.server;
-      data.modpacks = data.modpacks || []; data.profiles = data.profiles || {};
+      data.modpacks = data.modpacks || []; data.characters = data.characters || []; data.profiles = data.profiles || {};
     }
 
     // Lấy dữ liệu MỚI NHẤT -> áp thay đổi -> gửi. Nếu có người vừa đăng (409) thì làm lại.
@@ -406,14 +445,14 @@
     function logout() {
       key = ''; me = null; data = null; $('cfg-key').value = '';
       lsDel(localStorage, KEY_KEY); lsDel(sessionStorage, KEY_KEY);
-      ['chapter', 'post', 'story', 'modpack'].forEach(cancelEdit);
+      ['chapter', 'post', 'story', 'modpack', 'character'].forEach(cancelEdit);
       showApp(false); $('cfg-warn').hidden = true;
     }
 
     // ------------------------------------------------------------------
     // Điều hướng (mỗi mục là 1 "trang" riêng: admin.html#chapter ...)
     // ------------------------------------------------------------------
-    var VIEWS = ['chapter', 'bulk', 'profile', 'modcm', 'post', 'story', 'modpack', 'mine', 'authors'];
+    var VIEWS = ['chapter', 'bulk', 'profile', 'modcm', 'post', 'story', 'modpack', 'character', 'mine', 'authors'];
     function route() {
       if (!me) return;
       var v = (location.hash || '').slice(1);
@@ -425,6 +464,7 @@
       if (v === 'profile') loadProfileForm();
       if (v === 'modcm') loadModComments();
       if (v === 'mine') renderMine();
+      if (v === 'character') renderCharView();
       if (v === 'authors') renderAuthors();
     }
     function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
@@ -487,7 +527,7 @@
     // Chế độ SỬA (dùng lại đúng form đăng)
     // ------------------------------------------------------------------
     function setEditBar(kind, text) {
-      var bar = $({ chapter: 'c-editing', post: 'p-editing', story: 's-editing', modpack: 'm-editing' }[kind]);
+      var bar = $({ chapter: 'c-editing', post: 'p-editing', story: 's-editing', modpack: 'm-editing', character: 'ch-editing' }[kind]);
       bar.hidden = !text; bar.querySelector('span').textContent = text || '';
     }
     function cancelEdit(kind) {
@@ -501,6 +541,8 @@
         ['p-title', 'p-slug', 'p-tags', 'p-summary', 'p-body'].forEach(function (id) { $(id).value = ''; }); slugTouched = false; loadDrafts(); updateStats('p-body', 'p-stats');
       } else if (kind === 'modpack') {
         resetModpackForm();
+      } else if (kind === 'character') {
+        resetCharForm();
       } else {
         $('s-id').disabled = false; $('s-publish').innerHTML = '<i class="fa-solid fa-plus"></i> Tạo truyện';
         ['s-title', 's-id', 's-synopsis', 's-cover', 's-total'].forEach(function (id) { $(id).value = ''; }); $('s-status').value = 'ongoing';
@@ -516,7 +558,7 @@
       try {
         log('Đang tải chương ' + n + '…');
         var text = await api('/file?path=' + encodeURIComponent(c.file), null, true);
-        ['chapter', 'post', 'story', 'modpack'].forEach(function (k) { if (k !== 'chapter') cancelEdit(k); });
+        ['chapter', 'post', 'story', 'modpack', 'character'].forEach(function (k) { if (k !== 'chapter') cancelEdit(k); });
         editing.chapter = { sid: sid, n: n };
         fillStories(); $('c-story').value = sid; $('c-n').value = n;
         $('c-story').disabled = true; $('c-n').disabled = true;
@@ -533,7 +575,7 @@
       try {
         log('Đang tải bài…');
         var text = await api('/file?path=' + encodeURIComponent('content/posts/' + slug + '.md'), null, true);
-        ['chapter', 'post', 'story', 'modpack'].forEach(function (k) { if (k !== 'post') cancelEdit(k); });
+        ['chapter', 'post', 'story', 'modpack', 'character'].forEach(function (k) { if (k !== 'post') cancelEdit(k); });
         editing.post = slug;
         $('p-title').value = p.title; $('p-slug').value = slug; $('p-slug').disabled = true;
         $('p-tags').value = (p.tags || []).join(', '); $('p-summary').value = p.summary || '';
@@ -547,7 +589,7 @@
     function editStory(id) {
       var s = data.stories.filter(function (x) { return x.id === id; })[0];
       if (!s || !canEdit(s)) return log('Không thể sửa truyện này.', 'err');
-      ['chapter', 'post', 'story', 'modpack'].forEach(function (k) { if (k !== 'story') cancelEdit(k); });
+      ['chapter', 'post', 'story', 'modpack', 'character'].forEach(function (k) { if (k !== 'story') cancelEdit(k); });
       editing.story = id; selTags = new Set(s.tags); pendingTags = [];
       $('s-title').value = s.title; $('s-id').value = s.id; $('s-id').disabled = true;
       $('s-synopsis').value = s.synopsis || ''; $('s-cover').value = s.cover || '';
@@ -739,6 +781,7 @@
           '<button type="button" class="btn-outline small" data-act="edit-mp" data-id="' + esc(m.id) + '">Sửa</button>' +
           '<button type="button" class="btn-outline small danger" data-act="del-mp" data-id="' + esc(m.id) + '">Xóa</button></div></div></div>';
       }).join('') : '<p class="dim-text">Chưa có modpack nào.</p>';
+      html += '<h3 class="mine-h">Nhân vật</h3>' + charRows((data.characters || []).filter(canEdit));
       html += '<h3 class="mine-h">Bài viết</h3>';
       html += posts.length ? posts.map(function (p) {
         return '<div class="mine-item"><div class="mine-row"><div class="mine-title"><b>' + esc(p.title) + '</b>' + by(p) +
@@ -767,6 +810,13 @@
         label = 'modpack "' + mp.title + '"';
         build = function (d) { d.modpacks = (d.modpacks || []).filter(function (x) { return x.id !== id; }); return { files: files }; };
         msg = 'Xóa modpack: ' + mp.title;
+      } else if (kind === 'char') {
+        var chr = (data.characters || []).filter(function (x) { return x.id === id; })[0];
+        if (!chr) return;
+        if (!confirm('Xóa nhân vật "' + chr.name + '" (' + chr.rank + ')? Không hoàn tác từ đây.')) return;
+        label = 'nhân vật "' + chr.name + '"';
+        build = function (d) { d.characters = (d.characters || []).filter(function (x) { return x.id !== id; }); return { files: files }; };
+        msg = 'Xóa nhân vật: ' + chr.name;
       } else if (kind === 'post') {
         var p = data.posts.filter(function (x) { return x.slug === id; })[0];
         if (!p) return;
@@ -787,8 +837,8 @@
         log('Đang xóa ' + label + '…');
         await publish(build, msg);
         log('Đã xóa ' + label + '.', 'ok');
-        ['chapter', 'post', 'story', 'modpack'].forEach(cancelEdit);
-        fillStories(); renderMine();
+        ['chapter', 'post', 'story', 'modpack', 'character'].forEach(cancelEdit);
+        fillStories(); renderMine(); if (!$('view-character').hidden) renderCharView();
       } catch (e) { log('Xóa thất bại: ' + friendly(e), 'err'); }
     }
 
@@ -1009,6 +1059,205 @@
     bindCoverUpload('s-coverfile', 's-cover'); bindCoverUpload('m-coverfile', 'm-cover');
 
     // ------------------------------------------------------------------
+    // NHÂN VẬT (GACHA)
+    // ------------------------------------------------------------------
+    var RANK_NAMES = { F: 'Vô danh', E: 'Phổ thông', D: 'Quen mặt', C: 'Đáng nhớ', B: 'Nổi bật', A: 'Xuất sắc', S: 'Đỉnh cao', SR: 'Siêu hiếm', SSR: 'Huyền thoại' };
+    var chIdTouched = false, chImp = [];
+    function charsOf(aid) { return (data.characters || []).filter(function (c) { return c.author === aid; }); }
+    function ssrState(aid, extra) {
+      var l = charsOf(aid), total = l.length + (extra || 0);
+      var ssr = l.filter(function (c) { return c.rank === 'SSR'; }).length;
+      return { total: total, ssr: ssr, allowed: Math.floor(total / 10) };
+    }
+    // Có chọn được SSR cho nhân vật đang soạn không (luật: 1 SSR cho mỗi 10 nhân vật của cùng tác giả)
+    function canPickSsr() {
+      var cur = editing.character && (data.characters || []).filter(function (c) { return c.id === editing.character; })[0];
+      if (cur && cur.rank === 'SSR') return true;
+      var st = ssrState(cur ? cur.author : me.id, cur ? 0 : 1);
+      return st.allowed >= st.ssr + 1;
+    }
+    function paintSlots() {
+      var st = ssrState(me.id, 0), free = st.allowed - st.ssr;
+      $('ch-slots').textContent = 'Bạn có ' + st.total + ' nhân vật · SSR đã dùng ' + st.ssr + '/' + st.allowed + ' (cứ 10 nhân vật được 1 SSR) · ' +
+        (free > 0 ? 'còn ' + free + ' slot SSR.' : 'cần tổng ít nhất ' + ((st.ssr + 1) * 10) + ' nhân vật (kể cả nhân vật SSR đó) để mở slot SSR tiếp theo.');
+      var opt = $('ch-rank').querySelector('option[value="SSR"]'); opt.disabled = !canPickSsr();
+      if (opt.disabled && $('ch-rank').value === 'SSR') $('ch-rank').value = 'F';
+    }
+    function fillStoryOptions() {
+      var cur = $('ch-story').value;
+      $('ch-story').innerHTML = '<option value="">— Không gắn truyện —</option>' + data.stories.map(function (st) { return '<option value="' + esc(st.id) + '">' + esc(st.title) + '</option>'; }).join('');
+      $('ch-story').value = cur; if (!$('ch-story').value) $('ch-story').selectedIndex = 0;
+    }
+    function charRows(list) {
+      if (!list.length) return '<p class="dim-text">Chưa có nhân vật nào.</p>';
+      var rank = function (r) { return Site.RANKS.indexOf(r); };
+      return list.slice().sort(function (a, b) { return rank(b.rank) - rank(a.rank); }).map(function (c) {
+        return '<div class="mine-item"><div class="mine-row"><div class="mine-title"><b>' + esc(c.name) + '</b> <span class="who-tag mono">' + esc(c.rank) + '</span>' +
+          (isOwner() && c.authorName ? ' <span class="who-tag mono">' + esc(c.authorName) + '</span>' : '') +
+          '<span class="mono dim-text"> · ' + (c.facts || []).length + ' fact' + (c.title ? ' · ' + esc(c.title) : '') + '</span></div>' +
+          '<div class="mine-btns"><button type="button" class="btn-outline small" data-act="edit-char" data-id="' + esc(c.id) + '">Sửa</button>' +
+          '<button type="button" class="btn-outline small danger" data-act="del-char" data-id="' + esc(c.id) + '">Xóa</button></div></div></div>';
+      }).join('');
+    }
+    function renderCharView() {
+      fillStoryOptions(); paintSlots();
+      var mine = (data.characters || []).filter(canEdit);
+      $('ch-list').innerHTML = charRows(mine);
+      $('ch-delall').hidden = !charsOf(me.id).length;
+    }
+    function resetCharForm() {
+      editing.character = null; setEditBar('character', '');
+      ['ch-name', 'ch-id', 'ch-title', 'ch-image', 'ch-quote', 'ch-facts'].forEach(function (id) { $(id).value = ''; });
+      $('ch-id').disabled = false; $('ch-rank').value = 'F'; chIdTouched = false;
+      if ($('ch-story').options.length) $('ch-story').selectedIndex = 0;
+      $('ch-publish').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Đăng nhân vật';
+      if (data) paintSlots();
+    }
+    function applyCharFields(c, f) {
+      c.name = f.name; c.rank = f.rank;
+      ['title', 'story', 'image', 'quote'].forEach(function (k) { if (f[k]) c[k] = f[k]; else delete c[k]; });
+      if (f.facts && f.facts.length) c.facts = f.facts; else delete c.facts;
+    }
+    function okImgUrl(u) { return !u || /^https:\/\//i.test(u) || (serverMode && /^\/uploads\/[A-Za-z0-9\/._-]+$/.test(u)); }
+    function editChar(id) {
+      var c = (data.characters || []).filter(function (x) { return x.id === id; })[0];
+      if (!c || !canEdit(c)) return log('Không thể sửa nhân vật này.', 'err');
+      ['chapter', 'post', 'story', 'modpack'].forEach(cancelEdit);
+      resetCharForm(); fillStoryOptions(); editing.character = id;
+      $('ch-name').value = c.name; $('ch-id').value = c.id; $('ch-id').disabled = true;
+      $('ch-rank').value = c.rank; $('ch-title').value = c.title || ''; $('ch-story').value = c.story || ''; if (!$('ch-story').value) $('ch-story').selectedIndex = 0;
+      $('ch-image').value = c.image || ''; $('ch-quote').value = c.quote || ''; $('ch-facts').value = (c.facts || []).join('\n');
+      $('ch-publish').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu chỉnh sửa';
+      setEditBar('character', 'Đang sửa nhân vật: ' + c.name); paintSlots(); go('character');
+    }
+    async function publishChar() {
+      var edit = editing.character, name = $('ch-name').value.trim();
+      var id = edit || slugify($('ch-id').value || name);
+      if (!name) return log('Chưa nhập tên nhân vật.', 'err');
+      if (!id) return log('Không tạo được mã nhân vật — hãy nhập thủ công.', 'err');
+      if (!edit && data.characters.some(function (x) { return x.id === id; })) return log('Mã nhân vật "' + id + '" đã tồn tại.', 'err');
+      var rank = $('ch-rank').value;
+      if (rank === 'SSR' && !canPickSsr()) return log('Chưa đủ slot SSR (cứ 10 nhân vật được 1 SSR).', 'err');
+      var image = $('ch-image').value.trim();
+      if (!okImgUrl(image)) return log('Ảnh phải là link https:// hoặc ảnh đã tải lên.', 'err');
+      var facts = $('ch-facts').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      if (facts.length > 8) return log('Tối đa 8 fact (đang có ' + facts.length + ').', 'err');
+      var f = { name: name, rank: rank, title: $('ch-title').value.trim(), story: $('ch-story').value, image: image, quote: $('ch-quote').value.trim(), facts: facts };
+      var btn = $('ch-publish'); btn.disabled = true;
+      log((edit ? 'Đang lưu nhân vật "' : 'Đang đăng nhân vật "') + name + '"…');
+      try {
+        await publish(function (d) {
+          d.characters = d.characters || [];
+          var c = d.characters.filter(function (x) { return x.id === id; })[0];
+          if (edit) { if (!c) throw new Error('Nhân vật không còn trên web.'); }
+          else { if (c) throw new Error('Mã nhân vật "' + id + '" đã tồn tại.'); c = { id: id, date: new Date().toISOString() }; d.characters.push(c); }
+          applyCharFields(c, f);
+          return { files: [] };
+        }, (edit ? 'Sửa nhân vật: ' : 'Đăng nhân vật: ') + name);
+        log((edit ? 'Đã lưu nhân vật "' : 'Đã đăng nhân vật "') + name + '". ' + publishNote() + ' Nhân vật đã vào vòng quay gacha.', 'ok');
+        resetCharForm(); renderCharView();
+      } catch (e) { log('Thất bại: ' + friendly(e), 'err'); }
+      finally { btn.disabled = false; }
+    }
+    $('ch-publish').addEventListener('click', publishChar);
+    $('ch-name').addEventListener('input', function () { if (!chIdTouched && !editing.character) $('ch-id').value = slugify($('ch-name').value); });
+    $('ch-id').addEventListener('input', function () { chIdTouched = true; });
+    bindCoverUpload('ch-imgfile', 'ch-image');
+    $('ch-list').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-act]'); if (!b) return;
+      var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
+      if (act === 'edit-char') editChar(id); else if (act === 'del-char') doDelete('char', id);
+    });
+    $('ch-delall').addEventListener('click', async function () {
+      var mine = charsOf(me.id); if (!mine.length) return;
+      if (!confirm('Xóa TẤT CẢ ' + mine.length + ' nhân vật của bạn? Không hoàn tác từ đây.')) return;
+      try {
+        log('Đang xóa ' + mine.length + ' nhân vật…');
+        await publish(function (d) { d.characters = (d.characters || []).filter(function (x) { return x.author !== me.id; }); return { files: [] }; }, 'Xóa toàn bộ nhân vật của ' + me.name);
+        log('Đã xóa ' + mine.length + ' nhân vật.', 'ok'); cancelEdit('character'); renderCharView();
+      } catch (e) { log('Xóa thất bại: ' + friendly(e), 'err'); }
+    });
+
+    // ---- Nạp nhân vật từ file (.md/.txt/.json)
+    var CH_KEYS = { 'hạng': 'rank', 'hang': 'rank', 'rank': 'rank', 'danh hiệu': 'title', 'danh hieu': 'title', 'title': 'title', 'truyện': 'story', 'truyen': 'story', 'story': 'story',
+      'ảnh': 'image', 'anh': 'image', 'image': 'image', 'thoại': 'quote', 'thoai': 'quote', 'quote': 'quote', 'mã': 'id', 'ma': 'id', 'id': 'id' };
+    function parseCharText(text) {
+      var out = [], cur = null;
+      String(text).replace(/\r/g, '').split('\n').forEach(function (line) {
+        var m = /^##\s+(.+?)\s*$/.exec(line);
+        if (m) { cur = { name: m[1], facts: [] }; out.push(cur); return; }
+        if (!cur) return;
+        var f = /^\s*[-*]\s+(.+?)\s*$/.exec(line);
+        if (f) { cur.facts.push(f[1]); return; }
+        var kv = /^\s*([^:：]{1,20})[:：]\s*(.+?)\s*$/.exec(line);
+        if (kv) { var k = CH_KEYS[kv[1].trim().toLowerCase()]; if (k) cur[k] = kv[2]; }
+      });
+      return out;
+    }
+    function normImport(o) {
+      var it = { name: String(o.name || '').trim(), rank: String(o.rank || 'F').trim().toUpperCase(), title: String(o.title || '').trim(),
+        story: String(o.story || '').trim(), image: String(o.image || '').trim(), quote: String(o.quote || '').trim(),
+        facts: (Array.isArray(o.facts) ? o.facts : []).map(function (x) { return String(x).trim(); }).filter(Boolean) };
+      it.id = slugify(o.id || it.name); it.note = '';
+      if (!it.name || it.name.length > 80) it.err = 'thiếu tên hoặc tên quá dài';
+      else if (!it.id) it.err = 'không tạo được mã';
+      else if (Site.RANKS.indexOf(it.rank) < 0) it.err = 'hạng "' + it.rank + '" không hợp lệ';
+      else if (it.facts.length > 8) it.err = 'quá 8 fact';
+      else if (it.facts.some(function (x) { return x.length > 240; })) it.err = 'có fact dài quá 240 ký tự';
+      else if (it.title.length > 80 || it.quote.length > 300) it.err = 'danh hiệu/câu thoại quá dài';
+      else if (!okImgUrl(it.image)) it.err = 'ảnh phải là link https://';
+      if (!it.err && it.story && !data.stories.some(function (s) { return s.id === it.story; })) { it.note = 'truyện "' + it.story + '" không có, bỏ qua trường này'; it.story = ''; }
+      if (!it.err && data.characters.some(function (c) { return c.id === it.id; })) it.note = (it.note ? it.note + '; ' : '') + 'mã đã có';
+      it.sel = !it.err;
+      return it;
+    }
+    function renderImport() {
+      $('ch-imp').hidden = !chImp.length;
+      $('ch-imp-rows').innerHTML = chImp.map(function (it, i) {
+        return '<label class="mine-item" style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer"><input type="checkbox" data-ci="' + i + '"' + (it.sel ? ' checked' : '') + (it.err ? ' disabled' : '') + '>' +
+          '<span><b>' + esc(it.name || '(không tên)') + '</b> <span class="who-tag mono">' + esc(it.rank) + '</span>' +
+          '<span class="mono dim-text"> · ' + it.facts.length + ' fact · mã ' + esc(it.id || '?') + '</span>' +
+          (it.err ? '<br><span class="mono" style="color:#f87171">Lỗi: ' + esc(it.err) + '</span>' : '') +
+          (it.note ? '<br><span class="mono dim-text">' + esc(it.note) + '</span>' : '') + '</span></label>';
+      }).join('');
+    }
+    $('ch-file').addEventListener('change', async function (e) {
+      var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      if (f.size > 1024 * 1024) return log('File quá lớn (tối đa 1MB).', 'err');
+      try {
+        var text = await f.text(), list;
+        if (/\.json$/i.test(f.name)) { var j = JSON.parse(text); list = Array.isArray(j) ? j : (j && Array.isArray(j.characters) ? j.characters : null); if (!list) throw new Error('File .json cần là mảng nhân vật.'); }
+        else list = parseCharText(text);
+        if (!list.length) return log('Không thấy nhân vật nào trong file (mỗi nhân vật mở đầu bằng dòng "## Tên").', 'err');
+        chImp = list.slice(0, 100).map(normImport); renderImport();
+        log('Đọc được ' + chImp.length + ' nhân vật từ "' + f.name + '". Tick chọn rồi bấm "Nạp".', 'ok');
+      } catch (err) { log('Không đọc được file: ' + friendly(err), 'err'); }
+    });
+    $('ch-imp-rows').addEventListener('change', function (e) { var i = e.target.getAttribute('data-ci'); if (i != null) chImp[i].sel = e.target.checked; });
+    $('ch-imp-clear').addEventListener('click', function () { chImp = []; renderImport(); });
+    $('ch-imp-go').addEventListener('click', async function () {
+      var sel = chImp.filter(function (it) { return it.sel && !it.err; });
+      if (!sel.length) return log('Chưa chọn nhân vật nào.', 'err');
+      var over = $('ch-imp-conf').value === 'over', btn = $('ch-imp-go'); btn.disabled = true;
+      log('Đang nạp ' + sel.length + ' nhân vật…');
+      try {
+        var res = await publish(function (d) {
+          d.characters = d.characters || []; var st = { added: 0, updated: 0, skipped: 0 };
+          sel.forEach(function (it) {
+            var c = d.characters.filter(function (x) { return x.id === it.id; })[0];
+            if (c) { if (!over || !canEdit(c)) { st.skipped++; return; } st.updated++; }
+            else { c = { id: it.id, date: new Date().toISOString() }; d.characters.push(c); st.added++; }
+            applyCharFields(c, it);
+          });
+          return { files: [], st: st };
+        }, 'Nạp nhân vật từ file: ' + sel.length);
+        log('Xong: thêm ' + res.st.added + ', ghi đè ' + res.st.updated + ', bỏ qua ' + res.st.skipped + '. ' + publishNote(), 'ok');
+        chImp = []; renderImport(); renderCharView();
+      } catch (e) { log('Nạp thất bại: ' + friendly(e), 'err'); }
+      finally { btn.disabled = false; }
+    });
+
+    // ------------------------------------------------------------------
     // MODPACK
     // ------------------------------------------------------------------
     function fmtSize(n) { return Site.fmtSize(n) || ''; }
@@ -1060,7 +1309,7 @@
     function editModpack(id) {
       var m = data.modpacks.filter(function (x) { return x.id === id; })[0];
       if (!m || !canEdit(m)) return log('Không thể sửa modpack này.', 'err');
-      ['chapter', 'post', 'story'].forEach(cancelEdit);
+      ['chapter', 'post', 'story', 'character'].forEach(cancelEdit);
       resetModpackForm(); editing.modpack = id;
       $('m-title').value = m.title; $('m-id').value = m.id; $('m-id').disabled = true;
       $('m-version').value = m.version || ''; $('m-mc').value = m.mc || ''; $('m-loader').value = m.loader || '';
@@ -1340,6 +1589,8 @@
       else if (act === 'edit-story') editStory(id);
       else if (act === 'edit-mp') editModpack(id);
       else if (act === 'del-mp') doDelete('mp', id);
+      else if (act === 'edit-char') editChar(id);
+      else if (act === 'del-char') doDelete('char', id);
       else if (act === 'del-ch') doDelete('ch', id, n);
       else if (act === 'del-post') doDelete('post', id);
       else if (act === 'del-story') doDelete('story', id);
