@@ -376,6 +376,20 @@
           "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/008.md",
           "date": "2026-12-06T08:11:42.486Z",
           "readMin": 14
+        },
+        {
+          "n": 9,
+          "title": "Chương 9: Một cục lông vàng, hai vị vua và một biên chế chưa từng có",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/009.md",
+          "date": "2026-12-11T11:31:08.861Z",
+          "readMin": 12
+        },
+        {
+          "n": 10,
+          "title": "Một lượt triệu hồi của người được triệu hồi, và cô gái không tìm thấy đường băng",
+          "file": "content/nu-phu-nay-co-thiet-giap-ham-nhung-ban-remake/010.md",
+          "date": "2026-12-11T11:31:08.862Z",
+          "readMin": 19
         }
       ],
       "title": "Nữ phụ này có thiết giáp hạm nhưng bản remake",
@@ -484,5 +498,6 @@
       "bio": "Ciao~",
       "avatar": "/uploads/gugugaga/202612-6a34d0a511.jpg"
     }
-  }
+  },
+  "characters": []
 }
