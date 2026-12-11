@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="alternate" type="application/rss+xml" title="Astaronova.BLOG" href="feed.xml" />
   <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Nhật ký bài viết của Astaronova — về viết lách, modding, và cuộc sống.">
 </head>
 <body>
 
@@ -18,7 +19,7 @@
     <div class="nav-inner">
       <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
       <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
-      <nav>
+      <nav aria-label="Menu chính">
         <ul id="navMenu">
           <li><a href="index.html">Home</a></li>
           <li><a href="modpacks.html">Modpacks</a></li>
@@ -98,7 +99,10 @@
       var $ = function (id) { return document.getElementById(id); };
       var slug = new URLSearchParams(location.search).get('p');
 
+      var CANON_BASE = 'https://astaronovaserver.tailc8cfef.ts.net/';
+      function setCanon(h) { var l = document.querySelector('link[rel="canonical"]'); if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); } l.href = h; }
       function showList(data) {
+        setCanon(CANON_BASE + 'blog.html');
         var posts = Site.sortedPosts(data);
         var grid = $('post-grid');
         grid.innerHTML = posts.length
@@ -127,7 +131,7 @@
           t = setTimeout(function () {
             var toks = norm(inp.value).split(' ').filter(Boolean), shown = 0;
             Array.prototype.forEach.call(grid.children, function (card) {
-              var slug = decodeURIComponent((card.getAttribute('data-href') || '').split('p=')[1] || '');
+              var slug = card.getAttribute('data-slug') || '';
               var ok = toks.every(function (k) { return (hay[slug] || '').indexOf(k) >= 0; });
               card.hidden = !ok; if (ok) shown++;
             });
@@ -150,6 +154,7 @@
 
         (function cm() { if (window.Comments) Comments.mount(document.getElementById('comments'), 'post:' + post.slug); else setTimeout(cm, 100); })();
         document.title = post.title + ' — Blog | Astaronova.BLOG';
+        setCanon(CANON_BASE + 'blog.html?p=' + encodeURIComponent(post.slug));
         $('bc-current').textContent = post.title;
         $('p-series').innerHTML = 'BLOG · ' + Site.esc(Site.fmtDate(post.date)) + (post.authorName ? ' · ' + Site.authorLink(post) : '');
         $('p-title').textContent = post.title;

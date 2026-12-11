@@ -1648,3 +1648,19 @@ header.rt-hide { transform: translateY(-100%); }
 .gacha-rates td:last-child { text-align: right; opacity: .8; }
 .gacha-rule { margin: 0; font-size: .7rem; opacity: .7; line-height: 1.5; }
 .slot-note { margin: 0 0 .8rem; padding: .55rem .8rem; border: 1px solid rgba(255,194,71,.4); background: rgba(255,194,71,.06); color: #ffc247; font-size: .8rem; }
+
+/* ==========================================================================
+   TAB GAME CUỘN NGANG TRÊN ĐIỆN THOẠI (Beta.html)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .game-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .game-tabs .tab-btn { flex: 0 0 auto; scroll-snap-align: start; }
+  .game-tabs::-webkit-scrollbar { height: 4px; }
+  .game-tabs::-webkit-scrollbar-thumb { background: var(--red-dim); }
+}

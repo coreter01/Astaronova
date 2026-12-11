@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Trang truyện của Astaronova.BLOG — thông tin, mô tả và danh sách chương.">
 </head>
 <body>
 
@@ -14,7 +15,7 @@
     <div class="nav-inner">
       <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
       <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
-      <nav>
+      <nav aria-label="Menu chính">
         <ul id="navMenu">
           <li><a href="index.html">Home</a></li>
           <li><a href="modpacks.html">Modpacks</a></li>
@@ -92,6 +93,8 @@
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       var sid = new URLSearchParams(location.search).get('s');
+      var CANON_BASE = 'https://astaronovaserver.tailc8cfef.ts.net/';
+      function setCanon(h) { var l = document.querySelector('link[rel="canonical"]'); if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); } l.href = h; }
 
       function fail(msg) {
         document.title = 'Không tìm thấy truyện | Astaronova.BLOG';
@@ -108,6 +111,7 @@
         var st = Site.status(story.status);
         document.title = story.title + ' — Astaronova.BLOG';
         $('bc-current').textContent = story.title;
+        setCanon(CANON_BASE + 'story.html?s=' + encodeURIComponent(story.id));
 
         $('sh-cover').innerHTML = story.cover
           ? '<img src="' + Site.esc(story.cover) + '" alt="' + Site.esc(story.title) + '">'
@@ -125,9 +129,17 @@
         if (story.authorName) $('sh-stats').innerHTML = Site.esc($('sh-stats').textContent) + ' · Tác giả: ' + Site.authorLink(story);
         var actions = '';
         var lastRead = window.AstReader && AstReader.last(story.id);
-        var resume = lastRead && chs.filter(function (c) { return c.n === lastRead.n; })[0];
+        var resume = null;
+        if (lastRead) {
+          resume = chs.filter(function (c) { return c.n === lastRead.n; })[0];
+          // chương đã đọc không còn (bị xoá / đổi số): lấy chương gần nhất phía trước
+          if (!resume) {
+            var before = chs.filter(function (c) { return c.n < lastRead.n; });
+            resume = before[before.length - 1] || chs[0] || null;
+          }
+        }
         if (resume) {
-          var done = lastRead.pct >= 100, nxt = chs.filter(function (c) { return c.n > resume.n; })[0];
+          var done = lastRead.n === resume.n && lastRead.pct >= 100, nxt = chs.filter(function (c) { return c.n > resume.n; })[0];
           var target = (done && nxt) ? nxt : resume;
           actions += '<a class="btn-red" href="' + Site.esc(Site.chapterUrl(story, target)) + '"><i class="fa-solid fa-bookmark"></i> ' +
             ((done && !nxt) ? 'Đọc lại chương ' : (done ? 'Đọc tiếp: chương ' : 'Tiếp tục chương ')) + Site.roman(target.n) + '</a>';

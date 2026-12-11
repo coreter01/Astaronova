@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://astaronovaserver.tailc8cfef.ts.net/sitemap.xml

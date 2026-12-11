@@ -7,6 +7,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Game station offline — T-Rex, Hot Air Balloon, Flappy, 2048.">
+  <meta property="og:title" content="Game Station — Astaronova.BLOG">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://astaronovaserver.tailc8cfef.ts.net/Beta.html">
 </head>
 <body>
 
@@ -14,7 +18,7 @@
     <div class="nav-inner">
       <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
       <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
-      <nav>
+      <nav aria-label="Menu chính">
         <ul id="navMenu">
           <li><a href="index.html">Home</a></li>
           <li><a href="modpacks.html">Modpacks</a></li>
@@ -129,8 +133,13 @@
     </div>
   </footer>
 
-  <button id="music-toggle" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; padding: 10px; background: #0d0d0d; border: 1px solid rgba(229, 0, 0, 0.35); color: #ff4a4a; cursor: pointer; border-radius: 5px;">🎵 Bật Nhạc Nền</button>
-  <audio id="bg-music" loop src="kyomei no genesis.wav"></audio>
+  <div id="music-box" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 40px);">
+    <span id="music-title" class="mono" hidden style="max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #a8a8a8; background: #0d0d0d; padding: 10px 8px; border: 1px solid rgba(229, 0, 0, 0.2); border-radius: 5px;"></span>
+    <button id="music-prev" type="button" hidden aria-label="Bài trước" style="padding: 10px; background: #0d0d0d; border: 1px solid rgba(229, 0, 0, 0.35); color: #ff4a4a; cursor: pointer; border-radius: 5px;">⏮</button>
+    <button id="music-toggle" type="button" onclick="toggleMusic()" style="padding: 10px; background: #0d0d0d; border: 1px solid rgba(229, 0, 0, 0.35); color: #ff4a4a; cursor: pointer; border-radius: 5px;">🎵 Bật Nhạc Nền</button>
+    <button id="music-next" type="button" hidden aria-label="Bài tiếp" style="padding: 10px; background: #0d0d0d; border: 1px solid rgba(229, 0, 0, 0.35); color: #ff4a4a; cursor: pointer; border-radius: 5px;">⏭</button>
+  </div>
+  <audio id="bg-music" preload="none" loop src="kyomei no genesis.wav"></audio>
 
   <script>
     // Menu mobile toggle
@@ -139,23 +148,97 @@
     toggle.addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
 
+    // ------------------------------------------------------------------
+    // Nhạc nền: đọc danh sách bài từ máy chủ.
+    // Máy chủ không liệt kê thư mục, nên danh sách nằm trong 1 file cạnh các bản nhạc, thử lần lượt:
+    //   music/playlist.txt · music/playlist.json · playlist.txt · playlist.json
+    // .txt: mỗi dòng 1 bài, "tên-file.wav" hoặc "Tên hiển thị | tên-file.wav" (dòng bắt đầu bằng # bị bỏ qua)
+    // .json: ["a.wav", "b.mp3"] hoặc [{"title": "Tên", "file": "a.wav"}]
+    // Tên file tính từ thư mục chứa file playlist. Không có playlist thì phát bài cũ "kyomei no genesis.wav".
+    // ------------------------------------------------------------------
+    var audio = document.getElementById('bg-music');
+    var btnToggle = document.getElementById('music-toggle'), btnPrev = document.getElementById('music-prev'),
+        btnNext = document.getElementById('music-next'), lblTitle = document.getElementById('music-title');
+    var tracks = [{ title: 'kyomei no genesis', src: 'kyomei no genesis.wav' }], cur = 0, failStreak = 0, dir = 1;
+    var MUSIC_FILE = /\.(wav|mp3|ogg)$/i;
+    var PLAYLISTS = ['music/playlist.txt', 'music/playlist.json', 'playlist.txt', 'playlist.json'];
+
+    function trackFrom(entry, baseDir) {
+      var file = typeof entry === 'string' ? entry : entry && entry.file;
+      var title = typeof entry === 'string' ? '' : (entry && entry.title) || '';
+      if (typeof file !== 'string') return null;
+      file = file.trim();
+      if (!file || !MUSIC_FILE.test(file) || /^[a-z][a-z0-9+.-]*:|^[\/\\]|\.\.|\\/i.test(file)) return null;   // chỉ nhận đường dẫn tương đối, không lên thư mục cha
+      var name = file.split('/').pop().replace(MUSIC_FILE, '');
+      return { title: String(title).trim().slice(0, 80) || name, src: baseDir + file.split('/').map(encodeURIComponent).join('/') };
+    }
+    function parsePlaylist(text, isJson, baseDir) {
+      var list = [];
+      if (isJson) {
+        var j = JSON.parse(text);
+        list = Array.isArray(j) ? j : (j && Array.isArray(j.tracks) ? j.tracks : []);
+      } else {
+        text.replace(/\r/g, '').split('\n').forEach(function (line) {
+          line = line.trim();
+          if (!line || line.charAt(0) === '#') return;
+          var i = line.lastIndexOf('|');
+          list.push(i < 0 ? line : { title: line.slice(0, i), file: line.slice(i + 1) });
+        });
+      }
+      return list.map(function (e) { return trackFrom(e, baseDir); }).filter(Boolean).slice(0, 100);
+    }
+    async function loadPlaylist() {
+      for (var i = 0; i < PLAYLISTS.length; i++) {
+        var url = PLAYLISTS[i];
+        try {
+          var r = await fetch(url, { cache: 'no-store' });
+          if (!r.ok) continue;
+          var found = parsePlaylist(await r.text(), /\.json$/i.test(url), url.indexOf('/') >= 0 ? url.slice(0, url.lastIndexOf('/') + 1) : '');
+          if (found.length) return found;
+        } catch (e) { /* thử đường dẫn tiếp theo */ }
+      }
+      return null;
+    }
+
+    function paintMusic() {
+      var playing = !audio.paused;
+      btnToggle.innerHTML = playing ? '⏸ Tạm Dừng' : '🎵 Bật Nhạc Nền';
+      btnToggle.style.borderColor = playing ? '#fff' : '#ff4a4a';
+      btnToggle.style.color = playing ? '#fff' : '#ff4a4a';
+      var multi = tracks.length > 1;
+      btnPrev.hidden = btnNext.hidden = !multi;
+      lblTitle.hidden = !multi || !playing;
+      lblTitle.textContent = '♪ ' + tracks[cur].title; lblTitle.title = tracks[cur].title;
+    }
+    function setTrack(i, autoplay, d) {
+      dir = d || 1;
+      cur = (i + tracks.length) % tracks.length;
+      audio.loop = tracks.length === 1;
+      audio.src = tracks[cur].src;
+      if (autoplay) audio.play().catch(function () { paintMusic(); });
+      paintMusic();
+    }
     // Điều khiển nhạc
     function toggleMusic() {
-      var audio = document.getElementById("bg-music");
-      var btn = document.getElementById("music-toggle");
-      
-      if (audio.paused) {
-        audio.play().catch(err => console.log("Chưa tương tác với trang nên chưa tự phát nhạc được"));
-        btn.innerHTML = "⏸ Tạm Dừng";
-        btn.style.borderColor = "#fff";
-        btn.style.color = "#fff";
-      } else {
-        audio.pause();
-        btn.innerHTML = "🎵 Bật Nhạc Nền";
-        btn.style.borderColor = "#ff4a4a";
-        btn.style.color = "#ff4a4a";
-      }
+      if (audio.paused) audio.play().catch(function (err) { console.log('Chưa tự phát nhạc được:', err && err.message); paintMusic(); });
+      else audio.pause();
     }
+    audio.addEventListener('play', paintMusic);
+    audio.addEventListener('pause', paintMusic);
+    audio.addEventListener('playing', function () { failStreak = 0; });
+    audio.addEventListener('ended', function () { if (tracks.length > 1) setTrack(cur + 1, true); });
+    audio.addEventListener('error', function () {                    // bài lỗi/thiếu file: nhảy sang bài kế, dừng nếu hỏng hết
+      if (tracks.length < 2 || ++failStreak >= tracks.length) { lblTitle.hidden = false; lblTitle.textContent = 'Không phát được nhạc'; return; }
+      setTrack(cur + dir, true, dir);
+    });
+    btnNext.addEventListener('click', function () { setTrack(cur + 1, !audio.paused); });
+    btnPrev.addEventListener('click', function () { setTrack(cur - 1, !audio.paused, -1); });
+    paintMusic();
+    loadPlaylist().then(function (found) {
+      if (!found) return;
+      tracks = found; var wasPlaying = !audio.paused;
+      setTrack(0, wasPlaying);
+    });
 
   </script>
   <!-- Logic 2 minigame (T-Rex Runner / Hot Air Balloon) được tách ra đây cho gọn -->

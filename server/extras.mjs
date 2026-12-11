@@ -83,6 +83,20 @@ export function createExtras({ SITE, readContent, TRUST_PROXY }) {
     return xml;
   }
 
+  // ---------- sitemap.xml (luôn mới theo content.json) ----------
+  async function sitemap(req) {
+    const c = JSON.parse((await readContent()).text), base = baseUrl(req), rows = [];
+    const add = (loc, pri, date) => { const d = date && !isNaN(new Date(date)) ? new Date(date).toISOString().slice(0, 10) : ''; rows.push('<url><loc>' + esc(loc) + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '<priority>' + pri + '</priority></url>'); };
+    [['index.html', '1.0'], ['stories.html', '0.9'], ['modpacks.html', '0.9'], ['blog.html', '0.8'], ['contact.html', '0.5'], ['Beta.html', '0.4']].forEach((p) => add(base + '/' + p[0], p[1]));
+    (c.stories || []).forEach((s) => {
+      add(base + '/story.html?s=' + encodeURIComponent(s.id), '0.8');
+      (s.chapters || []).forEach((ch) => add(ch.url ? absUrl(base, ch.url) : base + '/read.html?s=' + encodeURIComponent(s.id) + '&c=' + ch.n, '0.7', ch.date));
+    });
+    (c.posts || []).forEach((p) => add(base + '/blog.html?p=' + encodeURIComponent(p.slug), '0.6', p.date));
+    (c.modpacks || []).forEach((m) => add(base + '/modpack.html?m=' + encodeURIComponent(m.id), '0.6', m.date));
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + rows.join('') + '</urlset>\n';
+  }
+
   // ---------- webhook ----------
   async function post(url, body) {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ username: 'Astaronova.BLOG', allowed_mentions: { parse: [] } }, body)), signal: AbortSignal.timeout(8000) });
@@ -119,5 +133,5 @@ export function createExtras({ SITE, readContent, TRUST_PROXY }) {
     lastAlert.set(kind, now);
     try { await post(ALERT, { content: clip(text, 1800) }); } catch (e) { console.error('[alert]', e.message); }
   }
-  return { COMPRESSIBLE, wantsGzip, gzipCached, gzipJson, injectOg, rss, announce, alert, hookOk, baseUrl };
+  return { COMPRESSIBLE, wantsGzip, gzipCached, gzipJson, injectOg, rss, sitemap, announce, alert, hookOk, baseUrl };
 }

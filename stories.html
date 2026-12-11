@@ -8,6 +8,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="alternate" type="application/rss+xml" title="Astaronova.BLOG" href="feed.xml" />
   <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Kho truyện của Astaronova — sci-fi, fantasy, và những thế giới tối tăm được viết bằng thép và bytecode.">
+  <meta property="og:title" content="Kho truyện — Astaronova.BLOG">
+  <meta property="og:description" content="Kho truyện sci-fi/fantasy của Astaronova.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://astaronovaserver.tailc8cfef.ts.net/stories.html">
 </head>
 <body>
 
@@ -16,7 +21,7 @@
     <div class="nav-inner">
       <a href="index.html" class="brand"><span>Astaronova</span>.BLOG</a>
       <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
-      <nav>
+      <nav aria-label="Menu chính">
         <ul id="navMenu">
           <li><a href="index.html">Home</a></li>
           <li><a href="modpacks.html">Modpacks</a></li>
@@ -68,29 +73,14 @@
     <!-- ============================================================
          DANH SÁCH TRUYỆN — được dựng từ data/content.json
          (admin.html → "Truyện mới" để thêm; không cần sửa tay ở đây).
-         Card bên dưới chỉ là bản dự phòng khi không tải được dữ liệu.
+         Khung xám bên dưới chỉ hiện trong lúc tải dữ liệu (hoặc khi tải lỗi).
     ============================================================ -->
     <div class="stories-grid full" id="stories-grid">
 
-      <!-- ====== TRUYỆN 1 — IRON OUTLAWS ====== -->
-    <article class="story-card" onclick="location.href='story.html?s=iron-outlaws'" style="cursor:pointer;">
-        <div class="story-cover">
-	<img src="https://res.cloudinary.com/dev2l8rm8/image/upload/v1781531339/acheron_ol1fwr.jpg" alt="Iron Outlaws">
-          <span class="genre-badge">Sci-Fi</span>
-        </div>
-        <div class="story-body">
-          <div class="story-meta">
-            <span class="chapters"><i class="fa-solid fa-bookmark"></i> 1 / 6 chương</span>
-          </div>
-          <h3 class="story-title">Iron Outlaws</h3>
-          <p class="story-excerpt">Trong một vũ trụ không còn xứng đáng với sự hy sinh, Chapter Master Vorkan Drest đặt tấm lưng sắt ra đỡ bầu trời — bằng áp suất, bằng thép, không bằng đức tin.</p>
-          <div class="story-footer">
-            <a href="story.html?s=iron-outlaws" class="read-link">Xem truyện <i class="fa-solid fa-arrow-right"></i></a>
-            <span class="status ongoing">Đang viết</span>
-          </div>
-        </div>
+      <article class="story-card skeleton" aria-hidden="true">
+        <div class="story-cover"></div>
+        <div class="story-body"><i></i><i></i><i class="short"></i></div>
       </article>
-
     </div><!-- /stories-grid -->
     <p class="reader-state" id="stories-empty" hidden><i class="fa-regular fa-folder-open"></i> Không tìm thấy truyện nào khớp. Thử bớt từ khóa hoặc bỏ lọc tag nhé.</p>
 

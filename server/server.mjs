@@ -493,6 +493,12 @@ async function serveStatic(req, res, url) {
     if (extras.wantsGzip(req)) { xml = zlib.gzipSync(xml); h['Content-Encoding'] = 'gzip'; h['Vary'] = 'Accept-Encoding'; }
     h['Content-Length'] = xml.length; res.writeHead(200, h); return res.end(req.method === 'HEAD' ? undefined : xml);
   }
+  if (rel === '/sitemap.xml') {
+    let xml; try { xml = Buffer.from(await extras.sitemap(req)); } catch (e) { return notFound(res); }
+    const h = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+    if (extras.wantsGzip(req)) { xml = zlib.gzipSync(xml); h['Content-Encoding'] = 'gzip'; h['Vary'] = 'Accept-Encoding'; }
+    h['Content-Length'] = xml.length; res.writeHead(200, h); return res.end(req.method === 'HEAD' ? undefined : xml);
+  }
   const segs = rel.split('/').filter(Boolean);
   if (segs.some(s => s.startsWith('.') || HIDDEN_DIRS.has(s))) return notFound(res);
   const ext = path.extname(rel).toLowerCase();
