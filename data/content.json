@@ -267,6 +267,13 @@
       "id": "combined-fleet",
       "chapters": [
         {
+          "n": 1,
+          "title": "Phòng họp Trân Châu Cảng",
+          "file": "content/combined-fleet/001.md",
+          "date": "2026-12-12T14:31:11.141Z",
+          "readMin": 3
+        },
+        {
           "n": 2,
           "title": "Hai con tàu không có trong dữ liệu",
           "file": "content/combined-fleet/002.md",
