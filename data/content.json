@@ -267,14 +267,6 @@
       "id": "combined-fleet",
       "chapters": [
         {
-          "n": 1,
-          "title": "1-25",
-          "file": "content/combined-fleet/001.md",
-          "date": "2026-11-29T17:11:24.242Z",
-          "readMin": 165,
-          "updated": "2026-11-29T17:13:01.839Z"
-        },
-        {
           "n": 2,
           "title": "Hai con tàu không có trong dữ liệu",
           "file": "content/combined-fleet/002.md",
