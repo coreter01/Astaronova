@@ -669,7 +669,99 @@
     },
     {
       "id": "cooming-soon",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Thỏi Vàng Cuối Cùng",
+          "file": "content/cooming-soon/001.md",
+          "date": "2026-12-13T08:28:55.659Z",
+          "readMin": 6
+        },
+        {
+          "n": 2,
+          "title": "Hầm Ngục Mimic",
+          "file": "content/cooming-soon/002.md",
+          "date": "2026-12-13T08:28:55.660Z",
+          "readMin": 2
+        },
+        {
+          "n": 3,
+          "title": "Thương Đoàn Và Đêm Thứ Tư",
+          "file": "content/cooming-soon/003.md",
+          "date": "2026-12-13T08:28:55.660Z",
+          "readMin": 5
+        },
+        {
+          "n": 4,
+          "title": "Cách Mạng Thực Phẩm Dã Chiến",
+          "file": "content/cooming-soon/004.md",
+          "date": "2026-12-13T08:28:55.660Z",
+          "readMin": 2
+        },
+        {
+          "n": 5,
+          "title": "Đường Đến Velnz",
+          "file": "content/cooming-soon/005.md",
+          "date": "2026-12-13T08:28:55.660Z",
+          "readMin": 2
+        },
+        {
+          "n": 6,
+          "title": "Oakhaven Và Tên Gọi Metamimic",
+          "file": "content/cooming-soon/006.md",
+          "date": "2026-12-13T08:28:55.660Z",
+          "readMin": 4
+        },
+        {
+          "n": 7,
+          "title": "Metamimic Đầu Tiên Và Con Rồng Không Phải Rồng",
+          "file": "content/cooming-soon/007.md",
+          "date": "2026-12-13T08:28:55.660Z",
+          "readMin": 12
+        },
+        {
+          "n": 8,
+          "title": "Lửa, Mimic Và Chuyện Kể Đêm Khuya",
+          "file": "content/cooming-soon/008.md",
+          "date": "2026-12-13T08:28:55.660Z",
+          "readMin": 13
+        },
+        {
+          "n": 9,
+          "title": "Arlen Và Cuộc Tiến Hóa Bất Đắc Dĩ",
+          "file": "content/cooming-soon/009.md",
+          "date": "2026-12-13T08:28:55.661Z",
+          "readMin": 11
+        },
+        {
+          "n": 10,
+          "title": "Kho Trang Bị Của Arlen Và Vấn Đề Nguồn Vốn",
+          "file": "content/cooming-soon/010.md",
+          "date": "2026-12-13T08:28:55.661Z",
+          "readMin": 9
+        },
+        {
+          "n": 11,
+          "title": "Bên Đống Lửa",
+          "file": "content/cooming-soon/011.md",
+          "date": "2026-12-13T08:28:55.661Z",
+          "readMin": 13
+        },
+        {
+          "n": 12,
+          "title": "Con Tàu Mang Tên Bão Tố",
+          "file": "content/cooming-soon/012.md",
+          "date": "2026-12-13T08:28:55.662Z",
+          "readMin": 15
+        },
+        {
+          "n": 13,
+          "title": "Rìa Của Thế Giới",
+          "file": "content/cooming-soon/013.md",
+          "date": "2026-12-13T08:28:55.662Z",
+          "readMin": 9
+        }
+      ],
       "title": "Mimic nhưng xịn hơn",
       "synopsis": "",
       "status": "ongoing",
