@@ -1204,6 +1204,156 @@
       ],
       "author": "astaronova",
       "authorName": "Astaronova"
+    },
+    {
+      "id": "phung-tieu-me",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Phùng Tiểu Mễ",
+      "rank": "F",
+      "title": "Thủy thủ kèn trưởng lạc tông",
+      "quote": "Em sẽ cố gắng thổi sai hơn nữa ạ!",
+      "facts": [
+        "Thủy thủ mười tám tuổi nhập ngũ chỉ vì thích ngắm biển.",
+        "Tiếng kèn đồng chói tai và lệch nhịp của cậu là vũ khí phá sóng ru ngủ của quái thể vực sâu.",
+        "Bị mất việc báo thức buổi sáng từ khi bé Du Ảnh con Hạt Gạo học thuộc bài kèn của cậu."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "ba-quach",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Bà Quách",
+      "rank": "E",
+      "title": "Bếp trưởng bốn tấn lương thực",
+      "quote": "Cô là hạm trưởng đầu tiên tôi gặp mà biết ghi hóa đơn.",
+      "facts": [
+        "Bếp trưởng ngoài năm mươi tuổi quản lý suất ăn mỗi ngày bốn tấn thực phẩm cho hơn một nghìn hai trăm thủy thủ.",
+        "Giữ sổ sách bếp chuẩn xác đến mức thanh tra Viện Kiểm toán Hoàng gia phải khen ngợi.",
+        "Tự bỏ tiền túi mua thịt lưng cá ngừ vây vàng cho bé quái vật Hạt Gạo ăn riêng."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "lam-duc",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Lâm Đức",
+      "rank": "D",
+      "title": "Kỹ thuật viên Khoa Cơ khí",
+      "quote": "Hạm trưởng, đó là xiên lao. Lao móc săn cá nhà táng!",
+      "facts": [
+        "Kỹ thuật viên chịu trách nhiệm hệ thống tời đo sâu và giá phóng ngư lôi hạng nặng trên Ngự Sóng.",
+        "Từng cùng đội cơ khí tháo lắp thay giá ngư lôi Mk 48 chỉ trong sáu phút giữa trận chiến.",
+        "Đề xuất dùng hai trăm tám mươi lăm cây lao săn cá nhà táng làm xiên nướng thịt trên boong."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "tieu-manh",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Tiêu Mãnh",
+      "rank": "C",
+      "title": "Hội trưởng Hội Mười Lăm Nòng",
+      "quote": "Tôi cần ôm nòng pháo.",
+      "facts": [
+        "Pháo trưởng to lớn của tháp pháo số một, đặt tên riêng cho từng nòng pháo như Gió Thần và Cô Nàng Khó Tính.",
+        "Từng dẫn cả đội cải trang làm bồi bàn lẻn vào sảnh họp Hội đồng để phản đối việc đổi chủ Ngự Sóng.",
+        "Bị phạt lau boong thời tiết tổng cộng bốn tuần nhưng vẫn luôn háo hức mỗi khi được bắn đạn thật."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "giang-han-chi",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Giang Hàn Chi",
+      "rank": "B",
+      "title": "Thanh tra Viện Kiểm toán Hoàng gia",
+      "quote": "Sổ của cô sạch hơn cả sổ của Bộ Ngân khố. Tôi nghi ngờ cô thuê kế toán.",
+      "facts": [
+        "Thanh tra viên ba mươi lăm tuổi luôn cài một cây bút chì bên tai và xách cặp da cũ sờn.",
+        "Dùng chỉ thị Hoàng gia ép Hội đồng Bảo hộ phải thanh toán tròn trịa năm mươi triệu kim tệ cho Ngự Sóng.",
+        "Rất thích món cá nướng trên boong của bà Quách và khen ngợi tư duy kế toán của Tô Vãn Ngưng."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "ha-thua-lang",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Hạ Thừa Lãng",
+      "rank": "A",
+      "title": "Phó hạm trưởng gia tộc Bá tước",
+      "quote": "Tôi chỉ cần đứng nghe trong hội đồng hai mươi năm là biết cách họ né tiền.",
+      "facts": [
+        "Thiếu gia gia tộc Bá tước Hạ nhưng luôn đứng về phía hạm trưởng thường dân Tô Vãn Ngưng.",
+        "Tự tay thiết kế mẫu đạn xuyên giáp thế hệ mới mang tên mã Helia chỉ trong hai đêm thức trắng.",
+        "Từng bắt gọn chiếc mũ hải quân của hạm trưởng giữa không trung sau vụ nổ pháo."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "luc-hoai",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Lục Hoài",
+      "rank": "S",
+      "title": "Phó viện trưởng Học viện Cực Đông",
+      "quote": "Hai mươi tư năm làm giáo quan, lần đầu tôi nhận báo cáo có học viên tông nát đá ngầm.",
+      "facts": [
+        "Cựu đô đốc tóc bạc chỉ huy trực tiếp Chiến dịch Tuần tra Biển Sâu trên đài chỉ huy Ngự Sóng.",
+        "Dành ba mươi hai năm day dứt về sự mất tích của Đội Tuần tập Bốn trong cơn bão Huyền Vũ.",
+        "Duyệt bản vẽ đạn pháo mới của học viên chỉ bằng một chữ \"Duyệt\" duy nhất."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "meichu",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Meichu",
+      "rank": "SR",
+      "title": "Chuột vàng mười ba ký biết lăn",
+      "quote": "Mei mei mei!",
+      "facts": [
+        "Phần thưởng đặc biệt từ hệ thống, cao năm mươi phân, nặng mười ba ký và lăn tròn như quả bóng bowling.",
+        "Cấu trúc vi sợi lông giữ khí giúp nổi trên nước ngọt nhưng chìm nghỉm khi rơi vào nước biển.",
+        "Tuyệt chiêu nằm ngửa ăn vạ để vòi mua ba lô tai tròn và lăn ngang lách luật phạt lau sàn."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "khuong-lac",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Khương Lạc",
+      "rank": "SR",
+      "title": "Hoa khôi lớp 1-B mang hương hoa nhài",
+      "quote": "Ghi chú: Người của tớ.",
+      "facts": [
+        "Nữ chính của thế giới Biển Trời Vĩnh Hằng, hạm trưởng tàu hộ tống Bạch Lộ với khứu giác và thính giác nhạy bén.",
+        "Có khả năng cảm nhận được bảng thông báo hệ thống của Tô Vãn Ngưng và hát giải thoát cho các linh hồn bị giam giữ.",
+        "Tự tay lập thời khóa biểu chiếm kín mọi khoảng trống trong tuần của hạm trưởng Ngự Sóng."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "to-van-ngung",
+      "date": "2026-12-13T08:42:51.174Z",
+      "name": "Tô Vãn Ngưng",
+      "rank": "SSR",
+      "title": "Hạm trưởng thiết giáp hạm Ngự Sóng",
+      "quote": "Đời này cái gì cũng có thể đàm phán, trừ giá đạn pháo.",
+      "facts": [
+        "Nhân viên văn phòng hai mươi sáu tuổi xuyên không thành nữ phụ phản diện tại Học viện Hải quân Cực Đông.",
+        "Chỉ huy thiết giáp hạm Ngự Sóng sáu mươi sáu nghìn tấn với chín khẩu pháo 450 mm uy lực chấn động biển sâu.",
+        "Bậc thầy dùng điều lệ hành chính và hóa đơn trưng dụng để bẫy ngược các gia tộc quý tộc đòi tiền."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
     }
   ]
 }
