@@ -838,5 +838,156 @@
       "avatar": "/uploads/gugugaga/202612-6a34d0a511.jpg"
     }
   },
-  "characters": []
+  "characters": [
+    {
+      "id": "dorrin",
+      "date": "2026-12-13T08:33:47.969Z",
+      "name": "Dorrin",
+      "rank": "F",
+      "title": "Lao công thương đoàn cầm từ điển",
+      "quote": "Tôi thuê ngươi gác xe hàng chứ không phải để tra phả hệ hoàng gia giữa đêm — Dạ, tôi tò mò thôi, thưa ngài.",
+      "facts": [
+        "Lao công được thuê gác xe hàng cho thương đoàn Harlan.",
+        "Luôn mang theo một cuốn từ điển nhỏ bên người để tra nghĩa chữ cổ.",
+        "Là người phát hiện ra địa danh vùng đất Windsor có trước họ hoàng gia Kamelios ba trăm năm."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "thormund-ironveil",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Thormund Ironveil",
+      "rank": "E",
+      "title": "Thợ rèn khó tính nhất phố",
+      "quote": "Bốn mươi năm hành nghề, lần đầu có người đặt cùng lúc một bộ giáp chiến và một cái nồi nấu ăn.",
+      "facts": [
+        "Thợ rèn người lùn nổi tiếng nhất thành phố, từng từ chối đơn hàng của bá tước vì chê mắt thẩm mỹ tệ.",
+        "Rèn bộ giáp thép lạnh bán phần và chiếc nồi đa năng đầu tiên cho Mira trong đúng mười hai ngày.",
+        "Thói quen nghề nghiệp là cắn thử thỏi vàng trước khi nhận đơn."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "borgun-deepforge",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Borgun Deepforge",
+      "rank": "D",
+      "title": "Bậc thầy đóng tàu chiến",
+      "quote": "Trái lùi, phải tiến, giữa dừng. Xoay nhanh hơn ngươi tưởng cho một thứ nặng ba nghìn tấn.",
+      "facts": [
+        "Chủ xưởng đóng tàu bí mật Deepforge Maritime tại cảng Velnz.",
+        "Dành sáu tháng đóng con tàu hơi nước ba trục chân vịt Bão Tố (Tempest) cho Mira.",
+        "Tặng kèm một cuốn sách triết học tự nhiên cũ mở đầu hành trình tìm rìa thế giới."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "bem-aldovar",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Bem Aldovar",
+      "rank": "C",
+      "title": "Thầy thuốc đi đường",
+      "quote": "Mẹ ta vẫn gửi thư hỏi khi nào ta chịu về làm việc bình thường. Ta vẫn trả lời đang trên đường. Ba năm rồi.",
+      "facts": [
+        "Sinh ra trong gia đình ba đời làm thầy thuốc tại thành Crestfall nhưng bỏ nhà đi phiêu lưu.",
+        "Thường xuyên nhắc nhở về mặt y học giữa những tình huống phi lý nhất.",
+        "Từng lùi ba bước khi gặp Helios và phải nghiêm túc nói lời xin lỗi với con rồng."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "harlan-greaves",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Harlan Greaves",
+      "rank": "B",
+      "title": "Trưởng thương đoàn thực tế",
+      "quote": "Ta là thương nhân. Kết quả quan trọng hơn phân loại sinh vật.",
+      "facts": [
+        "Thương nhân thành Merrow với ba mươi năm kinh nghiệm hành thương khắp lục địa.",
+        "Từng năm lần hứa với vợ sẽ nghỉ hưu trong suốt mười năm nhưng vẫn tiếp tục lên đường.",
+        "Liên tục phải viết thêm điều khoản phụ lục hợp đồng cho Dragonmimic và Mimic Tiến Hóa."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "aldric-vorn",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Aldric Vorn",
+      "rank": "A",
+      "title": "Kiếm sĩ trại lính đánh thuê",
+      "quote": "Không được giết khách hàng. Quy tắc quan trọng. Ở lính đánh thuê tự do thì quy tắc này... linh hoạt hơn.",
+      "facts": [
+        "Lớn lên trong trại lính đánh thuê, cầm kiếm từ năm mười bốn tuổi và ngủ gật trên lưng ngựa không ngã.",
+        "Người đầu tiên gọi con tàu Bão Tố là sáng tạo của thiên tài khi đọc công thức gà rán trên bia đá cổ.",
+        "Luôn kinh ngạc trước sức mạnh đấm vỡ vảy rồng bằng tay không của Arlen."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "sylvara-dawnweave",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Sylvara Dawnweave",
+      "rank": "S",
+      "title": "Cung thủ rừng Aelindra",
+      "quote": "Với elf bốn mươi ba năm là một buổi chiều dài.",
+      "facts": [
+        "Cung thủ tộc elf rời rừng Aelindra được bốn mươi ba năm để khám phá thế giới.",
+        "Có khả năng đọc được cảm xúc sinh vật và đặt biệt danh Helios Flamer cho Dragonmimic.",
+        "Dạy Mira cách nhận biết các loài rau dại và thảo mộc ăn được trong rừng sâu."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "corvinus-ashfeld",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Corvinus Ashfeld",
+      "rank": "SR",
+      "title": "Pháp sư nghiện ghi chép",
+      "quote": "Ta đang đối mặt với tri thức không có giới hạn trên, trong khi giấy của ta còn chưa tới hai trăm trang. Đây là khủng hoảng.",
+      "facts": [
+        "Học giả sinh vật học của Học Viện Velenz với hai mươi bảy năm nghiên cứu thực địa.",
+        "Lập công sát nhận hai chủng loài mới (Metamimic và Dragonmimic) chỉ trong chưa đầy hai tuần.",
+        "Thường xuyên thốt lên câu cảm thán tiếng cổ \"Oh yea\" rồi chống chế là đang kiểm tra âm thanh học."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "arlen-seven-flamer",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Arlen Seven Flamer",
+      "rank": "SR",
+      "title": "Mimic Tiến Hóa giáp trọng lực",
+      "quote": "Cách đây tám năm thì ta là một cái tủ. Ta đứng trong hầm ngục và chờ.",
+      "facts": [
+        "Mimic hầm ngục tiến hóa thành nhân dạng, mặc bộ giáp thép lạnh nặng hơn một trăm ký.",
+        "Từng đột nhập hang ổ siêu cổ long The Endless Magnisimus và trộm hai bao vàng đem đi mua giáp.",
+        "Sở hữu bộ vũ khí trọng lực hạng nặng và chỉ có thể ngồi nghỉ trên các tảng đá nguyên khối."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "mira-helios-windsor",
+      "date": "2026-12-13T08:33:47.970Z",
+      "name": "Mira Helios Windsor",
+      "rank": "SSR",
+      "title": "Metamimic Đầu Tiên",
+      "quote": "Sống là để ăn ngon. Và ăn ngon là để biết mình đang sống.",
+      "facts": [
+        "Cá thể Metamimic đầu tiên được Học Viện Velenz ghi nhận chính thức vào danh mục sinh vật có lý trí.",
+        "Từng ngủ trên cây mười hai đêm để gom đủ tiền rèn bộ giáp đầu tiên và chiếc nồi đa năng.",
+        "Thuyền trưởng điều khiển độc lập pháo đài hơi nước ba nghìn tấn mang tên Bão Tố (Tempest)."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    }
+  ]
 }
