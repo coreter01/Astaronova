@@ -1054,6 +1054,156 @@
       ],
       "author": "astaronova",
       "authorName": "Astaronova"
+    },
+    {
+      "id": "harold-pruitt",
+      "date": "2026-12-13T08:42:01.411Z",
+      "name": "Harold Pruitt",
+      "rank": "F",
+      "title": "Thợ máy già bảo tàng San Diego",
+      "quote": "Đó là đoàn quân đầu tiên cười từ khi Fog đến.",
+      "facts": [
+        "Thợ máy tám mươi tư tuổi góp sức hồi sinh các nồi hơi phụ trên tàu sân bay bảo tàng USS Midway.",
+        "Nhận ra Meichu thuộc giống chuột vàng cổ vùng Ural và thường lén chia sẻ cà phê cùng bọn trẻ trên tàu.",
+        "Đứng ghi danh từng tân binh trong hàng dài ba nghìn người gia nhập hạm đội tại Long Beach."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "teresa-moretti",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Teresa Moretti",
+      "rank": "E",
+      "title": "Kỹ sư trưởng phục hồi thiết giáp hạm",
+      "quote": "Thép thì không chịu vội.",
+      "facts": [
+        "Kỹ sư ba mươi bốn tuổi dùng thước trượt cơ học và mất mười ba ngày để đánh thức siêu thiết giáp hạm Sóng Thần.",
+        "Ứng dụng bột nano của Iowa để tự động hàn vá lại rãnh xoắn bên trong các nòng pháo 450 mm đã mòn.",
+        "Tự tay dùng phấn đỏ viết dòng chữ \"Đừng làm rơi\" lên mảng giáp cháy xém của Sóng Thần sau trận Midway."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "takeshi-mori",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Takeshi Mori",
+      "rank": "D",
+      "title": "Đại tá chỉ huy Ngự Sóng",
+      "quote": "Nó cho tôi lái, miễn là tôi lái đúng chỗ nó muốn đến.",
+      "facts": [
+        "Sĩ quan gốc Nhật một mình đứng trên đài chỉ huy Ngự Sóng và là người đầu tiên trò chuyện với bóng ma Gió Phương Tây.",
+        "Đảm nhận vai trò phiên dịch viên trong các cuộc đàm phán lịch sử tại căn hầm bê tông dưới tường Yokosuka.",
+        "Mang theo cuốn sổ đăng ký cư dân cũ để tìm kiếm tung tích người mẹ thất lạc từ năm 2039."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "evelyn-brooks",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Evelyn Brooks",
+      "rank": "C",
+      "title": "Đại tá chỉ huy Sóng Thần",
+      "quote": "Không ai bảo anh phải hết sợ. Họ chỉ bảo anh phải đứng đúng chỗ.",
+      "facts": [
+        "Hậu duệ vị đô đốc trận Midway, chỉ huy thiết giáp hạm bảo tàng Sóng Thần đối đầu trực diện Fleet of Fog.",
+        "Kiên cường giữ vững đài chỉ huy giữa tia hấp dẫn của Fog và dùng bánh quy bơ dụ Iowa chui khỏi ống thông gió.",
+        "Đại diện Hạm đội Liên hợp số 1 ký kết thỏa thuận tiếp tế và hòa hoãn với hội đồng phòng vệ Yokosuka."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "victoria-carrington",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Victoria Carrington",
+      "rank": "B",
+      "title": "Quý cô tàu sân bay USS Midway",
+      "quote": "Tôi sinh ra khi cuộc chiến đã xong. Cái tên của tôi là tên của một trận đánh mà tôi chưa bao giờ tham dự.",
+      "facts": [
+        "Mental Model tóc nâu đỏ luôn đeo găng tay trắng của tàu sân bay bảo tàng USS Midway CV-41.",
+        "Có khả năng truyền dấu ấn tổng hạm màu lam xuống toàn bộ bốn mươi tám tiêm kích trên sàn đáp.",
+        "Cất tiếng hát mộc mạc giữa vòng tròn hai trăm thủy thủ trẻ trên sàn đáp đầy sao tại vịnh Tokyo."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "i-15",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "I-15",
+      "rank": "A",
+      "title": "Tàu ngầm Fog trắng đục sống ẩn dật",
+      "quote": "Ông chế đường lên. Tôi chưa chế đường xuống.",
+      "facts": [
+        "Tàu ngầm Fog bị Dmitriy Donskoy đâm gãy đôi nhưng được tái tạo lại cơ thể ngay trong khoang thủy thủ.",
+        "Lập kế hoạch dùng ngư lôi phát tiếng ồn giả làm \"miếng phô mai\" bẫy các tàu ngầm Fog để thu hoạch bột nano.",
+        "Lặn cứu Meichu khỏi chết đuối và lập tức bị chú chuột vàng bám riết không rời."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "iowa",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Iowa",
+      "rank": "S",
+      "title": "Nàng thiết giáp hạm nghiện bánh quy",
+      "quote": "Tớ đi làm nhiệm vụ du lịch!",
+      "facts": [
+        "Mental Model chân trần của thiết giáp hạm USS Iowa, tự chế tạo hàng nghìn tàu ngầm tí hon cào quặng đáy biển suốt 14 năm.",
+        "Khai hỏa kênh dữ liệu đánh thức hai chị em Ngự Sóng và Sóng Thần sau hơn một thập kỷ ngủ yên.",
+        "Thường xuyên ngân nga bài Yankee Doodle lạc điệu và rủ Yukikaze cùng Meichu đi càn quét chợ cá Nhật Bản."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "dmitriy-donskoy",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Dmitriy Donskoy",
+      "rank": "SR",
+      "title": "Cá voi thép biết nhắn tin",
+      "quote": "Hơn ba mươi năm không ai nói chuyện với tôi. Tôi tập.",
+      "facts": [
+        "Siêu tàu ngầm hạt nhân lớp Typhoon vận hành hoàn toàn tự động mà không cần thủy thủ đoàn.",
+        "Tự chế tạo điện thoại nano để nhắn tin trò chuyện với I-15 và chế cả tiêm kích FFF 001 cho cô bay thử.",
+        "Không ngần ngại dùng thân tàu bốn mươi tám nghìn tấn húc thẳng vào Kirishima để bảo vệ đồng đội."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "luminous-saun",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Luminous Saun",
+      "rank": "SR",
+      "title": "Mental Model của Sóng Thần",
+      "quote": "Người đã làm thế một lần thường làm lại.",
+      "facts": [
+        "Mental Model tóc ngắn trầm tĩnh của siêu thiết giáp hạm Sóng Thần, điều khiển từ xa con tàu ngầm Dmitriy Donskoy.",
+        "Tính toán chính xác từng viên đạn nổ chùm cuối cùng và âm thầm đếm ngược từng giờ cho kế hoạch bí mật của hai chị em.",
+        "Kiên quyết bảo vệ chủ quyền tự do cho cô bé Makie cùng hai chị em Haruna và Kirishima trước chính quyền Nhật."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
+    },
+    {
+      "id": "helia-saun",
+      "date": "2026-12-13T08:42:01.412Z",
+      "name": "Helia Saun",
+      "rank": "SSR",
+      "title": "Siêu kỳ hạm Ngự Sóng",
+      "quote": "Tôi không thuộc về ai, thưa ngài. Tôi chỉ thuộc về những người mà tôi đã tự chọn đứng cạnh.",
+      "facts": [
+        "Mental Model tóc bạc mang quân hàm vàng kim của siêu thiết giáp hạm Ngự Sóng, mang dấu ấn tổng hạm của Fog.",
+        "Một mình phá vỡ vòng phong tỏa bờ Tây nước Mỹ, bắn hạ hơn ba trăm tàu Fog trước khi tiến về Midway.",
+        "Người đứng sau toàn bộ kế hoạch thức tỉnh Hạm đội Liên hợp số 1 và kết nối lại liên lạc xuyên Thái Bình Dương."
+      ],
+      "author": "astaronova",
+      "authorName": "Astaronova"
     }
   ]
 }
