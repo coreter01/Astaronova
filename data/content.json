@@ -838,21 +838,5 @@
       "avatar": "/uploads/gugugaga/202612-6a34d0a511.jpg"
     }
   },
-  "characters": [
-    {
-      "id": "dorrin",
-      "date": "2026-12-13T08:33:12.447Z",
-      "name": "Dorrin",
-      "rank": "F",
-      "story": "cooming-soon",
-      "quote": "Tôi thuê ngươi gác xe hàng chứ không phải để tra phả hệ hoàng gia giữa đêm — Dạ, tôi tò mò thôi, thưa ngài",
-      "facts": [
-        "Lao công được thuê gác xe hàng cho thương đoàn Harlan.",
-        "Luôn mang theo một cuốn từ điển nhỏ bên người để tra nghĩa chữ cổ.",
-        "Là người phát hiện ra địa danh vùng đất Windsor có trước họ hoàng gia Kamelios ba trăm năm."
-      ],
-      "author": "astaronova",
-      "authorName": "Astaronova"
-    }
-  ]
+  "characters": []
 }
