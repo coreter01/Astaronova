@@ -622,7 +622,36 @@
     },
     {
       "id": "xuyen-khong",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Tiệm há cảo đầu hẻm",
+          "file": "content/xuyen-khong/001.md",
+          "date": "2026-12-13T07:34:44.421Z",
+          "readMin": 8
+        },
+        {
+          "n": 2,
+          "title": "Xe bò đi Liễu Châu",
+          "file": "content/xuyen-khong/002.md",
+          "date": "2026-12-13T07:34:44.423Z",
+          "readMin": 5
+        },
+        {
+          "n": 3,
+          "title": "Gừng, muối và dấu điểm chỉ",
+          "file": "content/xuyen-khong/003.md",
+          "date": "2026-12-13T07:34:44.424Z",
+          "readMin": 6
+        },
+        {
+          "n": 4,
+          "title": "Tiểu thư hoạt bát",
+          "file": "content/xuyen-khong/004.md",
+          "date": "2026-12-13T07:34:44.424Z",
+          "readMin": 8
+        }
+      ],
       "title": "Xuyên không",
       "synopsis": "somthing in here",
       "status": "ongoing",
