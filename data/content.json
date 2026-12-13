@@ -110,6 +110,11 @@
       "id": "comedy",
       "label": "Hài hước",
       "en": "Comedy"
+    },
+    {
+      "id": "tu-tien",
+      "label": "Tu tiên",
+      "en": "Tu tiên"
     }
   ],
   "tagGroups": [
@@ -162,6 +167,14 @@
         "yuri",
         "naval-military",
         "comedy"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Khác",
+      "icon": "fa-tag",
+      "tags": [
+        "tu-tien"
       ]
     }
   ],
@@ -606,6 +619,24 @@
       "cover": "https://i.imgur.com/HDFpW9F.jpeg",
       "author": "ceilia",
       "authorName": "Cecil"
+    },
+    {
+      "id": "xuyen-khong",
+      "chapters": [],
+      "title": "Xuyên không",
+      "synopsis": "somthing in here",
+      "status": "ongoing",
+      "tags": [
+        "villainess",
+        "yuri",
+        "comedy",
+        "isekai",
+        "system",
+        "tu-tien"
+      ],
+      "cover": "/uploads/astaronova/202612-f073fca898.webp",
+      "author": "astaronova",
+      "authorName": "Astaronova"
     }
   ],
   "posts": [
