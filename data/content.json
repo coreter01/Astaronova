@@ -670,12 +670,15 @@
     {
       "id": "cooming-soon",
       "chapters": [],
-      "title": "cooming soon",
+      "title": "Mimic nhưng xịn hơn",
       "synopsis": "",
       "status": "ongoing",
-      "tags": [],
+      "tags": [
+        "adventure"
+      ],
       "author": "astaronova",
-      "authorName": "Astaronova"
+      "authorName": "Astaronova",
+      "cover": "/uploads/astaronova/202612-a3079e82b8.jpg"
     }
   ],
   "posts": [
